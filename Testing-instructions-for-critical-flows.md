@@ -2,45 +2,45 @@
 
 ### Shopper
 
-* [Manual plugin installation and setup](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#manual-plugin-installation-and-setup)
-* [Checkout with normal credit card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#checkout-with-normal-credit-card)
-* [Save card at checkout](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#save-card-at-checkout)
-* [Checkout with saved card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#checkout-with-saved-card)
-* [Checkout with SCA card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#checkout-with-sca-card)
-* [Checkout failures (with various cards)](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#checkout-failures-with-various-cards)
-* [Checkout with Payment Request](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#checkout-with-payment-request)
+* [Manual plugin installation and setup](#manual-plugin-installation-and-setup)
+* [Checkout with normal credit card](#checkout-with-normal-credit-card)
+* [Save card at checkout](#save-card-at-checkout)
+* [Checkout with saved card](#checkout-with-saved-card)
+* [Checkout with SCA card](#checkout-with-sca-card)
+* [Checkout failures (with various cards)](#checkout-failures-with-various-cards)
+* [Checkout with Payment Request](#checkout-with-payment-request)
 
 ### Merchant
 
-* [Manual capture](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#manual-capture)
-* [Full refund](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#full-refund)
-* [Partial refund](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#partial-refund)
-* [Refund failure](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#refund-failure)
-* [Add new payment method](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#add-new-payment-method)
-* [Delete payment method](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#delete-payment-method)
+* [Manual capture](#manual-capture)
+* [Full refund](#full-refund)
+* [Partial refund](#partial-refund)
+* [Refund failure](#refund-failure)
+* [Add new payment method](#add-new-payment-method)
+* [Delete payment method](#delete-payment-method)
 
 ### Shopper (subscriptions)
 
-* [Purchase subscription product](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#purchase-subscription-product)
-* [Purchaser free trial subscription](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#purchase-free-trial-subscription)
-* [Purchase multiple subscriptions](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#purchase-multiple-subscriptions)
-* [Renew subscription](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#renew-subscription)
-* [Change payment method to new card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#change-payment-method-to-new-card)
-* [Change payment method to saved card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#change-payment-method-to-saved-card)
-* [Set default payment method](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#set-default-payment-method)
-* [Change default payment method](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#change-default-payment-method)
+* [Purchase subscription product](#purchase-subscription-product)
+* [Purchaser free trial subscription](#purchase-free-trial-subscription)
+* [Purchase multiple subscriptions](#purchase-multiple-subscriptions)
+* [Renew subscription](#renew-subscription)
+* [Change payment method to new card](#change-payment-method-to-new-card)
+* [Change payment method to saved card](#change-payment-method-to-saved-card)
+* [Set default payment method](#set-default-payment-method)
+* [Change default payment method](#change-default-payment-method)
 
 ### Merchant (subscriptions)
 
-* [Renew subscription manually](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#renew-subscription-manually)
-* [Renew subscription automatically](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#renew-subscription-automatically)
+* [Renew subscription manually](#renew-subscription-manually)
+* [Renew subscription automatically](#renew-subscription-automatically)
 
 ### Blocks: Shopper
 
-* [Blocks: Checkout with normal credit card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-normal-credit-card)
-* [Blocks: Checkout with SCA card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-sca-card)
-* [Blocks: Checkout failures (with various cards)](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#blocks-checkout-failures-with-various-cards)
-* [Blocks: Checkout with Payment Request](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-payment-request-button)
+* [Blocks: Checkout with normal credit card](#blocks-checkout-with-normal-credit-card)
+* [Blocks: Checkout with SCA card](#blocks-checkout-with-sca-card)
+* [Blocks: Checkout failures (with various cards)](#blocks-checkout-failures-with-various-cards)
+* [Blocks: Checkout with Payment Request](#blocks-checkout-with-payment-request-button)
 
 ## Manual plugin installation and setup
 

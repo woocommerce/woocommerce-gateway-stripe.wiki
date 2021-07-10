@@ -1,0 +1,370 @@
+## Reference
+
+### Shopper
+
+* [Manual plugin installation and setup](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#manual-plugin-installation-and-setup)
+* [Checkout with normal credit card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#checkout-with-normal-credit-card)
+* [Save card at checkout](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#save-card-at-checkout)
+* [Checkout with saved card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#checkout-with-saved-card)
+* [Checkout with SCA card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#checkout-with-sca-card)
+* [Checkout failures (with various cards)](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#checkout-failures-with-various-cards)
+* [Checkout with Payment Request](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#checkout-with-payment-request)
+
+### Merchant
+
+* [Manual capture](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#manual-capture)
+* [Full refund](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#full-refund)
+* [Partial refund](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#partial-refund)
+* [Refund failure](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#refund-failure)
+* [Add new payment method](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#add-new-payment-method)
+* [Delete payment method](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#delete-payment-method)
+
+### Shopper (subscriptions)
+
+* [Purchase subscription product](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#purchase-subscription-product)
+* [Purchaser free trial subscription](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#purchase-free-trial-subscription)
+* [Purchase multiple subscriptions](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#purchase-multiple-subscriptions)
+* [Renew subscription](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#renew-subscription)
+* [Change payment method to new card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#change-payment-method-to-new-card)
+* [Change payment method to saved card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#change-payment-method-to-saved-card)
+* [Set default payment method](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#set-default-payment-method)
+* [Change default payment method](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#change-default-payment-method)
+
+### Merchant (subscriptions)
+
+* [Renew subscription manually](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#renew-subscription-manually)
+* [Renew subscription automatically](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#renew-subscription-automatically)
+
+### Blocks: Shopper
+
+* [Blocks: Checkout with normal credit card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-normal-credit-card)
+* [Blocks: Checkout with SCA card](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-sca-card)
+* [Blocks: Checkout failures (with various cards)](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#blocks-checkout-failures-with-various-cards)
+* [Blocks: Checkout with Payment Request](https://github.com/Automattic/woocommerce-payments/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-payment-request-button)
+
+## Manual plugin installation and setup
+
+1. Create a new site, install WooCommerce, and finish the setup wizard using United States address as a store address without selecting Stripe on **Business Details** step.
+
+2. If you don't have one already, [create a Stripe account](https://dashboard.stripe.com/register). You don't have to enter details to verify the account because we only use test data for testing.
+
+3. Follow instructions in the docs (https://docs.woocommerce.com/document/stripe/#section-1) to manually install and set up the Stripe Payment Gateway.
+
+
+## Checkout with normal credit card
+
+1. Make sure WooCommerce is installed and configured on the site and site has at least one simple product.
+1. Go to the store page, add a product to the cart and proceed to checkout.
+1. Fill in form details and checkout using one of the test cards (e.g. 4242 4242 4242 4242). Do not save card details.
+1. Order should be submitted successfully.
+
+## Save card at checkout
+
+1. Make sure WooCommerce is installed and configured on the site and site has at least one simple product.
+1. Go to the store page, add a product to the cart and proceed to checkout.
+1. Fill in form details and checkout using one of the test cards (e.g. 4242 4242 4242 4242). Check Save payment information checkbox.
+
+<img width="350" alt="image" src="https://user-images.githubusercontent.com/13835680/125148823-7d2b6400-e124-11eb-8c86-9204a441806f.png">
+
+4. Order should be submitted successfully.
+
+## Checkout with saved card
+
+1. Save card information in the store using testing instructions above.
+1. Go to the store page, add a product to the cart and proceed to checkout.
+1. Select the previously saved card from the list and place the order.
+1. Order should be submitted successfully.
+
+## Checkout with SCA card
+
+Follow the steps for checkout with normal card (above) but use one of the SCA cards: https://stripe.com/docs/testing#regulatory-cards. When placing the order an additional modal should be displayed to confirm card authorization.
+
+## Checkout failures (with various cards)
+
+Follow the steps for checkout with a normal card but using the following test cards:
+
+| Card number      | Expected error message                                                          |
+|------------------|---------------------------------------------------------------------------------|
+| 4000000000000002 | Error: Your card was declined.                                                  |
+| 4000000000009995 | Error: Your card has insufficient funds.                                        |
+| 4000000000009987 | Error: Your card was declined.                                                  |
+| 4000000000000069 | Error: Your card has expired.                                                   |
+| 4000000000000127 | Error: Your card's security code is incorrect.                                  |
+| 4000000000000119 | Error: An error occurred while processing your card. Try again in a little bit. |
+| 4242424242424241 | Your card number is invalid.                                                    |
+
+## Checkout with Payment Request
+
+> Payment Request without the live account can only be tested with Chrome browser and its **Payment Request Button** feature.
+
+1. Enable **Payment Request Buttons** in the **WooCommerce > Settings > Payments > Stripe — Credit Card (Stripe)** page and save settings.
+
+<img width="695" alt="image" src="https://user-images.githubusercontent.com/13835680/125148867-cd0a2b00-e124-11eb-841f-08976056c05e.png">
+
+2. Ensure that the store is accessible via public HTTPS URL (e.g. with Jurassic Ninja).
+3. Add a credit card to [Chrome Payment settings](chrome://settings/payments). It can be a Stripe test card: 4242 4242 4242 4242, any cardholder name, valid expiration date and any CVV will work.
+
+> **Note:** "Payment Request" option ( Apple Pay, Google Pay, etc. ) will be disabled for subscriptions with free trial if the product isn't virtual or downloadable. This is a limitation of checkout flow and not an issue.
+
+### Checkout from Product Page
+
+1. Go to product page and select product options (quantity and other params if required by product).
+2. Click Pay now button.
+3. Pick saved card from Chrome payment UI.
+4. Order should be completed successfully.
+
+### Checkout from the Cart
+
+1. Add several products to cart and go the cart page.
+2. Adjust cart settings if needed.
+3. Click Pay now button.
+4. Pick saved card from Chrome payment UI.
+5. Order should be completed successfully.
+
+### Checkout with 3DS card
+
+1. Set-up Payment Request as described above.
+2. Add a 3DS test card like 4000002500003155 to [Chrome Payment settings](chrome://settings/payments). Any cardholder name, valid expiration date and any CVV will work.
+3. Try to pay with that card using the Payment Request button.
+4. Order should be completed successfully.
+
+## Manual capture
+
+> **Note:** It's important that [webhooks are set up correctly](https://docs.woocommerce.com/document/stripe/#webhooks) for the manual capture to work correctly.
+
+1. Using a Merchant account disable **Capture** in the **WooCommerce > Settings > Payments > Stripe — Credit Card (Stripe)** page and save settings.
+
+<img width="478" alt="image" src="https://user-images.githubusercontent.com/13835680/125148948-6cc7b900-e125-11eb-8ef7-a8b5abda1c9e.png">
+
+2. Follow normal card checkout flow as a Shopper to make a purchase. Take a note of the order number created.
+3. Using Merchant account go to the **WooCommerce > Orders** page and open the order created above. The order should have the status `On Hold`.
+4. Go to your [Stripe's account dashboard](https://dashboard.stripe.com)
+5. Make sure **Viewing test data** is enabled and navigate to the **Payments** page.
+
+<img width="266" alt="image" src="https://user-images.githubusercontent.com/13835680/125149041-0a22ed00-e126-11eb-840d-1a859f1adb0a.png">
+
+6. Locate the payment for the order you just made
+
+<img width="1352" alt="image" src="https://user-images.githubusercontent.com/13835680/125149120-96351480-e126-11eb-9e5c-d2c5fd48f59e.png">
+
+7. Open the order details, click the **Capture** button, and capture the full amount.
+
+<img width="1363" alt="image" src="https://user-images.githubusercontent.com/13835680/125149173-f330ca80-e126-11eb-9127-e8b193ebe585.png">
+
+8. Go back to the order detail screens in your WooCommerce store and observe that the payment should now be captured (the order notes will say **Stripe charge complete (Charge ID: ch_abc...)**), and the order status should be set to **Processing**.
+
+
+## Full refund
+
+1. Go to the order page for an order purchased with the Stripe Payment Gateway. You might need to create one using steps from the [normal card checkout flow](https://github.com/Automattic/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-normal-credit-card).
+2. Click the `Refund` button to activate the refund UI.
+3. Update `Qty` and `Refund amount` fields to make sure all products and fees are refunded.
+4. Click the `Refund via Stripe` button to issue refund.
+5. After page reload check order status (`Refunded`) and notes in the right sidebar. Successful refund notes should be added.
+6. Go to your [Stripe's account dashboard](https://dashboard.stripe.com).
+7. Make sure **Viewing test data** is enabled and navigate to the **Payments** page.
+
+<img width="266" alt="image" src="https://user-images.githubusercontent.com/13835680/125149041-0a22ed00-e126-11eb-840d-1a859f1adb0a.png">
+
+8. Locate the payment for the order you just made.
+
+<img width="1352" alt="image" src="https://user-images.githubusercontent.com/13835680/125149120-96351480-e126-11eb-9e5c-d2c5fd48f59e.png">
+
+9. Check transaction summary, timeline, and payment details. It should reflect status `Refunded` and refunded amounts.
+
+<img width="489" alt="image" src="https://user-images.githubusercontent.com/13835680/125149474-c1206800-e128-11eb-9e0c-50ade98f6989.png">
+
+## Partial refund
+
+1. Go to the order page for an order purchased with the Stripe Payment Gateway. You might need to create one using steps from the [normal card checkout flow](https://github.com/Automattic/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-normal-credit-card).
+2. Click `Refund` button to activate refund UI.
+3. Update `Qty` and `Refund amount` fields to make sure only part (not all) products and fees are refunded.
+4. Click `Refund via Stripe` button to issue refund.
+5. After page reload check order status (`Processing`) and notes in the right sidebar. Successful refund notes should be added.
+6. Go to your [Stripe's account dashboard](https://dashboard.stripe.com).
+7. Make sure **Viewing test data** is enabled and navigate to the **Payments** page.
+
+<img width="266" alt="image" src="https://user-images.githubusercontent.com/13835680/125149041-0a22ed00-e126-11eb-840d-1a859f1adb0a.png">
+
+8. Locate the payment for the order you just made.
+
+<img width="1352" alt="image" src="https://user-images.githubusercontent.com/13835680/125149120-96351480-e126-11eb-9e5c-d2c5fd48f59e.png">
+
+9. Check transaction summary, timeline, and payment details. It should reflect status `Partial refund` and refunded amounts.
+
+<img width="489" alt="image" src="https://user-images.githubusercontent.com/13835680/125149540-1eb4b480-e129-11eb-8370-cda33519174b.png">
+
+10. Repeat steps 2-9. Make sure following partial refunds work well and reflected in your [Stripe's account dashboard](https://dashboard.stripe.com).
+
+## Refund failure
+
+1. As a Shopper make a purchase using test card 4000000000005126 and make a note of order number.
+2. As a Merchant go to the order page for the created order.
+3. Click `Refund` button to activate refund UI.
+4. Update `Qty` and `Refund amount` fields to make sure all or part of the products and fees are refunded.
+5. Click `Refund via Stripe` button to issue refund.
+6. After page reload check order status (`Refunded`) and notes in the right sidebar. **Successful refund notes should be added**.
+7. Reload the order page, check that refund failure notes added to the order. 
+8. Go to your [Stripe's account dashboard](https://dashboard.stripe.com).
+9. Make sure **Viewing test data** is enabled and navigate to the **Payments** page.
+10. Locate the payment for the order you just made.
+11. Observe that the transaction has the `Succeeded` status, but the timeline shows the refund failure.
+
+<img width="489" alt="image" src="https://user-images.githubusercontent.com/13835680/125149738-36406d00-e12a-11eb-9f0b-e7dca6386645.png">
+
+## Add new payment method
+
+1. As a Shopper navigate to 'My account -> Payment methods' and click 'Add payment method' button.
+2. Observe the following form:
+
+<img width="633" alt="image" src="https://user-images.githubusercontent.com/13835680/125149763-5b34e000-e12a-11eb-8103-aeba4895a595.png">
+
+3. Fill the form in with card number `4242424242424242`, expiration date in future, and any CVC code.
+4. Click 'Add payment method' button.
+5. Observe 'Payment method successfully added.' success message.
+6. Observe the payment method listed:
+
+![](https://cldup.com/SuZZsx2JMH.png)
+
+## Delete payment method
+
+1. After a payment method being added in 'Add new payment method', note the 'Delete' button located on the right side of the payment method entry.
+2. Click the 'Delete' button.
+3. Observe 'Payment method deleted.' success message.
+4. Observe the payment method is not listed anymore:
+
+![](https://cldup.com/1ZfoqvNcFF.png)
+
+## Purchase subscription product
+
+1. As a Merchant create a subscription product (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+2. As a Shopper purchase the product using a test card.
+3. Navigate to 'My account -> Subscriptions'.
+4. Ensure the new subscription is listed there:
+
+![](https://cldup.com/_iOarYXPcF.png).
+
+5. Ensure 'Subscription' link and 'View' button are opening.
+
+## Purchase free trial subscription
+
+1. As a Merchant create a subscription product (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+2. Modify the subscription: set 'Free trial' to e.g. 14 days, click 'Update' button in the top-right block on the product edit page.
+3. As a Shopper add the product to the cart and start the checkout.
+4. Ensure the total is '$0.00' and the product price includes e.g. ' with a 14-day free trial'.
+5. Ensure the order items have 'Recurring totals' section with correct subscription price.
+6. Complete the checkout and navigate to 'My account -> Subscriptions'.
+7. Ensure the new subscription is listed.
+
+> **Note:** "Payment Request" option ( Apple Pay, Google Pay, etc. ) will be disabled for subscriptions with free trial if the product isn't virtual or downloadable. This is a limitation of checkout flow and not an issue.
+
+## Purchase multiple subscriptions
+
+1. As a Merchant create 2 subscription products (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+2. As a Shopper add both products to the cart and complete checkout.
+3. Navigate to 'My account -> Subscriptions'.
+4. Ensure the listing contains only one new entry, click the 'View' button on the right side of the entry.
+5. Ensure 'Subscription totals' section lists the subscription products with the correct price.
+
+## Renew subscription
+
+1. Follow steps from 'Purchase subscription product'.
+2. As a Shopper, navigate to 'My account -> Subscriptions'.
+3. Note the newly created subscription and click the 'View' button located on the right side of the corresponding list entry.
+4. Note the content of the 'Related orders' section (after renewing a new entry expected to be listed there).
+4. Note the 'Renew now' button and click it.
+5. You expected to land on the checkout page.
+6. Ensure the 'Complete checkout to renew now.' success message is shown up.
+7. Complete the checkout and ensure the 'Related orders' section in the subscription has a new entry.
+
+## Change payment method to new card
+
+1. Follow steps from 'Purchase subscription product'.
+2. As a Shopper, navigate to 'My account -> Subscriptions' and open the newly created subscription entry.
+3. Observe 3 buttons for 'Actions'. Click 'Change payment' button.
+4. In the second block, select 'Use a new payment method' option.
+5. Provide 4242424242424242 as the test card number, future expiration date, and a CVC code.
+6. Click 'Change payment method' button.
+7. Observe the 'Payment method updated.' success message.
+8. Ensure the 'Payment' line in the very first block is reflecting the card data you have provided.
+
+## Change payment method to saved card
+
+1. Follow steps from 'Add new payment method'.
+2. Follow steps from 'Purchase subscription product'.
+3. As a Shopper, navigate to 'My account -> Subscriptions' and open the newly created subscription entry.
+4. In the very first block, observe 3 buttons. Click 'Change payment' button.
+5. In the second block, select the method created at the first step.
+6. Click 'Change payment method' button.
+7. Observe the 'Payment method updated.' success message.
+8. Ensure the 'Payment' line in the very first block is reflecting the card data you have provided.
+
+## Set default payment method
+
+Follow steps from 'Change payment method to saved card', except:
+1. Make 2 purchases of subscription products, so you get 2 entries in the subscription listing.
+2. Make sure to mark 'Update the payment method used for all of my current subscriptions (optional)' checkbox when changing the payment method.
+3. Ensure both subscription entries are using the selected payment method.
+
+## Change default payment method
+
+After completing steps from 'Set default payment method' change payment method again:
+1. Make sure to mark 'Update the payment method used for all of my current subscriptions (optional)' checkbox when changing the payment method.
+2. Ensure both subscription entries are using the new payment method.
+
+## Renew subscription manually
+
+1. As a Merchant create a subscription product (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+2. As a Merchant navigate to 'WooCommerce -> Settings -> Subscriptions'
+3. Enable 'Display the auto renewal toggle' and click 'Save changes' button on page bottom.
+4. As a Shopper add the product to the cart and complete checkout.
+5. As a Shopper, navigate to 'My account -> Subscriptions' and open the newly created subscription entry.
+6. Ensure 'Auto renew' toggle is available and enabled.
+7. Ensure 'Payment' states the selected payment method.
+
+## Renew subscription automatically
+
+1. As a Merchant create a subscription product (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+2. As a Merchant navigate to 'WooCommerce -> Settings -> Subscriptions'
+3. Enable 'Accept Manual Renewals', ' Turn off Automatic Payments ' and click 'Save changes' button on page bottom.
+4. As a Shopper add the product to the cart and start the checkout.
+5. As a Shopper add the product to the cart and complete checkout.
+6. As a Shopper, navigate to 'My account -> Subscriptions' and open the newly created subscription entry.
+7. Ensure 'Payment' states 'Via Manual Renewal'.
+8. Observe 2 buttons for 'Actions'. Click 'Renew now' button.
+9. Ensure you are landed to the checkout page.
+
+## Blocks: Checkout with normal credit card
+
+1. Add products to the cart.
+2. Open a test page with the 'Checkout' block.
+3. Provide details necessary for the checkout to complete.
+4. Using '4242424242424242' for the card, a future date, and a CVC code, complete checkout.
+5. Ensure you are landed on to order overview page.
+
+## Blocks: Checkout with SCA card
+
+1. Add products to the cart.
+2. Open a test page with 'Checkout' block.
+3. Provide details necessary for the checkout to complete.
+4. Using '4000002760003184' for the card, a future date, and a CVC code, complete checkout.
+5. Ensure the 3D Secure verification dialog has shown and complete the authentication.
+6. Ensure you are landed on to order overview page.
+
+## Blocks: Checkout failures (with various cards)
+
+1. Add products to the cart.
+2. Open a test page with 'Checkout' block.
+3. Provide details necessary for the checkout to complete.
+4. Using card numbers from 'Checkout failures (with various cards)', a future date, and a CVC code, try to complete the checkout.
+5. Ensure you are getting the 'Something went wrong. Please contact us to get assistance.' error mesage.
+
+## Blocks: Checkout with Payment Request button
+
+1. Set-up Payment Request [as described above](https://github.com/Automattic/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-payment-request).
+2. Add several products to cart and go the page with Cart block.
+3. Adjust cart settings if needed.
+4. Click Pay now button.
+5. Pick saved card from Chrome payment UI.
+6. Order should be completed successfully.
+

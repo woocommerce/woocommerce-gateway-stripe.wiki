@@ -35,12 +35,19 @@
 * [Renew subscription manually](#renew-subscription-manually)
 * [Renew subscription automatically](#renew-subscription-automatically)
 
+### Blocks: Merchant
+
+* [Blocks: Create a Cart page with the Cart Block](#blocks-create-a-cart-page-with-the-cart-block)
+* [Blocks: Create a Checkout page with the Checkout Block](#blocks-create-a-checkout-page-with-the-checkout-block)
+
 ### Blocks: Shopper
 
 * [Blocks: Checkout with normal credit card](#blocks-checkout-with-normal-credit-card)
 * [Blocks: Checkout with SCA card](#blocks-checkout-with-sca-card)
 * [Blocks: Checkout failures (with various cards)](#blocks-checkout-failures-with-various-cards)
 * [Blocks: Checkout with Payment Request](#blocks-checkout-with-payment-request-button)
+* [Blocks: Save card at checkout](#blocks-save-card-at-checkout)
+* [Blocks: Checkout with saved card](#blocks-checkout-with-saved-card)
 
 ## Manual plugin installation and setup
 
@@ -334,6 +341,36 @@ After completing steps from 'Set default payment method' change payment method a
 8. Observe 2 buttons for 'Actions'. Click 'Renew now' button.
 9. Ensure you are landed to the checkout page.
 
+## Blocks: Create a Cart page with the Cart Block
+
+1. As a merchant, navigate to **Pages > Add new**.
+2. Add the Cart block to the page.
+3. Make sure the Cart block is rendered without any errors.
+
+<img width="450" alt="image" src="https://user-images.githubusercontent.com/13835680/125325969-10d18000-e331-11eb-8647-45c4cb6f6e5d.png">
+
+4. Save the page.
+5. Go to the store page and add a product to your cart.
+6. Go to the newly created Cart page.
+7. Make sure the newly created Cart page is loaded without any errors.
+
+<img width="450" alt="image" src="https://user-images.githubusercontent.com/13835680/125326502-a5d47900-e331-11eb-8ecd-7a24c5891e43.png">
+
+## Blocks: Create a Checkout page with the Checkout Block
+
+1. As a merchant, navigate to **Pages > Add new**.
+2. Add the Checkout block to the page.
+3. Make sure the Checkout block is rendered without any errors.
+
+<img width="450" alt="image" src="https://user-images.githubusercontent.com/13835680/125326039-247ce680-e331-11eb-8c0f-bf03c1d598cf.png">
+
+4. Save the page.
+5. Go to the store page and add a product to your cart.
+6. Go to the newly created Checkout page.
+7. Make sure the newly created Checkout page is loaded without any errors.
+
+<img width="450" alt="image" src="https://user-images.githubusercontent.com/13835680/125326400-889faa80-e331-11eb-85b4-3f0e78268a4b.png">
+
 ## Blocks: Checkout with normal credit card
 
 1. Add products to the cart.
@@ -368,3 +405,24 @@ After completing steps from 'Set default payment method' change payment method a
 5. Pick saved card from Chrome payment UI.
 6. Order should be completed successfully.
 
+## Blocks: Save card at checkout
+
+1. Add products to the cart.
+2. Open a test page with 'Checkout' block.
+3. Fill in form details and checkout using the non-3DS test card `4242424242424242`. Check the **Save payment information to my account for future purchases** checkbox.
+
+<img width="493" alt="image" src="https://user-images.githubusercontent.com/13835680/125323391-40cb5400-e32e-11eb-9409-9d0cb823c58f.png">
+
+4. Order should be submitted successfully.
+
+Repeat the instructions, but use a 3DS test card instead: `4000002500003155`.
+
+## Blocks: Checkout with saved card
+
+1. Save card information in the store using testing instructions above.
+1. Go to the store page, add a product to the cart and proceed to checkout.
+1. Open a test page with 'Checkout' block.
+1. Select the previously saved non-3DS card from the list and place the order.
+1. Order should be submitted successfully.
+
+Repeat the instructions, but use the saved 3DS test card instead.

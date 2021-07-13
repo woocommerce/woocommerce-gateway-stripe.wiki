@@ -39,7 +39,7 @@ These flows will continually evolve as the plugin evolves with flows updated, ad
 | Shopper   | WooCommerce Blocks | Checkout with Payment Request                  | ✅                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-payment-request-button) |
 | Shopper   | WooCommerce Blocks | Save card at checkout                          | ✅                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-save-card-at-checkout) |
 | Shopper   | WooCommerce Blocks | Checkout with saved card                       | ✅                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-saved-card) |
-| Shopper   | WooCommerce Blocks | Purchase subscription product                  | ❌                   | - |
-| Shopper   | WooCommerce Blocks | Purchaser free trial subscription              | ❌                   | - |
-| Shopper   | WooCommerce Blocks | Purchase multiple subscriptions                | ❌                   | - |
+| Shopper   | WooCommerce Blocks | Purchase subscription product                  | ✅                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-purchase-subscription-product) |
+| Shopper   | WooCommerce Blocks | Purchase free trial subscription               | ✅                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-purchase-free-trial-subscription) |
+| Shopper   | WooCommerce Blocks | Purchase multiple subscriptions                | ✅                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-purchase-multiple-subscriptions) |
 

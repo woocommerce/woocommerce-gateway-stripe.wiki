@@ -48,6 +48,9 @@
 * [Blocks: Checkout with Payment Request](#blocks-checkout-with-payment-request-button)
 * [Blocks: Save card at checkout](#blocks-save-card-at-checkout)
 * [Blocks: Checkout with saved card](#blocks-checkout-with-saved-card)
+* [Blocks: Purchase subscription product](#blocks-purchase-subscription-product)
+* [Blocks: Purchase free trial subscription](#blocks-purchase-free-trial-subscription)
+* [Blocks: Purchase multiple subscriptions](#blocks-purchase-multiple-subscriptions)
 
 ## Manual plugin installation and setup
 
@@ -426,3 +429,15 @@ Repeat the instructions, but use a 3DS test card instead: `4000002500003155`.
 1. Order should be submitted successfully.
 
 Repeat the instructions, but use the saved 3DS test card instead.
+
+## Blocks: Purchase subscription product
+
+Repeat the instructions in [Purchase subscription product](#purchase-subscription-product) but on a cart page using the **Cart** block and a Checkout page using the **Checkout** block.
+
+## Blocks: Purchase free trial subscription
+
+Repeat the instructions in [Purchase free trial subscription](#purchase-free-trial-subscription) but on a cart page using the **Cart** block and a Checkout page using the **Checkout** block.
+
+## Blocks: Purchase multiple subscriptions
+
+Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-subscriptions) but on a cart page using the **Cart** block and a Checkout page using the **Checkout** block.

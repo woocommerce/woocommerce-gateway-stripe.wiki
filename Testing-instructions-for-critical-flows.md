@@ -436,12 +436,18 @@ Repeat the instructions, but use the saved 3DS test card instead.
 
 ## Blocks: Purchase subscription product
 
+> **Note:** The WooCommerce Subscriptions plugin did not support the Block-based checkout until v3.1.0, so you need to have WooCommerce Subscriptions v3.1.0 or newer installed on your store.
+
 Repeat the instructions in [Purchase subscription product](#purchase-subscription-product) but on a cart page using the **Cart** block and a Checkout page using the **Checkout** block.
 
 ## Blocks: Purchase free trial subscription
 
+> **Note:** The WooCommerce Subscriptions plugin did not support the Block-based checkout until v3.1.0, so you need to have WooCommerce Subscriptions v3.1.0 or newer installed on your store.
+
 Repeat the instructions in [Purchase free trial subscription](#purchase-free-trial-subscription) but on a cart page using the **Cart** block and a Checkout page using the **Checkout** block.
 
 ## Blocks: Purchase multiple subscriptions
+
+> **Note:** The WooCommerce Subscriptions plugin did not support the Block-based checkout until v3.1.0, so you need to have WooCommerce Subscriptions v3.1.0 or newer installed on your store.
 
 Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-subscriptions) but on a cart page using the **Cart** block and a Checkout page using the **Checkout** block.

@@ -8,6 +8,7 @@
 * [Checkout with Przelewy24](#checkout-with-przelewy24)
 * [Checkout with SEPA](#checkout-with-sepa)
 * [Checkout with Multibanco](#checkout-with-multibanco)
+* [Checkout with Alipay](#checkout-with-alipay)
 
 ## Checkout with iDEAL
 
@@ -170,3 +171,18 @@
     1. "Awaiting Multibanco payment Order status changed from Pending payment to On hold."
     2. "Order status changed from On hold to Processing."
     3. "Stripe charge complete (Charge ID: py_xxx)"
+
+## Checkout with Alipay
+
+> **Note:** Alipay is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+
+1. Go to **WooCommerce > Settings > Payments > Stripe Alipay – Alipay**.
+2. Toggle the **Enable/Disable** checkbox to on.
+3. Click **Save changes**.
+4. Go to the store page, add a product to the cart and proceed to checkout.
+5. Select **Alipay** and click **Place order**.
+6. You'll be brought to Stripe's **Alipay test payment page**. Click **Authorize test payment** to continue.
+7. You'll be brought to the store's **Order received** page. Note the **Order number**.
+8. Go to **WooCommerce > Orders**.
+9. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
+    * **Note:** If the product you purchased is digital the order should be set to **Completed**.

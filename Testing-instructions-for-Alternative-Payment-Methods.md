@@ -4,6 +4,8 @@
 * [Checkout with Sofort](#checkout-with-sofort)
 * [Checkout with SEPA](#checkout-with-sepa)
 * [Checkout with giropay](#checkout-with-giropay)
+* [Checkout with EPS](#checkout-with-eps)
+* [Checkout with Bancontact](#checkout-with-bancontact)
 
 ## Checkout with iDEAL
 
@@ -84,6 +86,42 @@
 7. Go to the store page, add a product to the cart and proceed to checkout.
 8. Select **Giropay** and click **Place order**.
 9. You'll be brought to Stripe's **giropay test payment page**. Click **Authorize test payment** to continue.
+10. You'll be brought to the store's **Order received** page. Note the **Order number**.
+11. Go to **WooCommerce > Orders**.
+12. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
+    * **Note:** If the product you purchased is digital the order should be set to **Completed**.
+
+## Checkout with EPS
+
+> **Note:** EPS is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+
+1. Go to **WooCommerce > Settings > General**.
+2. Select **Euro (€)** in the **Currency** drop-down.
+3. Click **Save changes**.
+4. Go to **WooCommerce > Settings > Payments > Stripe EPS – EPS**.
+5. Toggle the **Enable/Disable** checkbox to on.
+6. Click **Save changes**.
+7. Go to the store page, add a product to the cart and proceed to checkout.
+8. Select **EPS** and click **Place order**.
+9. You'll be brought to Stripe's **EPS test payment page**. Click **Authorize test payment** to continue.
+10. You'll be brought to the store's **Order received** page. Note the **Order number**.
+11. Go to **WooCommerce > Orders**.
+12. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
+    * **Note:** If the product you purchased is digital the order should be set to **Completed**.
+
+## Checkout with Bancontact
+
+> **Note:** Bancontact is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+
+1. Go to **WooCommerce > Settings > General**.
+2. Select **Euro (€)** in the **Currency** drop-down.
+3. Click **Save changes**.
+4. Go to **WooCommerce > Settings > Payments > Stripe Bancontact – Bancontact**.
+5. Toggle the **Enable/Disable** checkbox to on.
+6. Click **Save changes**.
+7. Go to the store page, add a product to the cart and proceed to checkout.
+8. Select **Bancontact** and click **Place order**.
+9. You'll be brought to Stripe's **Bancontact test payment page**. Click **Authorize test payment** to continue.
 10. You'll be brought to the store's **Order received** page. Note the **Order number**.
 11. Go to **WooCommerce > Orders**.
 12. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.

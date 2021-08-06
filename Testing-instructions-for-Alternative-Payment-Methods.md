@@ -2,6 +2,7 @@
 
 * [Checkout with iDEAL](#checkout-with-ideal)
 * [Checkout with Sofort](#checkout-with-sofort)
+* [Checkout with SEPA](#checkout-with-sepa)
 
 ## Checkout with iDEAL
 
@@ -17,7 +18,7 @@
 8. Select **iDeal** and click **Place order**.
 9. You'll be brought to Stripe's **iDEAL test payment page**. Click **Authorize test payment** to continue.
 10. You'll be brought to the store's **Order received** page. Note the **Order number**.
-11. Go to **WooCommerce > Orders**
+11. Go to **WooCommerce > Orders**.
 12. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
@@ -41,6 +42,30 @@
 
 10. You'll be brought to Stripe's **Sofort test payment page**. Click **Authorize test payment** to continue.
 11. You'll be brought to the store's **Order received** page. Note the **Order number**.
-12. Go to **WooCommerce > Orders**
-13. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
+12. Go to **WooCommerce > Orders**.
+13. Find the order you just created (see order number from step 11) and make sure the status is set to **Processing**.
+    * **Note:** If the product you purchased is digital the order should be set to **Completed**.
+
+
+## Checkout with SEPA
+
+> **Note:** SEPA payments are not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+
+> **Note:** It's important that [webhooks are set up correctly](https://docs.woocommerce.com/document/stripe/#webhooks) for SEPA payments to work correctly.
+
+1. Go to **WooCommerce > Settings > General**.
+2. Select **Euro (€)** in the **Currency** drop-down.
+3. Click **Save changes**.
+4. Go to **WooCommerce > Settings > Payments > Stripe SEPA Direct Debit – SEPA Direct Debit**.
+5. Toggle the **Enable/Disable** checkbox to on.
+6. Click **Save changes**.
+7. Go to the store page, add a product to the cart and proceed to checkout.
+8. Select **SEPA Direct Debit**
+9. Enter `DE08370400440532013003` as the IBAN Number and click **Place order**.
+10. You'll be brought to the store's **Order received** page. Note the **Order number**.
+11. Go to **WooCommerce > Orders**.
+12. Find the order you just created (see order number from step 10) and make sure the status is set to **On hold**.
+13. Wait 3 minutes.
+14. Reload the **WooCommerce > Orders** page.
+15. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.

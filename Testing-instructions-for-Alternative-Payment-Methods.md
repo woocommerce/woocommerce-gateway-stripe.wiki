@@ -23,6 +23,8 @@
 
 ## Checkout with Sofort
 
+> **Note:** Sofort is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+
 > **Note:** You'll need an address in Germany to pay via Sofort. You can generate a fake address that will work [here](https://www.fakeaddressgenerator.com/World/Germany_address_generator).
 
 1. Go to **WooCommerce > Settings > General**.

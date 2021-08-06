@@ -60,7 +60,7 @@
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Go to the store page, add a product to the cart and proceed to checkout.
-8. Select **SEPA Direct Debit**
+8. Select **SEPA Direct Debit**.
 9. Enter `DE08370400440532013003` as the IBAN Number and click **Place order**.
 10. You'll be brought to the store's **Order received** page. Note the **Order number**.
 11. Go to **WooCommerce > Orders**.

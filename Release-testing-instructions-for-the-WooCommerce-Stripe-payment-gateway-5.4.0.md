@@ -1,6 +1,6 @@
 ## Table of Contents
 
-- [Ensure payment dialog won't ask for Shipping details when no Shipping Zones are defined](#ensure-payment-dialog-won't-ask-for-Shipping-details-when-no-Shipping-Zones-are-defined)
+- [Ensure payment dialog won't ask for Shipping details when no Shipping Zones are defined](#ensure-payment-dialog-wont-ask-for-Shipping-details-when-no-Shipping-Zones-are-defined)
 - [Ensure an order with a custom order status is updated properly during payment processing](#ensure-an-order-with-a-custom-order-status-is-updated-properly-during-payment-processing)
 
 

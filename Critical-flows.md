@@ -42,4 +42,16 @@ These flows will continually evolve as the plugin evolves with flows updated, ad
 | Shopper   | WooCommerce Blocks | Purchase subscription product                  | ✅                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-purchase-subscription-product) |
 | Shopper   | WooCommerce Blocks | Purchase free trial subscription               | ✅                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-purchase-free-trial-subscription) |
 | Shopper   | WooCommerce Blocks | Purchase multiple subscriptions                | ✅                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-purchase-multiple-subscriptions) |
+| Shopper | APMs | Checkout with iDEAL      | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-ideal) |
+| Shopper | APMs | Checkout with Sofort     | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sofort) |
+| Shopper | APMs | Checkout with giropay    | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-giropay) |
+| Shopper | APMs | Checkout with EPS        | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-eps) |
+| Shopper | APMs | Checkout with Bancontact | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-bancontact) |
+| Shopper | APMs | Checkout with Przelewy24 | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-przelewy24) |
+| Shopper | APMs | Checkout with SEPA       | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sepa) |
+| Shopper | APMs | Checkout with Multibanco | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-multibanco) |
+| Shopper | APMs | Checkout with Alipay.    | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-alipay) |
+
+
+
 

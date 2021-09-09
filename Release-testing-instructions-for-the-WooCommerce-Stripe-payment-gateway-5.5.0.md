@@ -62,8 +62,6 @@ add_filter( 'wc_stripe_show_payment_request_on_cart', 'hide_prb_on_cart_page' );
 13. Make sure the PRBs are loaded on the store's **Checkout** page (both Blocks and Shortcode versions).
 14. Make sure the PRBs are not loaded on the store's **Cart** page (both Blocks and Shortcode versions).
 15. Make sure the PRBs are not loaded on any of the store's **Product** pages.
-16. Open phpMyAdmin, navigate to the **wp_options** table, toggle **Show all** on, search for **woocommerce_stripe_settings**, and click **Edit**.
-17. Make sure the configuration array has a section that says: `s:25:"payment_request_button_locations";a:1:{i:0;s:8:"checkout";}`.
 
 Now repeat this test with all possible combinations of the snippets enabled/disabled in step 8. Here's a table to help guide you through which filters should be enabled, and the results you should expect
 

@@ -302,7 +302,7 @@ Follow the steps for checkout with a normal card but using the following test ca
 3. As a Shopper add both products to the cart and complete checkout.
 4. Navigate to 'My account -> Subscriptions'.
 5. Ensure the listing contains two new entries, click the 'View' button on the right side of each entry.
-6. Ensure 'Subscription totals' section lists the subscription products with the correct price.
+6. Ensure 'Subscription totals' section lists the subscription product with the correct price.
 
 ## Renew subscription
 

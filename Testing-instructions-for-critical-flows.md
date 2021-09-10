@@ -285,13 +285,23 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 > **Note:** "Payment Request" option ( Apple Pay, Google Pay, etc. ) will be disabled for subscriptions with free trial if the product isn't virtual or downloadable. This is a limitation of checkout flow and not an issue.
 
-## Purchase multiple subscriptions
+## Purchase multiple subscriptions (same schedule)
 
 1. As a Merchant create 2 subscription products (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
-2. As a Shopper add both products to the cart and complete checkout.
-3. Navigate to 'My account -> Subscriptions'.
-4. Ensure the listing contains only one new entry, click the 'View' button on the right side of the entry.
-5. Ensure 'Subscription totals' section lists the subscription products with the correct price.
+2. The subscription products should use an identical schedule, e.g. both daily, both weekly, both monthly, etc. 
+3. As a Shopper add both products to the cart and complete checkout.
+4. Navigate to 'My account -> Subscriptions'.
+5. Ensure the listing contains only one new entry, click the 'View' button on the right side of the entry.
+6. Ensure 'Subscription totals' section lists the subscription products with the correct price.
+
+## Purchase multiple subscriptions (differing schedules)
+
+1. As a Merchant create 2 subscription products (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+2. The subscription products should use differing schedules, e.g. one weekly and one monthly. 
+3. As a Shopper add both products to the cart and complete checkout.
+4. Navigate to 'My account -> Subscriptions'.
+5. Ensure the listing contains two new entries, click the 'View' button on the right side of each entry.
+6. Ensure 'Subscription totals' section lists the subscription products with the correct price.
 
 ## Renew subscription
 

@@ -23,7 +23,8 @@
 
 * [Purchase subscription product](#purchase-subscription-product)
 * [Purchaser free trial subscription](#purchase-free-trial-subscription)
-* [Purchase multiple subscriptions](#purchase-multiple-subscriptions)
+* [Purchase multiple subscriptions (same schedule)](#purchase-multiple-subscriptions-same-schedule)
+* [Purchase multiple subscriptions (differing schedules)](#purchase-multiple-subscriptions-differing-schedules)
 * [Renew subscription](#renew-subscription)
 * [Change payment method to new card](#change-payment-method-to-new-card)
 * [Change payment method to saved card](#change-payment-method-to-saved-card)

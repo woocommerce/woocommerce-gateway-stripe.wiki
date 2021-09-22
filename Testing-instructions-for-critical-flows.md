@@ -9,6 +9,8 @@
 * [Checkout with SCA card](#checkout-with-sca-card)
 * [Checkout failures (with various cards)](#checkout-failures-with-various-cards)
 * [Checkout with Payment Request](#checkout-with-payment-request)
+* [Add new payment method](#add-new-payment-method)
+* [Delete payment method](#delete-payment-method)
 
 ### Merchant
 
@@ -16,8 +18,7 @@
 * [Full refund](#full-refund)
 * [Partial refund](#partial-refund)
 * [Refund failure](#refund-failure)
-* [Add new payment method](#add-new-payment-method)
-* [Delete payment method](#delete-payment-method)
+
 
 ### Shopper (subscriptions)
 

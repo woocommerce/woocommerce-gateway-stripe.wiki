@@ -48,7 +48,7 @@
 1. Create an new order in WooCommerce Backend. Set status to pending payment and add a product to the order.
 3. Click **Customer payment page →**
 4. Make payment with each UPE payment method.
-4. Order should be successfully marked as paid.
+4. Order should transition to the processing status. 
 
 ## Test UPE element reasonable matches current theme
 

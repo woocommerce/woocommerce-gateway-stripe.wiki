@@ -50,11 +50,6 @@ The new payment experience, also known as Universal Payment Element (UPE) provid
 7. It should work
 8. Repeat for SEPA, Bancontact, Sofort and iDeal.
 
-## Test paying for an existing order on the order page.
-1. Create an new order in WooCommerce Backend. Set status to pending payment and add a product to the order.
-3. Click **Customer payment page →**
-4. Make payment with each UPE payment method.
-4. Order should transition to the processing status. 
 -->
 
 ## Test UPE element reasonably matches current theme
@@ -133,3 +128,9 @@ Install and activate several WordPress themes and check:
 * [Checkout with Multibanco](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-multibanco)
 * [Checkout with Alipay](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-alipay)
 
+## Test paying for an existing order on the order page.
+1. Ensure **Try the new payment experience** (UPE) is enabled.
+2. Create a new order in WooCommerce Backend. Set status to pending payment and add a product to the order.
+3. Click **Customer payment page →**
+4. Make payment with each UPE payment method.
+5. Order should transition to the processing status. 

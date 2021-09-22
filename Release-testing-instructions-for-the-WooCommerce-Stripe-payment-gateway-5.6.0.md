@@ -23,6 +23,14 @@
 
 ## Test Checking out with Saved Payment method. 
 
+## Test adding a new Saved Payment method on the account page.
+
+## Test paying for an existing order on the order page.
+
+## Test UPE element reasonable matches current theme
+
+## Test UPE works with subscriptions
+
 
 
 

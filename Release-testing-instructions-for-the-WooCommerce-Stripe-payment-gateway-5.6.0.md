@@ -9,7 +9,7 @@
 3. Click **Save Changes** at bottom of the page.
 4. When page reloads check that the enabled payments methods at the bottom of the page match the same stripe payment gateways which were enabled before UPE was enabled, except Multibanco and Allipay which are not supported by UPE.
 5. Toggle a few payment methods.
-6. Disable UPE be un-checking **Try the new payment experience**.
+6. Disable UPE by un-checking **Try the new payment experience**.
 7. View which gateways are enabled on the main **WooCommerce -> Settings -> Payments** page. They should match what was enabled in the UPE settings.
 
 ## Test Checking out with UPE

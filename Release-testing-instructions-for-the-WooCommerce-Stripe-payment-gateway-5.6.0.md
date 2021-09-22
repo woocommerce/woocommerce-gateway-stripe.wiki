@@ -22,8 +22,27 @@
 6. Repeat for each payment method.
 
 ## Test Checking out with Saved Payment method. 
+1. Go to **WooCommerce -> Settings -> Payments -> Stripe**
+2. Check **Try the new payment experience**.
+6. Check **Enable Payment via Saved Cards**.
+3. Click **Save Changes** at bottom of the page.
+5. Enable payment methods which support saving for use later: Card, SEPA, Bancontact, Sofort, iDeal
+9. Add Product to cart and checkout with Card. Check **Save payment information to my account for future purchases.**
+10. Add a product to card again and checkout choosing saved payment method.
+11. Repeat for SEPA, Bancontact, Sofort and iDeal.
 
 ## Test adding a new Saved Payment method on the account page.
+1. Go to **WooCommerce -> Settings -> Payments -> Stripe**
+2. Check **Try the new payment experience**.
+6. Check **Enable Payment via Saved Cards**.
+3. Click **Save Changes** at bottom of the page.
+4. Login with customer account.
+3. Go to **My Account -> Payment Methods**, click on **Add Payment Method**. 
+4. Add a Credit card with a test CC #.
+5. Click **Make default** on the new payment method.
+6. Attempt to checkout with the new method.
+7. It should work
+8. Repeat for SEPA, Bancontact, Sofort and iDeal.
 
 ## Test paying for an existing order on the order page.
 

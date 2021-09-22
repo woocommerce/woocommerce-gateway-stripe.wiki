@@ -4,6 +4,8 @@
 
 The new payment experience, also known as Universal Payment Element (UPE) provides a new checkout experience, supporting multiple local payment methods in the same UI component. Please read "UPE element" as the new UI checkout component, and "UPE payment methods" as the payment methods supported under this new checkout component.
 
+<img width="310" alt="UPE checkout" src="https://user-images.githubusercontent.com/5509901/134406066-5914af22-b1e5-4024-822c-4ddfd83547f7.png">
+
 ## Test activating UPE enables the correct payment methods.
 
 1. Go to **WooCommerce -> Settings -> Payments**

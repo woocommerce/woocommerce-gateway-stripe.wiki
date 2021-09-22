@@ -51,8 +51,14 @@
 4. Order should transition to the processing status. 
 
 ## Test UPE element reasonable matches current theme
+Install and activate several WordPress theme and check:
+* Css rules are read from the theme and passed to the UPE iFrame.
+* The selected payment method in the UPE should have the same color as the place order button
+* The text inputs in the UPE element should have the same background and border colors as the rest of the inputs on the page
+
 
 ## Test UPE works with subscriptions
+
 
 
 

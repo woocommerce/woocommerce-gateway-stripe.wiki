@@ -161,3 +161,7 @@ Note: Make sure to enable the payment methods below under the "New payment exper
 10. Next as a logged in customer visit the My Account > Payment Methods page.
 11. Click Add Payment Method button (ensure saved cards are enabled if it is not present).
 12. Run through some of the same tests listed above with empty/partially filled/then fully filled fields on both CC and SEPA and confirm that the proper error messages are displayed and no console errors are shown.
+
+## Exploratory testing with UPE enabled
+
+Please perform some exploratory testing around the checkout flows and **WooCommerce > Payments > Stripe** settings with UPE enabled and let us know if you find any errors or inconsistencies.

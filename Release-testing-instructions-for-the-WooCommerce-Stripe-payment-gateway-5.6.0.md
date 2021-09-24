@@ -16,7 +16,8 @@ The new payment experience, also known as Universal Payment Element (UPE) provid
 4. When page reloads check that the enabled payments methods at the bottom of the page match the same stripe payment gateways which were enabled before UPE was enabled, except Multibanco and Alipay which are not supported by UPE.
 5. Toggle a few payment methods.
 6. Disable UPE by un-checking **Try the new payment experience**.
-7. View which gateways are enabled on the main **WooCommerce -> Settings -> Payments** page. They should match what was enabled in the UPE settings.
+7. Click **Save Changes** at bottom of the page.
+8. View which gateways are enabled on the main **WooCommerce -> Settings -> Payments** page. They should match what was enabled in the UPE settings.
 
 <!-- We should request a re-run of the critical flows whenever possible, so we don't need to duplicate testing instructions
 
@@ -24,7 +25,7 @@ The new payment experience, also known as Universal Payment Element (UPE) provid
 1. Go to **WooCommerce -> Settings -> Payments -> Stripe**
 2. Check **Try the new payment experience**.
 3. Click **Save Changes** at bottom of the page.
-5. Enable all payment methods. Card, SEPA, Bancontact, Sofort, Giropay, EPS, iDeal, P24.
+5. Enable all payment methods. Card, SEPA, Bancontact, SOFORT, Giropay, EPS, iDeal, P24.
 4. Add product to cart and go to checkout.
 5. Select Card. Enter test CC #.
 6. Repeat for each payment method.
@@ -120,17 +121,18 @@ Install and activate several WordPress themes and check:
 
 ### Alternative Payment Methods (APMs)
 
+Note: Make sure to enable the payment methods below under the "New payment experience" setting.
+
 * [Checkout with iDEAL](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-ideal)
 * [Checkout with Sofort](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sofort)
-* [Checkout with giropay](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-giropay)
+* [Checkout with Giropay](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-giropay)
 * [Checkout with EPS](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-eps)
 * [Checkout with Bancontact](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-bancontact)
 * [Checkout with Przelewy24](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-przelewy24)
 * [Checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sepa)
-* [Checkout with Multibanco](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-multibanco)
-* [Checkout with Alipay](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-alipay)
 
 ## Test paying for an existing order on the order page.
+
 1. Ensure **Try the new payment experience** (UPE) is enabled.
 2. Create a new order in WooCommerce Backend. Set status to pending payment and add a product to the order.
 3. Click **Customer payment page →**

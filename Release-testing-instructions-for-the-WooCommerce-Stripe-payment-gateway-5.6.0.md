@@ -80,7 +80,7 @@ Install and activate several WordPress themes and check:
 
 ### Merchant
 
-* [Manual capture](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#manual-capture) - Note: With manual capture enabled, "card" will be the only UPE method available regardless of what is chosen in the admin.
+* [Manual capture](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#manual-capture) - Note: With manual capture enabled, "card" will be the only UPE method available regardless of what is chosen in the admin. While this is counter-intuitive and may seem like a bug, it is expected behavior for _this_ release.
 * [Full refund](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#full-refund)
 * [Partial refund](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#partial-refund)
 * [Refund failure](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#refund-failure)

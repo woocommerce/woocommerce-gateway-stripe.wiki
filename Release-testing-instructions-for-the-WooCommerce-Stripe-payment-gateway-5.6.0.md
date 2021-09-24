@@ -65,7 +65,7 @@ Install and activate several WordPress themes and check:
 ## Critical flows with UPE
 
 * Ensure **Try the new payment experience** (UPE) is enabled.
-* Please re-run the following critical flows:
+* Please re-run the critical flows below. Note these are slightly different from the [critical flows](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows) page and there are more tests at the bottom.
 
 ### Shopper
 
@@ -130,6 +130,14 @@ Note: Make sure to enable the payment methods below under the "New payment exper
 * [Checkout with Bancontact](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-bancontact)
 * [Checkout with Przelewy24](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-przelewy24)
 * [Checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sepa)
+
+## Test SEPA Subscriptions
+
+1. Ensure **Try the new payment experience** (UPE) is enabled.
+2. Ensure SEPA Direct Debit is enabled.
+3. Follow the instructions in [checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sepa) to be able to listen to webhooks and accept SEPA orders.
+4. Repeat the [Shopper (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#shopper-subscriptions) tests with SEPA instead of card.
+5. Repeat the [Merchant (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#shopper-subscriptions) tests with SEPA instead of card.
 
 ## Test paying for an existing order on the order page.
 

@@ -1,0 +1,1 @@
+Fill in testing instructions for the WooCommerce Stripe payment gateway 5.8.0

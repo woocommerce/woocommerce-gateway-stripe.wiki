@@ -29,3 +29,59 @@
 12. Make sure you can interact with the Payment Request Button (i.e. button is clickable, and not greyed out).
 13. Change the number of items in the cart.
 14. Again, make sure the Payment Request Button is still active (i.e. button is clickable, and not greyed out).
+
+## Pre-orders
+
+> **Note:** The tests below require [WooCommerce Pre-Orders](https://woocommerce.com/products/woocommerce-pre-orders/). Make sure you have it installed and active.
+
+> **Note:** Pre-orders is currently not compatible with the blocks checkout.
+
+> **Note:** For SEPA payments, make sure you follow [these steps](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sepa) in order to listen for webhooks, etc.
+
+### Pre-orders with charge upon release.
+
+1. Create a pre-order product with charge upon release:
+- a. As a merchant, navigate to Products > Add new.
+- b. Set the product title to: "Pre-order product with charge upon release".
+- c. Under product data, add a regular price of 10.
+- d. Select pre-orders.
+- e. Check "Enable pre-orders for this product".
+- f. Set an availability time in the future.
+- g. Select when to charge: "Upon release".
+- h. Click "Publish".
+2. Paying with "new checkout experience" disabled:
+- a. As a merchant, make sure "new checkout experience" is disabled under **WooCommerce > Settings > Payments > Stripe**.
+- b. As a shopper, add the pre-order product to the cart and proceed to checkout.
+- c. Pay with a new credit card.
+- d. Make sure the order details page has a description at the top saying that you will be automatically charged for your order.
+- e. As a merchant, navigate to **WooCommerce > Pre-Orders**.
+- f. Select the recently purchased pre-order, go to **Bulk Actions > Complete > Apply**.
+- g. Make sure the pre-order icon is changed to blue "Completed", and that the related order is "Processing".
+- h. Please repeat the steps a-g with a saved credit card, and then with SEPA.
+3. Paying with "new checkout experience" enabled:
+- a. As a merchant, make sure "new checkout experience" is enabled under **WooCommerce > Settings > Payments > Stripe**.
+- b. Repeat steps b-h from step 2.
+
+### Pre-orders with charge upfront.
+1. Create a pre-order product with charge upfront:
+- a. As a merchant, navigate to Products > Add new.
+- b. Set the product title to: "Pre-order product with charge upfront".
+- c. Under product data, add a regular price of 10.
+- d. Select pre-orders.
+- e. Check "Enable pre-orders for this product".
+- f. Set an availability time in the future.
+- g. Select when to charge: "Upfront".
+- h. Click "Publish".
+2. Paying with "new checkout experience" disabled:
+- a. As a merchant, make sure "new checkout experience" is disabled under **WooCommerce > Settings > Payments > Stripe**.
+- b. As a shopper, add the pre-order product to the cart and proceed to checkout.
+- c. Pay with a new credit card.
+- d. Make sure the order details page has a description at the top saying that your order has been received, and no mentions of automatic payments in a future date.
+- e. As a merchant, navigate to **WooCommerce > Orders** and make sure recently created order has a status of "Pre-ordered", and the order amount has already been charged.
+- f. As a merchant, navigate to **WooCommerce > Pre-Orders**.
+- g. Select the recently purchased pre-order, go to **Bulk Actions > Complete > Apply**.
+- h. Make sure the pre-order icon is changed to blue "Completed", and that the related order is "Processing".
+- i. Please repeat the steps a-h with a saved credit card, and then with SEPA.
+3. Paying with "new checkout experience" enabled:
+- a. As a merchant, make sure "new checkout experience" is enabled under **WooCommerce > Settings > Payments > Stripe**.
+- b. Repeat steps b-i from step 2 also with Bancontact and iDEAL.

@@ -38,6 +38,21 @@
 
 > **Note:** For SEPA payments, make sure you follow [these steps](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sepa) in order to listen for webhooks, etc.
 
+## Make sure you can pay with a saved card after failing 3DS authentication when using UPE
+
+> **Note:** [UPE must be enabled](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Release-testing-instructions-for-the-WooCommerce-Stripe-payment-gateway-5.6.0#how-to-test-the-new-payment-experience---universal-payment-element-upe).
+
+1. Save `4000000000003220` as a payment method to your account
+1. Add any product to your cart and go to the checkout page
+2. Checkout with the saved `4000000000003220` card
+2. Fail the 3DS authentication
+3. Checkout again with the same card
+4. Complete the 3DS auth successfully
+6. Go to **WooCommerce > Orders**
+7. Make sure the payment was successful (order status should be **Processing** or **Completed**).
+8. Go to your Stripe dashboard
+9. Note that the payment has a status of **Succeeded**
+
 ### Pre-orders with charge upon release.
 
 1. Create a pre-order product with charge upon release:
@@ -85,3 +100,4 @@
 3. Paying with "new checkout experience" enabled:
 - a. As a merchant, make sure "new checkout experience" is enabled under **WooCommerce > Settings > Payments > Stripe**.
 - b. Repeat steps b-i from step 2 also with Bancontact and iDEAL.
+

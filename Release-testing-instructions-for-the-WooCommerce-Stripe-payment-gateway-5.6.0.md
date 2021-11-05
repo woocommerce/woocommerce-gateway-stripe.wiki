@@ -65,85 +65,85 @@ Install and activate several WordPress themes and check:
 ## Critical flows with UPE
 
 * Ensure **Try the new payment experience** (UPE) is enabled.
-* Please re-run the critical flows below. Note these are slightly different from the [critical flows](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows) page and there are more tests at the bottom.
+* Please re-run the critical flows below. Note these are slightly different from the [critical flows](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience) page and there are more tests at the bottom.
 
 ### Shopper
 
-* [Checkout with normal credit card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-normal-credit-card)
-* [Save card at checkout](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#save-card-at-checkout)
-* [Checkout with saved card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-saved-card)
-* [Checkout with SCA card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sca-card)
-* [Checkout failures (with various cards)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-failures-with-various-cards)
-* [Checkout with Payment Request](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-payment-request)
-* [Add new payment method](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#add-new-payment-method)
-* [Delete payment method](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#delete-payment-method)
+* [Checkout with normal credit card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-normal-credit-card)
+* [Save card at checkout](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#save-card-at-checkout)
+* [Checkout with saved card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-saved-card)
+* [Checkout with SCA card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-sca-card)
+* [Checkout failures (with various cards)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-failures-with-various-cards)
+* [Checkout with Payment Request](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-payment-request)
+* [Add new payment method](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#add-new-payment-method)
+* [Delete payment method](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#delete-payment-method)
 
 ### Merchant
 
-* [Manual capture](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#manual-capture) - Note: With manual capture enabled, "card" will be the only UPE method available regardless of what is chosen in the admin. While this is counter-intuitive and may seem like a bug, it is expected behavior for _this_ release.
-* [Full refund](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#full-refund)
-* [Partial refund](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#partial-refund)
-* [Refund failure](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#refund-failure)
+* [Manual capture](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#manual-capture) - Note: With manual capture enabled, "card" will be the only UPE method available regardless of what is chosen in the admin. While this is counter-intuitive and may seem like a bug, it is expected behavior for _this_ release.
+* [Full refund](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#full-refund)
+* [Partial refund](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#partial-refund)
+* [Refund failure](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#refund-failure)
 
 ### Shopper (subscriptions)
 
-* [Purchase subscription product](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#purchase-subscription-product)
-* [Purchaser free trial subscription](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#purchase-free-trial-subscription)
-* [Purchase multiple subscriptions (same schedule)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#purchase-multiple-subscriptions-same-schedule)
-* [Purchase multiple subscriptions (differing schedules)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#purchase-multiple-subscriptions-differing-schedules)
-* [Renew subscription](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#renew-subscription)
-* [Change payment method to new card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#change-payment-method-to-new-card)
-* [Change payment method to saved card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#change-payment-method-to-saved-card)
-* [Set default payment method](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#set-default-payment-method)
-* [Change default payment method](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#change-default-payment-method)
+* [Purchase subscription product](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#purchase-subscription-product)
+* [Purchaser free trial subscription](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#purchase-free-trial-subscription)
+* [Purchase multiple subscriptions (same schedule)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#purchase-multiple-subscriptions-same-schedule)
+* [Purchase multiple subscriptions (differing schedules)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#purchase-multiple-subscriptions-differing-schedules)
+* [Renew subscription](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#renew-subscription)
+* [Change payment method to new card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#change-payment-method-to-new-card)
+* [Change payment method to saved card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#change-payment-method-to-saved-card)
+* [Set default payment method](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#set-default-payment-method)
+* [Change default payment method](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#change-default-payment-method)
 
 ### Merchant (subscriptions)
 
-* [Renew subscription automatically](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#renew-subscription-automatically)
-* [Renew subscription manually](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#renew-subscription-manually)
+* [Renew subscription automatically](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#renew-subscription-automatically)
+* [Renew subscription manually](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#renew-subscription-manually)
 
 ### Blocks: Merchant
 
-* [Blocks: Create a Cart page with the Cart Block](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-create-a-cart-page-with-the-cart-block)
-* [Blocks: Create a Checkout page with the Checkout Block](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-create-a-checkout-page-with-the-checkout-block)
+* [Blocks: Create a Cart page with the Cart Block](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-create-a-cart-page-with-the-cart-block)
+* [Blocks: Create a Checkout page with the Checkout Block](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-create-a-checkout-page-with-the-checkout-block)
 
 ### Blocks: Shopper
 
-* [Blocks: Checkout with normal credit card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-normal-credit-card)
-* [Blocks: Checkout with SCA card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-sca-card)
-* [Blocks: Checkout failures (with various cards)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-checkout-failures-with-various-cards)
-* [Blocks: Checkout with Payment Request](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-payment-request-button)
-* [Blocks: Save card at checkout](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-save-card-at-checkout)
-* [Blocks: Checkout with saved card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-checkout-with-saved-card)
-* [Blocks: Purchase subscription product](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-purchase-subscription-product)
-* [Blocks: Purchase free trial subscription](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-purchase-free-trial-subscription)
-* [Blocks: Purchase multiple subscriptions](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#blocks-purchase-multiple-subscriptions)
+* [Blocks: Checkout with normal credit card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-checkout-with-normal-credit-card)
+* [Blocks: Checkout with SCA card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-checkout-with-sca-card)
+* [Blocks: Checkout failures (with various cards)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-checkout-failures-with-various-cards)
+* [Blocks: Checkout with Payment Request](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-checkout-with-payment-request-button)
+* [Blocks: Save card at checkout](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-save-card-at-checkout)
+* [Blocks: Checkout with saved card](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-checkout-with-saved-card)
+* [Blocks: Purchase subscription product](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-purchase-subscription-product)
+* [Blocks: Purchase free trial subscription](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-purchase-free-trial-subscription)
+* [Blocks: Purchase multiple subscriptions](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#blocks-purchase-multiple-subscriptions)
 
 ### Alternative Payment Methods (APMs)
 
 Note: Make sure to enable the payment methods below under the "New payment experience" setting.
 
-* [Checkout with iDEAL](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-ideal)
-* [Checkout with Sofort](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sofort)
-* [Checkout with Giropay](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-giropay)
-* [Checkout with EPS](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-eps)
-* [Checkout with Bancontact](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-bancontact)
-* [Checkout with Przelewy24](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-przelewy24)
-* [Checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sepa)
+* [Checkout with iDEAL](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-ideal)
+* [Checkout with Sofort](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-sofort)
+* [Checkout with Giropay](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-giropay)
+* [Checkout with EPS](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-eps)
+* [Checkout with Bancontact](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-bancontact)
+* [Checkout with Przelewy24](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-przelewy24)
+* [Checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-sepa)
 
 ## Test SEPA Subscriptions
 
 1. Ensure **Try the new payment experience** (UPE) is enabled.
 2. Ensure SEPA Direct Debit is enabled.
-3. Follow the instructions in [checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-sepa) to be able to listen to webhooks and accept SEPA orders.
-4. Repeat the [Shopper (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#shopper-subscriptions) tests with SEPA instead of card.
-5. Repeat the [Merchant (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#shopper-subscriptions) tests with SEPA instead of card.
+3. Follow the instructions in [checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-sepa) to be able to listen to webhooks and accept SEPA orders.
+4. Repeat the [Shopper (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#shopper-subscriptions) tests with SEPA instead of card.
+5. Repeat the [Merchant (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#shopper-subscriptions) tests with SEPA instead of card.
 
 ## Test paying for an existing order on the order page.
 
 1. Ensure **Try the new payment experience** (UPE) is enabled.
 2. Create a new order in WooCommerce Backend. Set status to pending payment and add a product to the order.
-3. Click **Customer payment page →**
+3. Click **Customer payment page ‚Üí**
 4. Make payment with each UPE payment method.
 5. Order should transition to the processing status. 
 
@@ -165,3 +165,4 @@ Note: Make sure to enable the payment methods below under the "New payment exper
 ## Exploratory testing with UPE enabled
 
 Please perform some exploratory testing around the checkout flows and **WooCommerce > Payments > Stripe** settings with UPE enabled and let us know if you find any errors or inconsistencies.
+

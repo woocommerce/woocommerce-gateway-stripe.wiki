@@ -67,6 +67,8 @@
 * [Checkout with Alipay](#checkout-with-alipay)
 
 
+# Shopper
+
 ## Manual plugin installation and setup
 
 1. Create a new site, install WooCommerce, and finish the setup wizard using United States address as a store address without selecting Stripe on **Business Details** step.
@@ -157,6 +159,32 @@ Follow the steps for checkout with a normal card but using the following test ca
 3. Try to pay with that card using the Payment Request button.
 4. Order should be completed successfully.
 
+
+## Add new payment method
+
+1. As a Shopper navigate to 'My account -> Payment methods' and click 'Add payment method' button.
+2. Observe the following form:
+
+<img width="633" alt="image" src="https://user-images.githubusercontent.com/13835680/125149763-5b34e000-e12a-11eb-8103-aeba4895a595.png">
+
+3. Fill the form in with card number `4242424242424242`, expiration date in future, and any CVC code.
+4. Click 'Add payment method' button.
+5. Observe 'Payment method successfully added.' success message.
+6. Observe the payment method listed:
+
+![](https://cldup.com/SuZZsx2JMH.png)
+
+## Delete payment method
+
+1. After a payment method being added in 'Add new payment method', note the 'Delete' button located on the right side of the payment method entry.
+2. Click the 'Delete' button.
+3. Observe 'Payment method deleted.' success message.
+4. Observe the payment method is not listed anymore:
+
+![](https://cldup.com/1ZfoqvNcFF.png)
+
+# Merchant
+
 ## Manual capture
 
 > **Note:** It's important that [webhooks are set up correctly](https://docs.woocommerce.com/document/stripe/#webhooks) for the manual capture to work correctly.
@@ -241,28 +269,7 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 <img width="489" alt="image" src="https://user-images.githubusercontent.com/13835680/125149738-36406d00-e12a-11eb-9f0b-e7dca6386645.png">
 
-## Add new payment method
-
-1. As a Shopper navigate to 'My account -> Payment methods' and click 'Add payment method' button.
-2. Observe the following form:
-
-<img width="633" alt="image" src="https://user-images.githubusercontent.com/13835680/125149763-5b34e000-e12a-11eb-8103-aeba4895a595.png">
-
-3. Fill the form in with card number `4242424242424242`, expiration date in future, and any CVC code.
-4. Click 'Add payment method' button.
-5. Observe 'Payment method successfully added.' success message.
-6. Observe the payment method listed:
-
-![](https://cldup.com/SuZZsx2JMH.png)
-
-## Delete payment method
-
-1. After a payment method being added in 'Add new payment method', note the 'Delete' button located on the right side of the payment method entry.
-2. Click the 'Delete' button.
-3. Observe 'Payment method deleted.' success message.
-4. Observe the payment method is not listed anymore:
-
-![](https://cldup.com/1ZfoqvNcFF.png)
+# Shopper (subscriptions)
 
 ## Purchase subscription product
 
@@ -351,6 +358,8 @@ After completing steps from 'Set default payment method' change payment method a
 1. Make sure to mark 'Update the payment method used for all of my current subscriptions (optional)' checkbox when changing the payment method.
 2. Ensure both subscription entries are using the new payment method.
 
+# Merchant (subscriptions)
+
 ## Renew subscription automatically
 
 1. As a Merchant create a subscription product (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
@@ -378,6 +387,8 @@ After completing steps from 'Set default payment method' change payment method a
 7. Observe 2 buttons for 'Actions'. Click 'Renew now' button.
 8. Ensure you are landed to the checkout page and can complete the checkout.
 9. Navigate to 'My account -> Subscriptions -> View Subscription' and ensure the subscription is updated and a new order entry is attached under 'Related orders'.
+
+# Blocks: Merchant
 
 ## Blocks: Create a Cart page with the Cart Block
 
@@ -408,6 +419,8 @@ After completing steps from 'Set default payment method' change payment method a
 7. Make sure the newly created Checkout page is loaded without any errors.
 
 <img width="450" alt="image" src="https://user-images.githubusercontent.com/13835680/125326400-889faa80-e331-11eb-85b4-3f0e78268a4b.png">
+
+# Blocks: Shopper
 
 ## Blocks: Checkout with normal credit card
 
@@ -482,6 +495,8 @@ Repeat the instructions in [Purchase free trial subscription](#purchase-free-tri
 > **Note:** The WooCommerce Subscriptions plugin did not support the Block-based checkout until v3.1.0, so you need to have WooCommerce Subscriptions v3.1.0 or newer installed on your store.
 
 Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-subscriptions) but on a cart page using the **Cart** block and a Checkout page using the **Checkout** block.
+
+# Alternative Payment Methods (APMs)
 
 ## Checkout with iDEAL
 

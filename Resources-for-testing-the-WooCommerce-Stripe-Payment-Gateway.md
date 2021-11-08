@@ -26,6 +26,90 @@ Some of the [Critical Flows](https://github.com/woocommerce/woocommerce-gateway-
 2. Create a custom page on the site, add Cart and Checkout blocks to it and publish the page.
 3. Follow the instructions for corresponding Critical flows but use the page you just created for purchases on behalf of the Shopper.
 
+## Add the Stripe Dev plugin
+
+To manage the feature flags for UPE and the new Settings redesign, install the `Code Snippets` plugin and add the following snippet.
+This will add a new page named `WC Stripe Dev` in the sidebar menu, with 3 options:
+- UPE preview (show the `Enable the new Stripe checkout experience` early access banner)
+- UPE enabled (enable UPE)
+- UPE redesign (enable the new settings user interfase)
+
+<details>
+<summary>WC Stripe Dev code snippet</summary>
+
+```
+add_action( 'admin_menu', function () {
+	$render_cb = function () {
+		$action = $_POST['wc-stripe-action'] ?? '';
+		switch ( $action ) {
+			case 'enable-upe-preview':
+				update_option( '_wcstripe_feature_upe', 'yes' );
+				break;
+
+			case 'disable-upe-preview':
+				update_option( '_wcstripe_feature_upe', 'no' );
+				break;
+
+			case 'enable-upe':
+				$stripe_settings = get_option( 'woocommerce_stripe_settings', [] );
+				$stripe_settings['upe_checkout_experience_enabled'] = 'yes';
+				update_option( 'woocommerce_stripe_settings', $stripe_settings );
+				break;
+
+			case 'disable-upe':
+				$stripe_settings = get_option( 'woocommerce_stripe_settings', [] );
+				$stripe_settings['upe_checkout_experience_enabled'] = 'no';
+				update_option( 'woocommerce_stripe_settings', $stripe_settings );
+				break;
+
+			case 'enable-upe-redesign':
+				update_option( '_wcstripe_feature_upe_settings', 'yes' );
+				break;
+
+			case 'disable-upe-redesign':
+				update_option( '_wcstripe_feature_upe_settings', 'no' );
+				break;
+		}
+
+		?>
+		<div class="wrap">
+			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+			<form action="admin.php?page=wc-stripe-dev" method="post">
+				<p>
+					<strong>UPE preview (ability to enable UPE):</strong>
+					<?php echo esc_html( get_option( '_wcstripe_feature_upe', 'no' ) ) ?>
+					<button type="submit" name="wc-stripe-action" value="enable-upe-preview">enable</button>
+					<button type="submit" name="wc-stripe-action" value="disable-upe-preview">disable</button>
+				</p>
+				<p>
+					<strong>UPE enabled:</strong>
+					<?php echo esc_html( get_option( 'woocommerce_stripe_settings', [] )['upe_checkout_experience_enabled'] ?? 'no' ) ?>
+					<button type="submit" name="wc-stripe-action" value="enable-upe">enable</button>
+					<button type="submit" name="wc-stripe-action" value="disable-upe">disable</button>
+				</p>
+				<p>
+					<strong>UPE redesign:</strong>
+					<?php echo esc_html( get_option( '_wcstripe_feature_upe_settings', 'no' ) ) ?>
+					<button type="submit" name="wc-stripe-action" value="enable-upe-redesign">enable</button>
+					<button type="submit" name="wc-stripe-action" value="disable-upe-redesign">disable</button>
+				</p>
+			</form>
+		</div>
+		<?php
+	};
+
+	add_menu_page(
+		'WC Stripe Dev',
+		'WC Stripe Dev',
+		'manage_options',
+		'wc-stripe-dev',
+		$render_cb
+	);
+} );
+```
+
+</details>
+
 ## Resources and mock data
 
 * US address (Automattic’s address): 60 29th Street #343 San Francisco, CA 94110

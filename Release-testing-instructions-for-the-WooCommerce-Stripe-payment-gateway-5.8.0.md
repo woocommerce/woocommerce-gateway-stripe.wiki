@@ -78,6 +78,7 @@
 - b. Repeat steps b-h from step 2.
 
 ### Pre-orders with charge upfront.
+
 1. Create a pre-order product with charge upfront:
 - a. As a merchant, navigate to Products > Add new.
 - b. Set the product title to: "Pre-order product with charge upfront".
@@ -106,34 +107,59 @@
 > **Note:** The [WC Stripe Dev tools](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Resources-for-testing-the-WooCommerce-Stripe-Payment-Gateway#add-the-stripe-dev-plugin) is required to `enable/disable` the new Settings user interfase.
 
 ### Edit Stripe account keys
+
 1. In **WC Stripe Dev**, enable `UPE redesign`.
-2. Under "general" in **WooCommerce > Settings > Payments > Stripe > Settings**.
-- a. Click the `Edit Account Keys` button .
-- b. Check that the modal popup to edit the keys is displayed, and that you can switch between Test & Live mode; the keys shown there should be loaded from your saved Stripe keys.
-- c. Click `Save test keys`, you should receive a success toast notification.
+2. Under "General" in **WooCommerce > Settings > Payments > Stripe > Settings**.
+    1. Click the `Edit Account Keys` button .
+    2. Check that the modal popup to edit the keys is displayed, and that you can switch between Test & Live mode; the keys shown there should be loaded from your saved Stripe keys.
+    3. Click `Save test keys`, you should receive a success toast notification.
 3. Under "Account details" in **WooCommerce > Settings > Payments > Stripe > Settings**.
-- a. Click the 3 dots icon in the top right of the card and select `Edit Account Keys` in the drop-down menu.
-- b. Check that the modal popup to edit the keys is displayed, and that you can switch between Test & Live mode.
-- c. Click `Save test keys`, you should receive a success toast notification.
+    1. Click the 3 dots icon in the top right of the card and select `Edit Account Keys` in the drop-down menu.
+    2. Check that the modal popup to edit the keys is displayed, and that you can switch between Test & Live mode.
+    3. Click `Save test keys`, you should receive a success toast notification.
+
+### Edit Payments & transactions settings
+
+1. In **WC Stripe Dev**, enable `UPE redesign`.
+2. Under "Payments & transactions" in **WooCommerce > Settings > Payments > Stripe > Settings**.
+    1. Change the option `Enable payments via saved cards`.
+    2. Change the option `Enable separate credit card form`.
+    3. Change the option `Issue an authorization on checkout, and capture later`.
+    4. Change the text of `Full bank statement`.
+    5. Save changes (you should receive a success toast notification).
+    6. Keep this tab open to verify the values later.
+3. In another tab, go to **WC Stripe Dev**, and disable `UPE redesign`.
+4. Under "Payments & transactions" in **WooCommerce > Settings > Payments > Stripe > Settings**.
+    1. Verify that `Enable Payment via Saved Cards` matches the value of `Enable payments via saved cards` from Step 2.i.
+    2. Verify that `Inline Credit Card Form` has the opposite value of `Enable separate credit card form` from Step 2.ii.
+    3. Verify that `Capture charge immediately` has the opposite value of `Issue an authorization on checkout, and capture later` from Step 2.iii.
+    4. Verify that `Statement Descriptor` matches the value of `Full bank statement` from Step 2.iv.
 
 ### Express checkouts settings.
 
 1. In **WC Stripe Dev**, enable `UPE redesign`.
 2. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe > Payment Methods**.
-- a. Enable or Disable express checkouts
-- b. Change the `Show express checkouts on` options.
-- c. Save changes
-3. In **WC Stripe Dev**, disable `UPE redesign`.
-4. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe** verify that `Payment Request Buttons` and `Payment Request Button Locations` have the options saved in step 2.
+    1. Change the value of `Enable express checkouts`.
+    2. Change the selected options of `Show express checkouts on`.
+    3. Save changes
+    4. Keep this tab open to verify the values later.
+3. In another tab, go to **WC Stripe Dev**, and disable `UPE redesign`.
+4. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe**.
+    1. Verify that `Enable Payment Request Buttons. (Apple Pay/Google Pay)` matches the value of `Enable express checkouts` form Step 2.i.
+    2. Verify that `Payment Request Button Locations` have the options saved in `Show express checkouts on` from Step 2.ii.
 
 ### Customize Express checkout appearance.
 
 1. In **WC Stripe Dev**, enable `UPE redesign`.
 2. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe > Payment Methods**, click the **Customize appearance** button.
 3. Change the selected options for:
-- a. `Call to action`
-- b. `Appearance`
-- c. `Theme`
-- d. Save changes
-3. In **WC Stripe Dev**, disable `UPE redesign`.
-4. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe** verify that `Payment Request Button Type`, `Payment Request Button Size` and `Payment Request Button Theme` match the options saved in step 2.
+    1. `Call to action`
+    2. `Appearance`
+    3. `Theme`
+    4. Save changes
+    5. Keep this tab open to verify the values later.
+3. In another tab, go to **WC Stripe Dev**, and disable `UPE redesign`.
+4. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe**.
+    1. Verify that `Payment Request Button Type` matches the value saved in `Call to action` from Step 3.i.
+    2. Verify that `Payment Request Button Size` matches the value saved in `Appearance` from Step 3.ii.
+    3. Verify that `Payment Request Button Theme` matches the value saved in `Theme` from Step 3.iii.

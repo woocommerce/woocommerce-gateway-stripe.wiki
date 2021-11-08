@@ -101,3 +101,28 @@
 - a. As a merchant, make sure "new checkout experience" is enabled under **WooCommerce > Settings > Payments > Stripe**.
 - b. Repeat steps b-i from step 2 also with Bancontact and iDEAL.
 
+## New Settings UX
+
+> **Note:** The [WC Stripe Dev tools](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Resources-for-testing-the-WooCommerce-Stripe-Payment-Gateway#add-the-stripe-dev-plugin) is required to `enable/disable` the new Settings user interfase.
+
+### Express checkouts settings.
+
+1. In **WC Stripe Dev**, enable `UPE redesign`.
+2. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe**.
+- a. Enable or Disable express checkouts
+- b. Change the `Show express checkouts on` options.
+- c. Save changes
+3. In **WC Stripe Dev**, disable `UPE redesign`.
+4. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe** verify that `Payment Request Buttons` and `Payment Request Button Locations` have the options saved in step 2.
+
+### Customize Express checkout appearance.
+
+1. In **WC Stripe Dev**, enable `UPE redesign`.
+2. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe** click **Customize appearance**.
+3. Change the selected option for:
+- a. `Call to action`
+- b. `Appearance`
+- c. `Theme`
+- d. Save changes
+3. In **WC Stripe Dev**, disable `UPE redesign`.
+4. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe** verify that `Payment Request Button Type`, `Payment Request Button Size` and `Payment Request Button Theme` match the options saved in step 2.

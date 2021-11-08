@@ -105,10 +105,21 @@
 
 > **Note:** The [WC Stripe Dev tools](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Resources-for-testing-the-WooCommerce-Stripe-Payment-Gateway#add-the-stripe-dev-plugin) is required to `enable/disable` the new Settings user interfase.
 
+### Edit Stripe account keys
+1. In **WC Stripe Dev**, enable `UPE redesign`.
+2. Under "general" in **WooCommerce > Settings > Payments > Stripe > Settings**.
+- a. Click the `Edit Account Keys` button .
+- b. Check that the modal popup to edit the keys is displayed, and that you can switch between Test & Live mode; the keys shown there should be loaded from your saved Stripe keys.
+- c. Click `Save test keys`, you should receive a success toast notification.
+3. Under "Account details" in **WooCommerce > Settings > Payments > Stripe > Settings**.
+- a. Click the 3 dots icon in the top right of the card and select `Edit Account Keys` in the drop-down menu.
+- b. Check that the modal popup to edit the keys is displayed, and that you can switch between Test & Live mode.
+- c. Click `Save test keys`, you should receive a success toast notification.
+
 ### Express checkouts settings.
 
 1. In **WC Stripe Dev**, enable `UPE redesign`.
-2. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe**.
+2. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe > Payment Methods**.
 - a. Enable or Disable express checkouts
 - b. Change the `Show express checkouts on` options.
 - c. Save changes
@@ -118,8 +129,8 @@
 ### Customize Express checkout appearance.
 
 1. In **WC Stripe Dev**, enable `UPE redesign`.
-2. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe** click **Customize appearance**.
-3. Change the selected option for:
+2. Under "Express checkouts" in **WooCommerce > Settings > Payments > Stripe > Payment Methods**, click the **Customize appearance** button.
+3. Change the selected options for:
 - a. `Call to action`
 - b. `Appearance`
 - c. `Theme`

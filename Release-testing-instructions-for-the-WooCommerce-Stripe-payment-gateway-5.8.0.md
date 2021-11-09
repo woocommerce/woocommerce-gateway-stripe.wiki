@@ -1,3 +1,32 @@
+## Make sure you can unload Stripe scripts when PRBs are disabled on Product and shortcode Cart pages
+
+> **Note:** The test should be performed with UPE enabled and disabled, and on the Shortcode cart page.
+
+1. Open the **Network** tab of your browser's developer tools.
+2. Open any product details page.
+3. Notice that we load scripts from `js.stripe.com` (filter/search the network tab for `js.stripe.com`).
+4. Add a product to your cart and go to your store's cart page (make sure the page is using the **Shortcode** cart, not the Blocks cart).
+5. Notice that we load scripts from `js.stripe.com`.
+6. Make sure PRBs are only present on the **Checkout** page by changing the settings in **WooCommerce > Settings > Payments > Stripe**.
+
+<img width="676" alt="image" src="https://user-images.githubusercontent.com/13835680/140841669-a666ad2c-75a1-42e8-8360-1259eb5b9df3.png">
+
+7. Open any product details page.
+8. Make sure we still load scripts from `js.stripe.com`.
+9. Add a product to your cart and go to your store's cart page.
+10. Make sure we still load scripts from `js.stripe.com`.
+11. Use the [Code Snippets plugin](https://wordpress.org/plugins/code-snippets/) to add the following filters:
+
+```php
+add_filter( 'wc_stripe_load_scripts_on_product_page_when_prbs_disabled', '__return_false' );
+add_filter( 'wc_stripe_load_scripts_on_cart_page_when_prbs_disabled', '__return_false' );
+```
+
+14. Open any product details page.
+15. Make sure **no scripts** are loaded from `js.stripe.com`
+16. Add a product to your cart and go to your store's cart page.
+17. Make sure **no scripts** are loaded from `js.stripe.com`
+
 ## Make sure Cart Block updates are applied to the Payment Request
 
 > **Note:** This test requires that you have the [WooCommerce Blocks](https://wordpress.org/plugins/woo-gutenberg-products-block/) extension installed on your store.

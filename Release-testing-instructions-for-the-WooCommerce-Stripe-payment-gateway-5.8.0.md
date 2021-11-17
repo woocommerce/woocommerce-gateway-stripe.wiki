@@ -192,3 +192,52 @@ add_filter( 'wc_stripe_load_scripts_on_cart_page_when_prbs_disabled', '__return_
     1. Verify that `Payment Request Button Type` matches the value saved in `Call to action` from Step 3.i.
     2. Verify that `Payment Request Button Size` matches the value saved in `Appearance` from Step 3.ii.
     3. Verify that `Payment Request Button Theme` matches the value saved in `Theme` from Step 3.iii.
+
+## Hide payment request button (PRB) when a `variable product`'s variations are out-of-stock
+
+### All variations are out-of-stock
+
+1. As a merchant, create a new product: `Products > Add New`
+2. Add a `Product name` and select "Variable product" as `Product data`
+3. Click `Attributes` menu-item, then click `Add` while "Custom product attribute" is selected
+4. Create "Size" attribute with "Small | Medium" as values
+5. Ensure `Used for variations` is checked and click `Save attributes`
+6. Click the `Variations` menu-item, select "Create variations from all attributes", and click `Go`
+7. Add a `Regular price ($)` for each variation
+8. Select "Out of stock" on the `Stock status` field, for each variation
+9. Click `Save changes`, click `Publish`, and go to the product's page
+10. As a shopper, verify that the PRB is not visible, upon loading the page. Also, verify that switching between `Size` variations keeps the PRB hidden.
+
+### One variation is out-of-stock
+> **Note**: The following test uses the product from above (<ins>All variations are out-of-stock</ins>)
+
+1. As a merchant, go back to edit the product created in <ins>All variations are out-of-stock</ins>
+2. Click the `Variations` menu-item
+3. Update the `Stock status` of the "Small" variation to "In stock"
+4. Click `Save changes` and go to the product's page
+5. As a shopper, verify that the PRB is visible, upon loading the page. Also, verify that selecting the "Small" `Size` variation makes the PRB show. But switching to the "Medium" variation makes the PRB hide.
+
+## Hide payment request button (PRB) when a `variable subscription`'s variations are out-of-stock
+> **Note**: For the following tests, ensure that the `WooCommerce Subscriptions` plugin is installed and activated.
+
+### All variations are out-of-stock
+
+1. As a merchant, create a new product: `Products > Add New`
+2. Add a `Product name` and select "Variable subscription" as `Product data`
+3. Click `Attributes` menu-item, then click `Add` while "Custom product attribute" is selected
+4. Create "Billing Period" attribute with "1 Month | 2 Months" as values
+5. Ensure `Used for variations` is checked and click `Save attributes`
+6. Click the `Variations` menu-item, select "Create variations from all attributes", and click `Go`
+7. Add a `Subscription price ($)` for each variation
+8. Select "Out of stock" on the `Stock status` field, for each variation
+9. Click `Save changes`, click `Publish`, and go to the product's page
+10. As a shopper, verify that the PRB is not visible, upon loading the page. Also, verify that switching between `Billing Period` variations keeps the PRB hidden.
+
+### One variation is out-of-stock
+> **Note**: The following test uses the product from above (<ins>All variations are out-of-stock</ins>)
+
+1. As a merchant, go back to edit the product created in <ins>All variations are out-of-stock</ins>
+2. Click the `Variations` menu-item
+3. Update the `Stock status` of the "1 Month" variation to "In stock"
+4. Click `Save changes` and go to the product's page
+5. As a shopper, verify that the PRB is visible, upon loading the page. Also, verify that selecting the "1 Month" `Billing Period` variation makes the PRB show. But switching to the "2 Months" variation makes the PRB hide.

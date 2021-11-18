@@ -241,3 +241,16 @@ add_filter( 'wc_stripe_load_scripts_on_cart_page_when_prbs_disabled', '__return_
 3. Update the `Stock status` of the "1 Month" variation to "In stock"
 4. Click `Save changes` and go to the product's page
 5. As a shopper, verify that the PRB is visible, upon loading the page. Also, verify that selecting the "1 Month" `Billing Period` variation makes the PRB show. But switching to the "2 Months" variation makes the PRB hide.
+
+## Make sure documentation links are properly updated
+
+1. In the `readme.txt`, ensure the `documentation` link goes to https://woocommerce.com/document/stripe.
+2. In `wp-admin > Plugins`, look for the `WooCommerce Stripe Gateway` plugin, and ensure the `Docs` link goes to https://woocommerce.com/document/stripe.
+3. In `wp-admin > WooCommerce > Settings`, update `Test Publishable Key`, find the new notice at the top (see image below) of the page, and ensure the `Click here to learn more` link goes to https://woocommerce.com/document/stripe-fixing-customer-errors.
+
+![image](https://user-images.githubusercontent.com/6844516/142059149-b59b1db3-81b7-4bc8-95bf-bc3086f6e3f9.png)
+
+4. In `wp-admin > WooCommerce > Settings`, look for `New checkout experience` field, and ensure `Learn more` link goes to https://woocommerce.com/document/stripe/#new-checkout-experience.
+5. In `wp-admin > Settings > Privacy`, `Policy Guide` tab (at the top), open the `Stripe` accordion element (see image below), and ensure the `Learn more about how this works, including what you may want to include in your privacy policy` link goes to https://woocommerce.com/document/privacy-payments/#section-3.
+
+![image](https://user-images.githubusercontent.com/6844516/142066933-4f0e126b-36cb-406d-8ed0-f431d6ad565f.png)

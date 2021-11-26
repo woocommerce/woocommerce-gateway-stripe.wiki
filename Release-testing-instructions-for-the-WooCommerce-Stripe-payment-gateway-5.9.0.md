@@ -305,3 +305,220 @@ Execute tests below with:
 - Wait 4 minutes until stripe approves the payment
 - Product quantity must still be 9
 - Order must go to processing/completed
+
+
+
+
+
+### Make sure OXXO works
+
+- As a Merchant Go to WooCommerce > Settings
+- Set currency to Mexican Pesos
+- Go to WooCommerce > Settings > Payments
+- Activate OXXO and credit card
+- Set country as Mexico on [stripe dashboard](https://dashboard.stripe.com/settings/account) 
+- As a shopper add any product over R$10.00 and bellow R$10000.00 to cart
+- Go to checkout
+- Select OXXO as payment method
+- Fill all fields (use Mexico as country, a [valid address](https://www.fakeaddressgenerator.com/All_countries/address1/country/Mexico))
+- Click on Place order
+- The OXXO voucher modal must show up
+- Close the modal
+- You must be redirected to success page
+- As a merchant go to WooCommerce > Orders
+- Last order must be on-hold
+- Wait 4 minutes until stripe approves the payment
+- Order must go to processing/completed
+- Click to Edit the order
+- OXXO must be the payment method shown
+- The transaction id must be set
+- Click on refund
+- Only manual refund must be available
+
+### Make sure retry works changing payment method from card to OXXO
+- As a Merchant Go to WooCommerce > Settings
+- Set currency to Mexican Pesos
+- Go to WooCommerce > Settings > Payments
+- Activate OXXO and credit card
+- Set country as Mexico on [stripe dashboard](https://dashboard.stripe.com/settings/account) 
+- As a shopper add any product over R$10.00 and bellow R$10000.00 to cart
+- Go to checkout
+- Select card as payment method
+- Fill all fields (use Mexico as country, a [valid address](https://www.fakeaddressgenerator.com/All_countries/address1/country/Mexico))
+- Use 4000000000000002 as credit card
+- Try to place order
+- The error "The card was declined." must show up
+- Change payment method to OXXO
+- Use a valid card 4242 4242 4242 4242
+- Place order again
+- The OXXO voucher modal must show up
+- Close the modal
+- You must be redirected to success page
+- As a merchant go to WooCommerce > Orders
+- Last order must be on-hold
+- Wait 4 minutes until stripe approves the payment
+- Order must go to processing/completed
+
+### Make sure retry works with card
+- As a Merchant Go to WooCommerce > Settings
+- Set currency to Mexican Pesos
+- Go to WooCommerce > Settings > Payments
+- Activate OXXO and credit card
+- Set country as Mexico on [stripe dashboard](https://dashboard.stripe.com/settings/account) 
+- As a shopper add any product over R$10.00 and bellow R$10000.00 to cart
+- Go to checkout
+- Select card as payment method
+- Fill all fields (use Mexico as country, a [valid address](https://www.fakeaddressgenerator.com/All_countries/address1/country/Mexico))
+- Go to checkout
+- Select Card as payment method
+- Use an invalid card 4000000000000002
+- Try to place order
+- The error "The card was declined." must show up
+- Use a valid card 4242 4242 4242 4242
+- Place order again
+- The order must be completed successfully
+- The order must be set to processing/completed
+
+### Make sure retry works with OXXO via pay order page
+- As a Merchant Go to WooCommerce > Settings
+- Set currency to Mexican Pesos
+- Go to WooCommerce > Settings > Payments
+- Activate OXXO and credit card
+- Set country as Mexico on [stripe dashboard](https://dashboard.stripe.com/settings/account) 
+- As a shopper add any product over R$10.00 and bellow R$10000.00 to cart
+- Go to checkout
+- Select card as payment method
+- Fill all fields (use Mexico as country, a [valid address](https://www.fakeaddressgenerator.com/All_countries/address1/country/Mexico))
+- Go to checkout
+- Select Card as payment method
+- Use an invalid card 4000000000000002
+- Try to place order
+- The error "The card was declined." must show up
+- Go to My Account > Orders > click on pay button on last order 
+- Select OXXO as payment method
+- Click on Pay order
+- OXXO Voucher modal must show up
+- Close the modal
+- You must be redirected to success page
+- As a merchant go to WooCommerce > Orders
+- Last order must be on-hold
+- Wait 4 minutes until stripe approves the payment
+- Order must go to processing/completed
+- Click to Edit the order
+- OXXO must be the payment method shown
+- The transaction id must be set
+- Click on refund
+- Only manual refund must be available
+
+
+### Make sure retry works with card via pay order page
+- As a Merchant Go to WooCommerce > Settings
+- Set currency to Mexican Pesos
+- Go to WooCommerce > Settings > Payments
+- Activate OXXO and credit card
+- Set country as Mexico on [stripe dashboard](https://dashboard.stripe.com/settings/account) 
+- As a shopper add any product over R$10.00 and bellow R$10000.00 to cart
+- Go to checkout
+- Select card as payment method
+- Fill all fields (use Mexico as country, a [valid address](https://www.fakeaddressgenerator.com/All_countries/address1/country/Mexico))
+- Go to checkout
+- Select Card as payment method
+- Use an invalid card 4000000000000002
+- Try to place order
+- The error "The card was declined." must show up
+- Go to My Account > Orders > click on pay button on last order 
+- Select Card as payment method(method name might be blank)
+- Use a valid card 4242 4242 4242 4242
+- Must redirect to success page
+- Order must be set to processing/complete
+
+### Make sure country is validated during checkout
+- As a Merchant Go to WooCommerce > Settings
+- Set currency to Mexican Pesos
+- Go to WooCommerce > Settings > Payments
+- Activate OXXO and credit card
+- Set country as Mexico on [stripe dashboard](https://dashboard.stripe.com/settings/account) 
+- As a shopper add any product over R$10.00 and bellow R$10000.00 to cart
+- Go to checkout
+- Select OXXO as payment method
+- Fill all fields (use Mexico as country, a [valid address](https://www.fakeaddressgenerator.com/All_countries/address1/country/Mexico))
+- Go to checkout
+- Set any country but mexico 
+- Try to place order
+- The error "This payment method is not available in the selected country" should show up
+
+### Make sure OXXO works alone
+- As a Merchant Go to WooCommerce > Settings
+- Set currency to Mexican Pesos
+- Go to WooCommerce > Settings > Payments
+- Activate OXXO only
+- Set country as Mexico on [stripe dashboard](https://dashboard.stripe.com/settings/account) 
+- As a shopper add any product over R$10.00 and bellow R$10000.00 to cart
+- Go to checkout
+- Select OXXO as payment method
+- Fill all fields (use Mexico as country, a [valid address](https://www.fakeaddressgenerator.com/All_countries/address1/country/Mexico))
+- Click on Place order
+- The OXXO voucher modal must show up
+- Close the modal
+- You must be redirected to success page
+- As a merchant go to WooCommerce > Orders
+- Last order must be on-hold
+- Wait 4 minutes until stripe approves the payment
+- Order must go to processing/completed
+
+### Make sure stock quantity is correctly handled when paying via checkout
+- Create a product with stock quantity set to 10
+- As a Merchant Go to WooCommerce > Settings
+- Set currency to Mexican Pesos
+- Go to WooCommerce > Settings > Payments
+- Activate OXXO and credit card
+- Set country as Mexico on [stripe dashboard](https://dashboard.stripe.com/settings/account) 
+- As a shopper add any product over R$10.00 and bellow R$10000.00 to cart
+- Go to checkout
+- Select OXXO as payment method
+- Fill all fields (use Mexico as country, a [valid address](https://www.fakeaddressgenerator.com/All_countries/address1/country/Mexico))
+- Click on Place order
+- The OXXO voucher modal must show up
+- Close the modal
+- You must be redirected to success page
+- As a merchant go to WooCommerce > Orders
+- Last order must be on-hold
+- The product stock quantity must be 9 now
+- Wait 4 minutes until stripe approves the payment
+- The product stock quantity must still be 9
+- Order must go to processing/completed
+
+### Make sure stock quantity is correctly handled when paying via pay order
+- Create a product with stock quantity set to 10
+- As a Merchant Go to WooCommerce > Settings
+- Set currency to Mexican Pesos
+- Go to WooCommerce > Settings > Payments
+- Activate OXXO and credit card
+- Set country as Mexico on [stripe dashboard](https://dashboard.stripe.com/settings/account) 
+- As a shopper add any product over R$10.00 and bellow R$10000.00 to cart
+- Go to checkout
+- Fill all fields (use Mexico as country, a [valid address](https://www.fakeaddressgenerator.com/All_countries/address1/country/Mexico))
+- Select Card as payment method
+- Use an invalid card 4000000000000002
+- Try to place order
+- The error "The card was declined." must show up
+- The product quantity must still be 10
+- Go to My Account > Orders > click on pay button on last order 
+- Select OXXO as payment method
+- Click on Pay order
+- OXXO Voucher modal must show up
+- Close the modal
+- You must be redirected to success page
+- As a merchant go to WooCommerce > Orders
+- Last order must be on-hold
+- Product quantity must be 9
+- Wait 4 minutes until stripe approves the payment
+- Order must go to processing/completed
+- Product quantity must still be 9
+
+### Make sure new settings work with UPE disabled
+- This will only work on a completly fresh install. If UPE was enabled once it will not work unless it gets disabled via database
+- As a Merchant Go to WooCommerce > Settings > Payments
+- Click on OXXO
+- Make sure the settings page is shown
+

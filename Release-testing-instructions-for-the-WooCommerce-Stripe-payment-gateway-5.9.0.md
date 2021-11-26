@@ -241,9 +241,7 @@
 - Click on Boleto
 - Make sure the settings page is shown
 
-## 
-
-## Make sure boleto works on classic checkout
+## Make sure stock quantity is correctly handled when paying via classic checkout
 
 - As a Merchant Go to WooCommerce > Settings
 - Set currency to Brazilian Real
@@ -254,7 +252,12 @@
 - As a shopper add the product to cart
 - Go to classic checkout
 - Select Boleto as payment method
-- Fill all fields (use Brazil as country, a [valid address](https://www.fakeaddressgenerator.com/World/Brazil_address_generator) , 812.005.580-22 as CPF)
+- Fill all fields. Use Brazil as country, a [valid address](https://www.fakeaddressgenerator.com/World/Brazil_address_generator)
+- Set 812.005.580-23 as CPF
+- Try to checkout
+- It must fail
+- Product stock quantity must still be 10
+- Set 812.005.580-22 as CPF
 - Click on Place order
 - The boleto modal must show up
 - Close the modal
@@ -264,4 +267,34 @@
 - The product stock quantity must be 9 now
 - Wait 4 minutes until stripe approves the payment
 - The product stock quantity must still be 9
+- Order must go to processing/completed
+
+## Make sure stock quantity is correctly handled when paying via pay order
+
+- As a Merchant Go to WooCommerce > Settings
+- Set currency to Brazilian Real
+- Go to WooCommerce > Settings > Payments
+- Activate Boleto and credit card
+- Create a product with stock quantity set to 10
+- Set country as Brazil on [stripe dashboard](https://dashboard.stripe.com/settings/account) 
+- As a shopper add the product to cart
+- Go to classic checkout
+- Select Boleto as payment method
+- Fill all fields. Use Brazil as country, a [valid address](https://www.fakeaddressgenerator.com/World/Brazil_address_generator)
+- Set 812.005.580-23 as CPF
+- Try to checkout
+- It must fail
+- Product stock quantity must still be 10
+- Go to My Account > Orders > click on pay button on last order 
+- Select Boleto as payment method
+- Use 812.005.580-22 as CPF
+- Click on Pay order
+- Boleto modal must show up
+- Close the modal
+- You must be redirected to success page
+- As a merchant go to WooCommerce > Orders
+- Last order must be on-hold
+- Product quantity must be 9 now
+- Wait 4 minutes until stripe approves the payment
+- Product quantity must still be 9
 - Order must go to processing/completed

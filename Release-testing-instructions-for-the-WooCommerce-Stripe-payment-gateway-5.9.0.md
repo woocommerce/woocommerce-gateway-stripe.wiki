@@ -1,8 +1,8 @@
-# Make sure Boleto works
-- Execute tests below with:
-UPE Disabled
-UPE Enabled
-UPE + Blocks checkout
+# Make sure Boleto/OXXO works
+Execute tests below with:
+- UPE Disabled
+- UPE Enabled
+- UPE + Blocks checkout
 
 
 ### Make sure boleto works 

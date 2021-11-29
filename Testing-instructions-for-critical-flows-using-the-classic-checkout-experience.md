@@ -188,7 +188,7 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 ## Manual capture
 
-> **Note:** It's important that [webhooks are set up correctly](https://docs.woocommerce.com/document/stripe/#webhooks) for the manual capture to work correctly.
+> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for the manual capture to work correctly.
 
 1. Using a Merchant account, enable **capture later** in the **WooCommerce > Settings > Payments > Stripe** page and save settings.
 
@@ -274,7 +274,7 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 ## Purchase subscription product
 
-1. As a Merchant create a subscription product (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+1. As a Merchant create a subscription product (see [official documentation](https://woocommerce.com/document/subscriptions/) for more details).
 2. As a Shopper purchase the product using a test card.
 3. Navigate to 'My account -> Subscriptions'.
 4. Ensure the new subscription is listed there:
@@ -285,7 +285,7 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 ## Purchase free trial subscription
 
-1. As a Merchant create a subscription product (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+1. As a Merchant create a subscription product (see [official documentation](https://woocommerce.com/document/subscriptions/) for more details).
 2. Modify the subscription: set 'Free trial' to e.g. 14 days, click 'Update' button in the top-right block on the product edit page.
 3. As a Shopper add the product to the cart and start the checkout.
 4. Ensure the total is '$0.00' and the product price includes e.g. ' with a 14-day free trial'.
@@ -297,7 +297,7 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 ## Purchase multiple subscriptions (same schedule)
 
-1. As a Merchant create 2 subscription products (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+1. As a Merchant create 2 subscription products (see [official documentation](https://woocommerce.com/document/subscriptions/) for more details).
 2. The subscription products should use an identical schedule, e.g. both daily, both weekly, both monthly, etc. 
 3. As a Shopper add both products to the cart and complete checkout.
 4. Navigate to 'My account -> Subscriptions'.
@@ -306,7 +306,7 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 ## Purchase multiple subscriptions (differing schedules)
 
-1. As a Merchant create 2 subscription products (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+1. As a Merchant create 2 subscription products (see [official documentation](https://woocommerce.com/document/subscriptions/) for more details).
 2. The subscription products should use differing schedules, e.g. one weekly and one monthly. 
 3. As a Shopper add both products to the cart and complete checkout.
 4. Navigate to 'My account -> Subscriptions'.
@@ -363,7 +363,7 @@ After completing steps from 'Set default payment method' change payment method a
 
 ## Renew subscription automatically
 
-1. As a Merchant create a subscription product (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+1. As a Merchant create a subscription product (see [official documentation](https://woocommerce.com/document/subscriptions/) for more details).
 2. As a Merchant navigate to 'WooCommerce -> Settings -> Subscriptions'
 3. Enable 'Display the auto renewal toggle' and click 'Save changes' button on page bottom.
 4. As a Shopper add the subscription product to the cart and complete checkout.
@@ -379,7 +379,7 @@ After completing steps from 'Set default payment method' change payment method a
 
 ## Renew subscription manually
 
-1. As a Merchant create a subscription product (see [official documentation](https://docs.woocommerce.com/document/subscriptions/) for more details).
+1. As a Merchant create a subscription product (see [official documentation](https://woocommerce.com/document/subscriptions/) for more details).
 2. As a Merchant navigate to 'WooCommerce -> Settings -> Subscriptions'
 3. Enable 'Accept Manual Renewals', ' Turn off Automatic Payments ' and click 'Save changes' button on page bottom.
 4. As a Shopper add the subscription product to the cart and complete checkout.
@@ -617,7 +617,7 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 
 > **Note:** SEPA payments are not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
 
-> **Note:** It's important that [webhooks are set up correctly](https://docs.woocommerce.com/document/stripe/#webhooks) for SEPA payments to work correctly.
+> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for SEPA payments to work correctly.
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.
@@ -640,7 +640,7 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 
 > **Note:** Multibanco payments are not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
 
-> **Note:** It's important that [webhooks are set up correctly](https://docs.woocommerce.com/document/stripe/#webhooks) for Multibanco payments to work correctly.
+> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for Multibanco payments to work correctly.
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.

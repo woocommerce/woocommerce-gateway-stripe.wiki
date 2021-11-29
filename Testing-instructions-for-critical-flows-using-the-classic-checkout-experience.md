@@ -75,7 +75,7 @@
 
 2. If you don't have one already, [create a Stripe account](https://dashboard.stripe.com/register). You don't have to enter details to verify the account because we only use test data for testing.
 
-3. Follow instructions in the docs (https://docs.woocommerce.com/document/stripe/#section-1) to manually install and set up the Stripe Payment Gateway.
+3. Follow instructions in the docs (https://woocommerce.com/document/stripe/#section-1) to manually install and set up the Stripe Payment Gateway.
 
 
 ## Checkout with normal credit card
@@ -128,9 +128,10 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 > Payment Request without the live account can only be tested with Chrome browser and its **Payment Request Button** feature.
 
-1. Enable **Payment Request Buttons** in the **WooCommerce > Settings > Payments > Stripe — Credit Card (Stripe)** page and save settings.
+1. Enable **Express checkouts** in the **WooCommerce > Settings > Payments > Stripe** page and save settings.
 
-<img width="695" alt="image" src="https://user-images.githubusercontent.com/13835680/125148867-cd0a2b00-e124-11eb-841f-08976056c05e.png">
+<img width="695" alt="image" src="https://user-images.githubusercontent.com/10233985/143887640-b79a5091-29e7-4928-bc83-31eaf3780304.png">
+
 
 2. Ensure that the store is accessible via public HTTPS URL (e.g. with Jurassic Ninja).
 3. Add a credit card to [Chrome Payment settings](chrome://settings/payments). It can be a Stripe test card: 4242 4242 4242 4242, any cardholder name, valid expiration date and any CVV will work.
@@ -189,9 +190,9 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 > **Note:** It's important that [webhooks are set up correctly](https://docs.woocommerce.com/document/stripe/#webhooks) for the manual capture to work correctly.
 
-1. Using a Merchant account enable **Issue an authorization on checkout, and capture later** in the **WooCommerce > Settings > Payments > Stripe > Settings (Tab)** and save settings.
+1. Using a Merchant account, enable **capture later** in the **WooCommerce > Settings > Payments > Stripe** page and save settings.
 
-![](https://user-images.githubusercontent.com/4153905/143888650-3b6f058a-f6d3-4b24-a6e9-364c5dcfdf61.png)
+<img width="650" alt="image" src="https://user-images.githubusercontent.com/10233985/143888924-84dbae24-82ea-481f-b54d-7def0b78f1d6.png">
 
 2. Follow normal card checkout flow as a Shopper to make a purchase. Take a note of the order number created.
 3. Using Merchant account go to the **WooCommerce > Orders** page and open the order created above. The order should have the status `On Hold`.

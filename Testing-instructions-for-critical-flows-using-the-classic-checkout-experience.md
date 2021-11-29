@@ -189,9 +189,9 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 > **Note:** It's important that [webhooks are set up correctly](https://docs.woocommerce.com/document/stripe/#webhooks) for the manual capture to work correctly.
 
-1. Using a Merchant account disable **Capture** in the **WooCommerce > Settings > Payments > Stripe — Credit Card (Stripe)** page and save settings.
+1. Using a Merchant account enable **Issue an authorization on checkout, and capture later** in the **WooCommerce > Settings > Payments > Stripe > Settings (Tab)** and save settings.
 
-<img width="478" alt="image" src="https://user-images.githubusercontent.com/13835680/125148948-6cc7b900-e125-11eb-8ef7-a8b5abda1c9e.png">
+![](https://user-images.githubusercontent.com/4153905/143888650-3b6f058a-f6d3-4b24-a6e9-364c5dcfdf61.png)
 
 2. Follow normal card checkout flow as a Shopper to make a purchase. Take a note of the order number created.
 3. Using Merchant account go to the **WooCommerce > Orders** page and open the order created above. The order should have the status `On Hold`.

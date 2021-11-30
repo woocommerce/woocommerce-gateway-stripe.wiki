@@ -9,15 +9,19 @@ The new payment experience, also known as Universal Payment Element (UPE) provid
 ## Test activating UPE enables the correct payment methods.
 
 1. Go to **WooCommerce > Settings > Payments**
-1. Note which Stripe payment gateways are enabled.
-1. Click **Manage** next to the main Stripe Gateway.
-2. Check **Try the new payment experience**.
-3. Click **Save Changes** at bottom of the page.
-4. When page reloads check that the enabled payments methods at the bottom of the page match the same stripe payment gateways which were enabled before UPE was enabled, except Multibanco and Alipay which are not supported by UPE.
-5. Toggle a few payment methods.
-6. Disable UPE by un-checking **Try the new payment experience**.
-7. Click **Save Changes** at bottom of the page.
-8. View which gateways are enabled on the main **WooCommerce > Settings > Payments** page. They should match what was enabled in the UPE settings.
+2. Note which Stripe payment gateways are enabled.
+3. Click **Manage** next to the main Stripe Gateway.
+4. Enable the new checkout experience.
+<img width="700" alt="UPE opt-in banner" src="https://user-images.githubusercontent.com/10233985/144140550-95710224-2021-4eb8-bb45-fc8406f08aac.png">
+
+5. Complete the entire UPE onboarding flow.
+6. When page reloads check that the enabled payments methods in the list match the same stripe payment gateways which were enabled before UPE was enabled, except Multibanco and Alipay which are not supported by UPE.
+7. Toggle a few payment methods.
+8. Disable UPE.
+<img width="700" alt="Disabling UPE" src="https://user-images.githubusercontent.com/10233985/144141820-6447d5f2-c0cc-4590-aa80-964fe20cb38e.png">
+
+9. Click **Disable** in the modal that should show up.
+10. View which gateways are enabled on the main **WooCommerce > Settings > Payments** page. They should match what was enabled in the UPE settings.
 
 
 ## Test UPE element reasonably matches current theme
@@ -29,7 +33,7 @@ Install and activate several WordPress themes and check:
 
 ## Critical flows with UPE
 
-> **Note:** Ensure **Try the new payment experience** (UPE) is enabled.
+> **Note:** Ensure the **new checkout experience** (UPE) is enabled.
 
 Please go through the critical flows below. Note this list is slightly different from the [critical flows](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience) page and there are more tests at the bottom.
 
@@ -99,7 +103,7 @@ Please go through the critical flows below. Note this list is slightly different
 
 ## Test SEPA Subscriptions
 
-1. Ensure **Try the new payment experience** (UPE) is enabled.
+1. Ensure the **new checkout experience** (UPE) is enabled.
 2. Ensure SEPA Direct Debit is enabled.
 3. Follow the instructions in [checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-sepa) to be able to listen to webhooks and accept SEPA orders.
 4. Repeat the [Shopper (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#shopper-subscriptions) tests with SEPA instead of card.
@@ -107,7 +111,7 @@ Please go through the critical flows below. Note this list is slightly different
 
 ## Test paying for an existing order on the order page.
 
-1. Ensure **Try the new payment experience** (UPE) is enabled.
+1. Ensure the **new checkout experience** (UPE) is enabled.
 2. Create a new order in WooCommerce Backend. Set status to pending payment and add a product to the order.
 3. Click **Customer payment page ‚Üí**
 4. Make payment with each UPE payment method.

@@ -1,3 +1,16 @@
+# Make sure up to date data is sent to stripe via blocks checkout
+- Activate UPE
+- Go to WooCommerce > Settings > Payment > Activate Boleto
+- Add any product to cart
+- Go to Blocks checkout
+- Fill the checkout fields. Set country as Botswana
+- Select Boleto as payment method
+- Click on place order
+- The error "This payment method is not available on the selected country" will show up
+- Change country to Brazil and a valid address/zipcode
+- The error "'BW' is not a valid country for a Brazilian address ('BR' required)" must not show up.
+- The Boleto modal must show up
+
 # Make sure Boleto/OXXO works
 Execute tests below with:
 - UPE Disabled

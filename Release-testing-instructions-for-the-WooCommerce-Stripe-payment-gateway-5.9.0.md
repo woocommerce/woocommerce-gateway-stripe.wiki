@@ -1,3 +1,15 @@
+# Make sure no php error happens on Pay Order page when paying with invalid card
+- With UPE disabled
+- Add any product to card
+- Go to checkout page
+- Select card payment method
+- Try to checkout with an invalid credit card on classic checkout 4000000000000002
+- Go to pay My account > Orders > click on pay order
+- Select Card as payment method
+- Try to pay with invalid card again 4000000000000002
+- The error Notice: `Undefined property: stdClass::$status in /var/www/html/public/wp-content/plugins/woocommerce-gateway-stripe/includes/class-wc-gateway-stripe.php on line 436 must not show up or be logged to debug.log`
+
+
 # Make sure up to date data is sent to stripe via blocks checkout
 - Activate UPE
 - Go to WooCommerce > Settings > Payment > Activate Boleto

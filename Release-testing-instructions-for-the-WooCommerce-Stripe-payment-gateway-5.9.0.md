@@ -547,3 +547,8 @@ Execute tests below with:
 - Click on OXXO
 - Make sure the settings page is shown
 
+# Make sure the list of unavailable payment methods is displayed
+
+- As a merchant, go to `WooCommerce > Settings > Payments > Stripe`
+- In the `Payment methods` section, verify that the unavailable payment methods' icons appear at the bottom, next to the `Get more payment methods` button
+- Also, note that if more than 3 payment methods are not available, a `+ # more` text element appears

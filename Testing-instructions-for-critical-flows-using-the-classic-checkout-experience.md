@@ -523,7 +523,7 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 
 > **Note:** You'll need an address in Germany to pay via Sofort. You can generate a fake address that will work [here](https://www.fakeaddressgenerator.com/World/Germany_address_generator).
 
-> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for SEPA payments to work correctly.
+> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for Sofort payments to work correctly.
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.

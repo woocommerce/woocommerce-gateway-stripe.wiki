@@ -543,7 +543,7 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 13. Find the order you just created (see order number from step 11) and make sure the status is set to **On Hold**.
 14. Wait 3 minutes.
 15. Reload the WooCommerce > Orders page.
-16. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
+16. Find the order you just created (see order number from step 11) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
 

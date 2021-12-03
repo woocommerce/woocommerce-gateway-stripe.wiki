@@ -523,6 +523,8 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 
 > **Note:** You'll need an address in Germany to pay via Sofort. You can generate a fake address that will work [here](https://www.fakeaddressgenerator.com/World/Germany_address_generator).
 
+> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for SEPA payments to work correctly.
+
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.
 3. Click **Save changes**.
@@ -538,8 +540,13 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 10. You'll be brought to Stripe's **Sofort test payment page**. Click **Authorize test payment** to continue.
 11. You'll be brought to the store's **Order received** page. Note the **Order number**.
 12. Go to **WooCommerce > Orders**.
-13. Find the order you just created (see order number from step 11) and make sure the status is set to **Processing**.
+13. Find the order you just created (see order number from step 11) and make sure the status is set to **On Hold**.
+14. Wait 3 minutes.
+15. Reload the WooCommerce > Orders page.
+16. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
+
+
 
 ## Checkout with giropay
 

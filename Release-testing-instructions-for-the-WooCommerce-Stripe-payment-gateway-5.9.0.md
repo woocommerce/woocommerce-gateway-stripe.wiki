@@ -29,7 +29,7 @@ Execute tests below with:
 - UPE Enabled
 - UPE + Blocks checkout
 
-> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for the tests to work correctly.
+> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for Boleto/OXXO payments to work correctly.
 
 ### Make sure boleto works 
 

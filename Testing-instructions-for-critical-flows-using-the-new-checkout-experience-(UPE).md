@@ -11,17 +11,18 @@ The new payment experience, also known as Universal Payment Element (UPE) provid
 1. Go to **WooCommerce > Settings > Payments**
 2. Note which Stripe payment gateways are enabled.
 3. Click **Manage** next to the main Stripe Gateway.
-4. Enable the new checkout experience.
-<img width="700" alt="UPE opt-in banner" src="https://user-images.githubusercontent.com/10233985/144140550-95710224-2021-4eb8-bb45-fc8406f08aac.png">
+4. Select the **Settings** tab, scroll down and open up the **Advanced settings**.
+5. Enable the new checkout experience and save.
+<img width="700" alt="Enabling UPE" src="https://user-images.githubusercontent.com/10233985/146075052-5244e417-bfd7-4bc3-a622-911367685557.png">
 
-5. Complete the entire UPE onboarding flow.
-6. When page reloads check that the enabled payments methods in the list match the same stripe payment gateways which were enabled before UPE was enabled, except Multibanco and Alipay which are not supported by UPE.
-7. Toggle a few payment methods.
-8. Disable UPE.
+6. After saving succeeds, select the **Payment Methods** tab.
+7. Check whether the enabled payments methods match the same Stripe payment gateways that were enabled before UPE got enabled – ignore Multibanco and Alipay, methods not supported by UPE.
+8. Toggle a few payment methods and note which are enabled.
+9. Disable UPE (as the screenshot suggests or through the **Advanced settings**).
 <img width="700" alt="Disabling UPE" src="https://user-images.githubusercontent.com/10233985/144141820-6447d5f2-c0cc-4590-aa80-964fe20cb38e.png">
 
-9. Click **Disable** in the modal that should show up.
-10. View which gateways are enabled on the main **WooCommerce > Settings > Payments** page. They should match what was enabled in the UPE settings.
+10. Click **Disable** in the modal that should show up.
+11. View which gateways are enabled on the main **WooCommerce > Settings > Payments** page. They should match what was enabled in the UPE settings.
 
 
 ## Test UPE element reasonably matches current theme

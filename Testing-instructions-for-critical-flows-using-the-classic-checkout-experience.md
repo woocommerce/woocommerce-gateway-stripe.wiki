@@ -65,6 +65,8 @@
 * [Checkout with SEPA](#checkout-with-sepa)
 * [Checkout with Multibanco](#checkout-with-multibanco)
 * [Checkout with Alipay](#checkout-with-alipay)
+* [Checkout with Boleto](#checkout-with-boleto)
+* [Checkout with OXXO](#checkout-with-oxxo)
 
 
 # Shopper
@@ -681,4 +683,56 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 7. You'll be brought to the store's **Order received** page. Note the **Order number**.
 8. Go to **WooCommerce > Orders**.
 9. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
+    * **Note:** If the product you purchased is digital the order should be set to **Completed**.
+
+## Checkout with Boleto
+
+> **Note:** Boleto is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+
+> **Note:** You'll need to set Brazil as your country in the [Stripe account](https://dashboard.stripe.com/settings/account). If it's not possible you'll need to create a new account and set Brazil and use the account for this test.
+
+> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for Boleto payments to work correctly.
+
+1. Go to **WooCommerce > Settings > General**.
+2. Select **Brazilian real (R$)** in the **Currency** drop-down.
+3. Click **Save changes**.
+4. Go to **WooCommerce > Settings > Payments > Stripe Boleto – Boleto**.
+5. Toggle the **Enable/Disable** checkbox to on.
+6. Click **Save changes**.
+7. Go to the store page, add a product to the cart (> R$5.00) and proceed to checkout.
+8. Type in a [valid Brazilian address](https://www.fakeaddressgenerator.com/World/Brazil_address_generator).
+9. Select **Boleto**, use `81200558022` in the CPF/CNPJ field and click **Place order**.
+10. A modal containing a voucher must show up. Close it.
+11. You'll be brought to the store's **Order received** page. Note the **Order number**.
+12. Go to **WooCommerce > Orders**.
+13. Find the order you just created (see order number from step 11) and make sure the status is set to **On hold**.
+14. Wait 3 minutes.
+15. Reload the WooCommerce > Orders page.
+16. Find the order you just created (see order number from step 11) and make sure the status is set to **Processing**.
+    * **Note:** If the product you purchased is digital the order should be set to **Completed**.
+
+## Checkout with OXXO
+
+> **Note:** OXXO is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+
+> **Note:** You'll need to set Mexico as your country in the [Stripe account](https://dashboard.stripe.com/settings/account). If it's not possible you'll need to create a new account and set Mexico and use the account for this test.
+
+> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for OXXO payments to work correctly.
+
+1. Go to **WooCommerce > Settings > General**.
+2. Select **Mexican peso ($)** in the **Currency** drop-down.
+3. Click **Save changes**.
+4. Go to **WooCommerce > Settings > Payments > Stripe OXXO – OXXO**.
+5. Toggle the **Enable/Disable** checkbox to on.
+6. Click **Save changes**.
+7. Go to the store page, add a product to the cart (> $10.00) and proceed to checkout.
+8. Type in a [valid Mexican address](https://www.fakeaddressgenerator.com/All_countries/address1/country/Mexico).
+9. Select **OXXO** and click **Place order**.
+10. A modal containing a voucher must show up. Close it.
+11. You'll be brought to the store's **Order received** page. Note the **Order number**.
+12. Go to **WooCommerce > Orders**.
+13. Find the order you just created (see order number from step 11) and make sure the status is set to **On hold**.
+14. Wait 3 minutes.
+15. Reload the WooCommerce > Orders page.
+16. Find the order you just created (see order number from step 11) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.

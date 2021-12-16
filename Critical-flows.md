@@ -52,6 +52,8 @@ Please note that we maintain separate pages for the critical flows when using th
 | Shopper | APMs | Checkout with Przelewy24 | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-przelewy24) |
 | Shopper | APMs | Checkout with SEPA       | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-sepa) |
 | Shopper | APMs | Checkout with Multibanco | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-multibanco) |
-| Shopper | APMs | Checkout with Alipay.    | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-alipay) |
+| Shopper | APMs | Checkout with Alipay     | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-alipay) |
+| Shopper | APMs | Checkout with Boleto     | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-boleto) |
+| Shopper | APMs | Checkout with OXXO       | ✅ | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-oxxo) |
 
 

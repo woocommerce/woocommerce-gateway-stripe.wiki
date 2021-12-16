@@ -4,7 +4,7 @@ We have identified what we consider to be our most critical user flows within th
 
 These flows will continually evolve as the plugin evolves with flows updated, added or re-prioritized.
 
-Please note that we maintain separate pages for the critical flows when using the [classic checkout experience](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience-using-the-classic-checkout-experience) and when using the [new checkout experience](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience-using-the-new-checkout-experience-(UPE)).
+Please note that we maintain separate pages for the critical flows when using the [classic checkout experience](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience) and when using the [new checkout experience](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-new-checkout-experience-(UPE)).
 
 
 | User type | Area               | Flow Name                                      | Testing instructions | Link to instructions |

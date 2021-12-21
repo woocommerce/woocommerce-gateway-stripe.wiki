@@ -1,3 +1,40 @@
+## Make sure customers are not required to click on "use new payment method" when no card is saved on Pay Order Page
+- As a shopper
+- With UPE active
+- Remove any saved card in My account > Payment Methods
+- Buy any product
+- Go to checkout
+- Select Stripe as the payment gateway
+- Make sure the radio button "Use new payment method" does not show up
+- Use a **valid** card `4242 4242 4242 4242`
+- Click on save credit card
+- Place order
+- Must be successful
+- Repeat but this time use the saved card to checkout
+- The saved card radio button and the "Use new payment method" must show 
+- Place order
+- Must be successful
+
+- Remove any saved card in My account > Payment Methods
+- Buy any product
+- Go to checkout
+- Select Stripe as the payment gateway
+- Make sure the radio button "Use new payment method" does not show up
+- Use an **invalid** card `4000000000000002`
+- Try to place order
+- Go to My account > Orders
+- Click on pay on the last order
+- Select Stripe
+- Make sure the radio button "Use new payment method" does not show up
+- Select Stripe as the payment method
+- Use a valid card `4242 4242 4242 4242`
+- Place the order
+- Must be successful
+- Repeat but this time use the saved card to checkout on pay order page
+- The saved card radio button and the "Use new payment method" must show 
+- Place order
+- Must be successful
+
 ## Make sure payment method names are correctly capitalized
 > **Note**: For the following tests, here are the correct payment method name's capitalizations: `iDEAL`, `Sofort`, and `giropay`.
 

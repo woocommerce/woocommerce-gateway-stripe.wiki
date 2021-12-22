@@ -78,3 +78,17 @@
 - Ensure notice that appears at the top of the page displays the capitalization of Sofort correctly (see image below)
 
 ![image](https://user-images.githubusercontent.com/6844516/144868956-7f47dae5-3170-41a5-885b-8dc898f03190.png)
+
+## Make sure the user is redirected to the settings tab after a successful account connection
+
+Follow instructions in the docs (https://woocommerce.com/document/stripe/#section-1) to set up the Stripe Payment Gateway.
+
+1 - On a clean install, go to the Stripe settings page (/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe), and connect an account using OAuth (needs SSL enabled).
+
+Expected result: the page is redirected to the settings tab after the connection. **The `Enable Stripe` checkbox is disabled.**
+
+2 - On a clean install, go to the Stripe settings page (/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe), and connect an account entering the account keys manually.
+
+Expected result: the page is redirected to the settings tab after the connection. **The `Enable Stripe` checkbox is disabled.**
+
+<img width="1152" alt="Screen Shot 2021-12-22 at 14 14 16" src="https://user-images.githubusercontent.com/4153905/147130612-c8c3f1c9-3b5d-4c2f-b89a-acff8574cf8a.png">

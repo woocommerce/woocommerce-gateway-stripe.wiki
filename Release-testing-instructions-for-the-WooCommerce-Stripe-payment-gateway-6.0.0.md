@@ -92,3 +92,27 @@ Expected result: the page is redirected to the settings tab after the connection
 Expected result: the page is redirected to the settings tab after the connection. **The `Enable Stripe` checkbox is disabled.**
 
 <img width="1152" alt="Screen Shot 2021-12-22 at 14 14 16" src="https://user-images.githubusercontent.com/4153905/147130612-c8c3f1c9-3b5d-4c2f-b89a-acff8574cf8a.png">
+
+## Make sure a message is prompted when navigating out of Stripe settings with unsaved changes
+
+- In the admin area, Go to WooCommerce > Settings > Payments"
+- Click the "Manage" button in the Stripe row
+- Click any input from the "Payment Methods" tab
+- Click the "Settings" tab
+
+Expected Result: No alert should be displayed.
+
+- Click any link from the sidebar
+
+Expected Result: Alert should be displayed.
+
+- Go back to Payment Methods by clicking the "Payment Methods" tab
+
+Expected Result: No alert should be displayed
+
+- Refresh page
+- Click the "Settings" tab
+- Click any input or enter any tests into to any input text
+- Click any link from the sidebar
+
+Expected Result: Alert should be displayed

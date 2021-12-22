@@ -116,3 +116,29 @@ Expected Result: No alert should be displayed
 - Click any link from the sidebar
 
 Expected Result: Alert should be displayed
+
+## Make sure a message is shown when new payment methods are activated in the account
+
+Prepare test keys from a verified and unverified account (2 different accounts). 
+
+Using the keys from the unverified account:
+
+1 - Enable UPE on the settings tab of the plugin settings (/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods).
+
+2 - Enable all payment methods for the Stripe account on [the Stripe dashboard](https://dashboard.stripe.com/settings/payments)
+
+3 - Check if the payment methods appear in the Plugin settings page with the `requires activation` status (screenshot below).
+
+<img width="600" alt="Screen Shot 2021-12-22 at 15 31 42" src="https://user-images.githubusercontent.com/4153905/147139408-ef1946ee-9a1a-4417-bd0a-665c3b67bab7.png">
+
+
+4 - Use an account already verified to update the keys on the settings tab (**Do it in a new browser tab, do not touch the tab opened in the payment methods list**)
+
+5 - Once the keys were updated on the new tab you used on step 4, click `Refresh payment methods` on the 3-dots menu from the payment methods list. (screenshot below)
+
+<img width="600" alt="Screen Shot 2021-12-22 at 15 32 24" src="https://user-images.githubusercontent.com/4153905/147139411-2d10559b-4ddd-49a2-85a3-792af69b7ae2.png">
+
+
+6 - You should see a message like in the screenshot below, listing all payment methods that are now active in the Stripe account used for testing.
+
+<img width="600" alt="Screen Shot toast message" src="https://user-images.githubusercontent.com/4153905/145871727-1c166b99-cba2-47df-8ad6-816f61bcf457.png">

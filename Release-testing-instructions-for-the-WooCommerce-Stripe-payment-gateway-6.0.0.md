@@ -142,3 +142,43 @@ Using the keys from the unverified account:
 6 - You should see a message like in the screenshot below, listing all payment methods that are now active in the Stripe account used for testing.
 
 <img width="600" alt="Screen Shot toast message" src="https://user-images.githubusercontent.com/4153905/145871727-1c166b99-cba2-47df-8ad6-816f61bcf457.png">
+
+## Make sure the account keys modal works as expected and there is no page redirects when the keys are saved.
+
+From [the stripe settings dashboard](http://localhost:8082/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings):
+
+1 - Click `Edit account keys`
+
+2 - Check that all input fields don't show autocomplete options. For live and test keys.
+
+3 - Enter valid live keys and save.
+
+Expected Result: 
+- Save button is blocked for a while. 
+- Modal closes automatically. 
+- Message `Account keys Saved` is shown. 
+- Page is not reloaded. 
+
+4 - Enter valid test keys and save.
+
+Expected Result: 
+- Save button is blocked for a while. 
+- Modal closes automatically. 
+- Message `Account keys Saved` is shown. 
+- Page is not reloaded. 
+
+5 - Enter invalid live keys and save.
+
+Expected Result: 
+- Save button is blocked for a while. 
+- Modal **does not close** automatically. 
+- Message `Error saving account keys.` is shown. 
+- Page is not reloaded. 
+
+6 - Enter invalid test keys and save.
+
+Expected Result: 
+- Save button is blocked for a while. 
+- Modal **does not close** automatically. 
+- Message `Error saving account keys.` is shown. 
+- Page is not reloaded. 

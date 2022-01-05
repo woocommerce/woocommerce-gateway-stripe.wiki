@@ -447,7 +447,7 @@ After completing steps from 'Set default payment method' change payment method a
 1. Add products to the cart.
 2. Open a test page with 'Checkout' block.
 3. Provide details necessary for the checkout to complete.
-4. Using card numbers from 'Checkout failures (with various cards)', a future date, and a CVC code, try to complete the checkout.
+4. Using card numbers from '[Checkout failures (with various cards)](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-failures-with-various-cards)', a future date, and a CVC code, try to complete the checkout.
 5. Ensure you are getting the 'Something went wrong. Please contact us to get assistance.' error mesage.
 
 ## Blocks: Checkout with Payment Request button

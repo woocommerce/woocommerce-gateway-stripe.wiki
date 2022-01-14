@@ -31,3 +31,11 @@
 9. Make sure the PRB is again greyed out and disabled, and the Payment Request modal isn't opened if you click it while the PRB is greyed out.
 10. After the PRB is reenabled click the PRB to open the payment request modal.
 11. Make sure you can complete a payment successfully this time.
+
+
+## Make sure account keys connection status can be tested
+1. As a merchant, go to `WooCommerce > Settings > Payments > Stripe` and click on the `Settings` tab (at the top).
+2. Click on the `Edit account keys` button in order to open the **Edit test account keys & webhooks** modal.
+3. Enter publishable and secret keys and click on the `Test connection` link.
+4. Ensure publishable and secret keys result with a **Connection successful!** response, if they are valid. **We couldn't connect.**, if they are not valid.
+5. Ensure to repeat this test for both **live** and **test** account keys.

@@ -32,10 +32,15 @@
 10. After the PRB is reenabled click the PRB to open the payment request modal.
 11. Make sure you can complete a payment successfully this time.
 
-
 ## Make sure account keys connection status can be tested
 1. As a merchant, go to `WooCommerce > Settings > Payments > Stripe` and click on the `Settings` tab (at the top).
 2. Click on the `Edit account keys` button in order to open the **Edit test account keys & webhooks** modal.
 3. Enter publishable and secret keys and click on the `Test connection` link.
 4. Ensure publishable and secret keys result with a **Connection successful!** response, if they are valid. **We couldn't connect.**, if they are not valid.
 5. Ensure to repeat this test for both **live** and **test** account keys.
+
+## Make sure full bank statement description is accurate
+1. As a merchant, go to `WooCommerce > Settings > Payments > Stripe` and click on the `Settings` tab (at the top).
+2. Scroll down to `Payments & transactions > Customer bank statement`.
+3. Hover over the **question mark** icon, next to the input field of **Full bank statement.**
+4. Ensure the following text is displayed: `The bank statement must contain only Latin characters, be between 5 and 22 characters, and not contain any of the special characters: \' " * < >`.

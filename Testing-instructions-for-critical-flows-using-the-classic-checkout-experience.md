@@ -320,11 +320,11 @@ Follow the steps for checkout with a normal card but using the following test ca
 1. Follow steps from 'Purchase subscription product'.
 2. As a Shopper, navigate to 'My account -> My Subscription'.
 3. Note the newly created subscription and click the 'View' button located on the right side of the corresponding list entry.
-4. Note the content of the 'Related orders' section (after renewing a new entry expected to be listed there).
+4. Note the content of the 'Related subscriptions' section (after renewing a new entry expected to be listed there).
 4. Note the 'Renew now' button and click it.
 5. You expected to land on the checkout page.
 6. Ensure the 'Complete checkout to renew now.' success message is shown up.
-7. Complete the checkout and ensure the 'Related orders' section in the subscription has a new entry.
+7. Complete the checkout and ensure the 'Related subscriptions' section in the subscription has a new entry.
 
 ## Change payment method to new card
 
@@ -377,7 +377,7 @@ After completing steps from 'Set default payment method' change payment method a
 10. As a Merchant, use the subscription ID in the 'Search hook, args and claim ID' field, on the top-right corner of the page.
 11. Search for a 'Pending' hook named 'woocommerce_scheduled_subscription_payment' and which argument states `'subscription_id' => {SUBSCRIPTION_ID}`.
 12. Hover over the table row and click 'Run' to simulate an automatic renewal for the newly created subscription.
-13. As a Shopper, navigate to 'My account -> Subscriptions', and ensure the given subscription is updated and another order entry is attached to it under 'Related orders'.
+13. As a Shopper, navigate to 'My account -> My Sbuscription', and ensure the given subscription is updated and another order entry is attached to it under 'Related subscriptions'.
 
 ## Renew subscription manually
 
@@ -389,7 +389,7 @@ After completing steps from 'Set default payment method' change payment method a
 6. Ensure 'Payment' states 'Via Manual Renewal'.
 7. Observe 2 buttons for 'Actions'. Click 'Renew now' button.
 8. Ensure you are landed to the checkout page and can complete the checkout.
-9. Navigate to 'My account -> Subscriptions -> View Subscription' and ensure the subscription is updated and a new order entry is attached under 'Related orders'.
+9. Navigate to 'My account -> My Subscription -> View Subscription' and ensure the subscription is updated and a new order entry is attached under 'Related subscriptions'.
 
 # Blocks: Merchant
 

@@ -278,7 +278,7 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 1. As a Merchant create a subscription product (see [official documentation](https://woocommerce.com/document/subscriptions/) for more details).
 2. As a Shopper purchase the product using a test card.
-3. Navigate to 'My account -> Subscriptions'.
+3. Navigate to 'My account -> My Subscription'.
 4. Ensure the new subscription is listed there:
 
 ![](https://cldup.com/_iOarYXPcF.png).

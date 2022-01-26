@@ -452,7 +452,7 @@ After completing steps from 'Set default payment method' change payment method a
 
 ## Blocks: Checkout with Payment Request button
 
-1. Set-up Payment Request [as described above](https://github.com/Automattic/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-payment-request).
+1. Set-up Payment Request [as described above](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#user-content-checkout-with-payment-request).
 2. Add several products to cart and go the page with Cart block.
 3. Adjust cart settings if needed.
 4. Click Pay now button.

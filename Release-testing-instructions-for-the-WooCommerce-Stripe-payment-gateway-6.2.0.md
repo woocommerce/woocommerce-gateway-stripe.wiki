@@ -29,7 +29,7 @@
 
 ## Make sure Stripe payment method is enabled after connecting the account
 
-### Testing Stripe payment method is enabled, using HTTPS
+### Testing Stripe payment method is enabled after connecting, using HTTPS
 
 > **Note**: Ensure account keys are removed before performing this test. They can be removed by going to `WooCommerce > Settings > Payments > Stripe`, click on the `Settings` tab (at the top), click on the `Edit account keys` button, and remove the live/test keys before pressing the `Save keys` button.
 > 
@@ -41,7 +41,7 @@
 4. Ensure Stripe is enabled by going to `WooCommerce > Settings > Payments` and ensuring the Stripe toggle is on.
 5. Ensure the Stripe live account keys were saved by going to `WooCommerce > Settings > Payments > Stripe`, clicking the `Settings` tab (at the top), and clicking the `Edit account keys` button in the `General` section.
 
-### Testing Stripe payment method is enabled, using HTTP
+### Testing Stripe payment method is enabled after connecting, using HTTP
 
 > **Note**: Ensure account keys are removed before performing this test. They can be removed by going to `WooCommerce > Settings > Payments > Stripe`, click on the `Settings` tab (at the top), click on the `Edit account keys` button, and remove the live/test keys before pressing the `Save keys` button.
 > 

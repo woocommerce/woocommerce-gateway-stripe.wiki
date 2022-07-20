@@ -2,10 +2,9 @@
 
 **Add Link option in admin**
 
-1. run `wp option set _wc_stripe_feature_link 1 `or `npm run wp option set _wc_stripe_feature_link 1` if running locally
-2. go to Settings -> Payment Methods
-3. Enable "the new checkout experience "
-Stripe Link payment method should be visible
+1. go to Settings -> Payment Methods
+2. Enable "the new checkout experience "
+3. Stripe Link payment method should be visible
 <img width="1178" alt="Screenshot 2022-06-29 at 09 40 52" src="https://user-images.githubusercontent.com/82826872/176369043-9ed3e1da-1b60-45b7-877f-4cc617aab322.png">
 
 **Move billing email field to top**

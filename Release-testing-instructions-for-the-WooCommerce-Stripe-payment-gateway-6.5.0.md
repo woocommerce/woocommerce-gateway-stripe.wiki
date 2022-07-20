@@ -33,3 +33,12 @@ Stripe Link payment method should be visible
 
 <img width="600" alt="Screenshot 2022-07-20 at 17 02 45" src="https://user-images.githubusercontent.com/82826872/180001981-30340534-af66-45f5-8d8b-32cfbfe24c19.png">
 
+
+**Add Stripe Link button if email is pre-filled**
+1. Navigate to Settings -> Payment Methods and enable Link payment method.
+2. Make an order to save your email address for the next order.
+3. Add another product and navigate to the checkout page.
+
+<img width="544" alt="Screenshot 2022-07-19 at 14 04 27" src="https://user-images.githubusercontent.com/8667118/179736571-c189386e-88c4-43bb-ba19-2f1882aa9a13.png">
+
+4. Verify the Link button is displayed next to the email field when the email is prefilled.

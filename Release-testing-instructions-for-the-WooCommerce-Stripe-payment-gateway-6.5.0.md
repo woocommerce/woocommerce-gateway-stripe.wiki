@@ -2,7 +2,7 @@
 
 **Add Link option in admin**
 
-1. run wp option set _wc_stripe_feature_link 1 or npm run wp option set _wc_stripe_feature_link 1 if running locally
+1. run `wp option set _wc_stripe_feature_link 1 `or `npm run wp option set _wc_stripe_feature_link 1` if running locally
 2. go to Settings -> Payment Methods
 3. Enable "the new checkout experience "
 Stripe Link payment method should be visible

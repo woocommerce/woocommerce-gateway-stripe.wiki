@@ -1,1 +1,1 @@
- 
+# Release testing instructions for the WooCommerce Stripe payment gateway 6.7.0

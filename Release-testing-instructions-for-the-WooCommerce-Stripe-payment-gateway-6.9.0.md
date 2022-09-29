@@ -24,5 +24,5 @@ Release testing instructions for the WooCommerce Stripe payment gateway 6.9.0
 1. On the checkout page, select the country Brazil and type in the address
 1. Select Boleto as the payment method
 1. CPF/CNPJ: `000.000.000-00`
-
+<img width="326" alt="Screen Shot 2022-09-29 at 9 10 25 AM" src="https://user-images.githubusercontent.com/56378160/193083228-4dddac52-c928-469c-a818-0a793bf3dc1f.png">
 

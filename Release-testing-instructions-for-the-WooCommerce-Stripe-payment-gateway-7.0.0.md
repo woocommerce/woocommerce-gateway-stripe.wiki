@@ -1,1 +1,1 @@
-Release testing instructions for the WooCommerce Stripe payment gateway 7.0.0
+# Release testing instructions for the WooCommerce Stripe payment gateway 7.0.0

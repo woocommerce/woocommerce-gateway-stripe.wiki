@@ -22,13 +22,13 @@ Case 1
 
 Case 2
 
-* Delete the notification records from `wp_wc_admin_note_actions ` and `wp_wc_admin_notes `
+* Delete the notification records from `wp_wc_admin_note_actions ` and `wp_wc_admin_notes ` in the database
 * Disable UPE
 * Verify the note is not added to the Inbox section on `WooCommerce -> Home`
 
 Case 3
 
-* Delete the notification records from `wp_wc_admin_note_actions ` and `wp_wc_admin_notes `
+* Delete the notification records from `wp_wc_admin_note_actions ` and `wp_wc_admin_notes ` in the database
 * Enable UPE
 * Enable Stripe Link
 * Verify the note is not added to the Inbox section on `WooCommerce -> Home`

@@ -1,6 +1,26 @@
 # Release testing instructions for the WooCommerce Stripe payment gateway 7.0.0
 
+> ## Warning
+>
+> You will need a US-based account to test anything related to the new Stripe Link payment method. See the call for testing post for details.
+
+
 ## Stripe Link Payment Method
+
+### Updates to the express checkout section UI
+
+| Old | New |
+|:---:|:---:|
+| <img width="1051" alt="Screenshot 2022-10-26 at 17 43 48" src="https://user-images.githubusercontent.com/8667118/198063414-59dee435-0ec4-495c-89bc-0f7372ae20b9.png"> | <img width="1046" alt="Screenshot 2022-10-26 at 17 34 42" src="https://user-images.githubusercontent.com/8667118/198063388-96a4921e-8c07-4799-91dd-2b148dffe7d4.png"> |
+
+- Navigate to `WooCommerce` -> `Settings` -> `Payments` -> `Stripe`.
+- Verify the Apple & Google Pay and Stripe Link are displayed in a separate section, `Express Checkouts`.
+- Verify Stripe Link is available only when the Credit / Debit Card is activated.
+- Verify enabling/disabling payment methods are fully functional on both the back-end and front-end.
+- Navigate to `Apple & Google Pay` -> `Customize`.
+- Verify the `Enable Apple Pay / Google Pay` is displayed in a separate section.
+- Verify all the settings are saved and fully functional on both the back-end and front-end.
+
 
 ### StripeLink: Settings wording tweaks
 In WooCommerce > Settings > Payments > Stripe > Advanced settings section:
@@ -33,6 +53,27 @@ Case 3
 * Enable Stripe Link
 * Verify the note is not added to the Inbox section on `WooCommerce -> Home`
 
+### Restrict Link payment method to US merchants
+* Setup the Stripe plugin using a US-based Stripe account (see call for testing post for API keys).
+* enable the Link payment method
+* Make sure you can successfully process a payment using the Link payment method
+* change the Stripe account to a non-US Stripe account.
+* Link payment method should not be visible in admin 
+* Link payment method should not be active on checkout page
+
+
+### Stripe Link: Pre-fill first and last names on checkout
+
+* Navigate to Settings -> Payment Methods and enable Link payment method.
+* create an order, go to checkout page and complete all checkout fields. Select the 1-click payment under the credit card fields.
+* finish the order
+* create another order, go to checkout page and fill the email
+* a pop-up should be shown to type the code — you can use the code 0 0 0 0 0 0 in test mode.
+* first and last name should be filled for both billing and shipping address
+* check if first and last name fields are filled also for blocks checkout page
+* test the above scenarios for all options in `Woo -> Settings -> Shipping -> Shipping options -> Shipping destination`
+
+
 ### StripeLink: subscription support
 
 **Scenario 1**
@@ -47,36 +88,4 @@ Case 3
 * Payment should be completed
 * The payment for the subscription should be processed without errors after the trial ends.
 
-### Restrict Link payment method to US merchants
-* add a Stripe US regular account
-* enable Link payment method
-* test if the order process works as expected using Link payment method
-* change the Stripe account with a non-US account
-* Link payment method should not be visible in admin 
-* Link payment method should not be active on checkout page
-
-### Stripe Link: Pre-fill first and last names on checkout
-
-* Navigate to Settings -> Payment Methods and enable Link payment method.
-* create an order, go to checkout page and complete all checkout fields. Select also 1click payment under credit card fields
-* finish the order
-* create another order, go to checkout page and fill the email
-*  a pop-up should be shown to type the pin ( 0 0 0 0 0 0 for tests )
-* first and last name should be filled for both billing and shipping address
-* check if first and last name fields are filled also for blocks checkout page
-* test the above scenarios for all options in `Woo -> Settings -> Shipping -> Shipping options -> Shipping destination`
-
-### Update express checkout section UI
-
-<img width="1046" alt="Screenshot 2022-10-26 at 17 34 42" src="https://user-images.githubusercontent.com/8667118/198063388-96a4921e-8c07-4799-91dd-2b148dffe7d4.png">
-
-<img width="1051" alt="Screenshot 2022-10-26 at 17 43 48" src="https://user-images.githubusercontent.com/8667118/198063414-59dee435-0ec4-495c-89bc-0f7372ae20b9.png">
-
-- Navigate to `WooCommerce` -> `Settings` -> `Payments` -> `Stripe`.
-- Verify the Apple & Google Pay and Stripe Link are displayed in a separate section, `Express Checkouts`.
-- Verify Stripe Link is available only when the Credit / Debit Card is activated.
-- Verify enabling/disabling payment methods are fully functional on both the back-end and front-end.
-- Navigate to `Apple & Google Pay` -> `Customize`.
-- Verify the `Enable Apple Pay / Google Pay` is displayed in a separate section.
-- Verify all the settings are saved and fully functional on both the back-end and front-end.
 

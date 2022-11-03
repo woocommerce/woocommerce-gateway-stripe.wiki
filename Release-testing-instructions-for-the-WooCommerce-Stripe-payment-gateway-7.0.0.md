@@ -5,12 +5,10 @@
 ### StripeLink: Settings wording tweaks
 In WooCommerce > Settings > Payments > Stripe > Advanced settings section:
 
-<img width="605" alt="Screenshot 2022-10-05 at 14 37 54" src="https://user-images.githubusercontent.com/82826872/194051805-68121f47-1260-4c50-bbf5-1c9b6779ec89.png">
+* Make sure the phrasing in the advanced settings section matches the following screenshot:
 
-* Change “Experimental Features” to “New checkout experience”
-* Adjust the main copy header to reflect “Enable the updated checkout experience”
-* Change the copy to: 		 	 					
-Get access to a smarter payment experience on checkout and let us know what you think by submitting your feedback.” 
+<img width="787" alt="image" src="https://user-images.githubusercontent.com/13835680/199633870-bcda80b5-c48c-499a-8794-9840ab336396.png">
+
 
 ### StripeLink: Inbox notification
 

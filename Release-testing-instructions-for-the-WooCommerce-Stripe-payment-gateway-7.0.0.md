@@ -7,6 +7,8 @@
 
 ## Stripe Link Payment Method
 
+[Stripe Link](https://woocommerce.com/document/stripe/#stripe-link) payment method should work only for US-based accounts
+
 ### Updates to the express checkout section UI
 
 | Old | New |
@@ -57,7 +59,8 @@ Case 3
 * Setup the Stripe plugin using a US-based Stripe account (see call for testing post for API keys).
 * enable the Link payment method
 * Make sure you can successfully process a payment using the Link payment method
-* change the Stripe account to a non-US Stripe account.
+* Disable Link payment method
+* Change the Stripe account to a non-US Stripe account.
 * Link payment method should not be visible in admin 
 * Link payment method should not be active on checkout page
 
@@ -70,6 +73,7 @@ Case 3
 * create another order, go to checkout page and fill the email
 * a pop-up should be shown to type the code — you can use the code 0 0 0 0 0 0 in test mode.
 * first and last name should be filled for both billing and shipping address
+* install [Blocks plugin](https://woocommerce.com/products/woocommerce-gutenberg-products-block/) and create a new checkout page using Blocks
 * check if first and last name fields are filled also for blocks checkout page
 * test the above scenarios for all options in `Woo -> Settings -> Shipping -> Shipping options -> Shipping destination`
 

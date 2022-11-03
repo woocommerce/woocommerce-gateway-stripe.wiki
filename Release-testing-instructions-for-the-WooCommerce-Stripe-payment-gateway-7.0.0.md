@@ -34,7 +34,8 @@ In WooCommerce > Settings > Payments > Stripe > Advanced settings section:
 
 ### StripeLink: Inbox notification
 
-<img width="703" alt="Screenshot 2022-10-24 at 14 31 04" src="https://user-images.githubusercontent.com/82826872/197516193-1e426ecc-2f6d-41bb-97ca-8b54cc04c01f.png">
+<img width="693" alt="Screenshot 2022-11-03 at 08 33 47" src="https://user-images.githubusercontent.com/82826872/199659957-cca2a4e6-8676-4eee-b592-92a1f8c41cfc.png">
+
 
 Case 1
 

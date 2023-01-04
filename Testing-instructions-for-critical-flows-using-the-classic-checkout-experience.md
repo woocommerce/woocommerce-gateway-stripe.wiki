@@ -116,15 +116,15 @@ Follow the steps for checkout with normal card (above) but use one of the SCA ca
 
 Follow the steps for checkout with a normal card but using the following test cards:
 
-| Card number      | Expected error message                                                          |
-|------------------|---------------------------------------------------------------------------------|
-| 4000000000000002 | Error: Your card was declined.                                                  |
-| 4000000000009995 | Error: Your card has insufficient funds.                                        |
-| 4000000000009987 | Error: Your card was declined.                                                  |
-| 4000000000000069 | Error: Your card has expired.                                                   |
-| 4000000000000127 | Error: Your card's security code is incorrect.                                  |
-| 4000000000000119 | Error: An error occurred while processing your card. Try again in a little bit. |
-| 4242424242424241 | Your card number is invalid.                                                    |
+| Card number      | Expected error message                       |
+|------------------|----------------------------------------------|
+| 4000000000000002 | The card was declined.                       |
+| 4000000000009995 | The card has insufficient funds.             |
+| 4000000000009987 | The card was declined.                       |
+| 4000000000000069 | The card has expired.                        |
+| 4000000000000127 | The card's security code is incorrect.       |
+| 4000000000000119 | An error occurred while processing the card. |
+| 4242424242424241 | The card number is invalid.                  |
 
 ## Checkout with Payment Request
 

@@ -1,3 +1,5 @@
+**NOTE: Support for HPOS is experimental at the moment. These instructions are for testing and development purposes only.**
+
 1. Create a new store.
 2. Install and setup, [WooCommerce](https://wordpress.org/plugins/woocommerce/), the [WooCommerce Stripe Payment Gateway](https://wordpress.org/plugins/woocommerce-gateway-stripe/), and [Code Snippets](https://wordpress.org/plugins/code-snippets/).
 3. Go to **Snippets &rarr; Add new** and create a snippet with the following code:

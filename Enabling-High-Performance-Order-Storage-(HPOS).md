@@ -37,7 +37,7 @@ add_action( 'woocommerce_init', function () {
 |:---:|:---:|
 | <img width="958" alt="image" src="https://user-images.githubusercontent.com/13835680/214193605-5b616ff9-9a05-4054-b518-2489638e8202.png"> | <img width="958" alt="image" src="https://user-images.githubusercontent.com/13835680/214193808-ba774c60-8500-45b7-a217-a2980b9bed7a.png"> |
 
-11. Enable **Use the WooCommerce orders tables**, make sure **Keep the posts table and the orders tables synchronized**, and click **Save changes**.
+11. Enable **Use the WooCommerce orders tables**, make sure **Keep the posts table and the orders tables synchronized** is disabled, and click **Save changes**.
 
 <p align="center">
 <img width="958" alt="image" src="https://user-images.githubusercontent.com/13835680/214194007-b6420a26-d186-4dfa-9334-dae7fd9168de.png">

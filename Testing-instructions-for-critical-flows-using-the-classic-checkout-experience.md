@@ -378,6 +378,7 @@ After completing steps from 'Set default payment method' change payment method a
 11. Search for a 'Pending' hook named 'woocommerce_scheduled_subscription_payment' and which argument states `'subscription_id' => {SUBSCRIPTION_ID}`.
 12. Hover over the table row and click 'Run' to simulate an automatic renewal for the newly created subscription.
 13. As a Shopper, navigate to 'My account -> Subscriptions', and ensure the given subscription is updated and another order entry is attached to it under 'Related orders'.
+14. Note the 'Next payment date' should remain the same (i.e. one month ahead).
 
 ## Renew subscription manually
 
@@ -390,6 +391,7 @@ After completing steps from 'Set default payment method' change payment method a
 7. Observe 2 buttons for 'Actions'. Click 'Renew now' button.
 8. Ensure you are landed to the checkout page and can complete the checkout.
 9. Navigate to 'My account -> Subscriptions -> View Subscription' and ensure the subscription is updated and a new order entry is attached under 'Related orders'.
+10. Note the 'Next payment date' should be up-to-date (i.e. two months ahead).
 
 # Blocks: Merchant
 

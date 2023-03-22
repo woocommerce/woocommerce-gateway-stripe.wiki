@@ -16,4 +16,5 @@ Notice how the product price is correctly set to 2 (90 base price + add-on price
 ![image](https://user-images.githubusercontent.com/4153905/226941848-7f317b44-929d-450b-a153-f91cd9405e2e.png)
 
 5. Press the `Buy with Google Pay` button on that same page. The Google payment modal appears and the price should be the total product price, including the add-on price ($92). 
-_The value will be different depending on the product you are using for test. The value should be the product price + add-on price ($2)_
+
+_The amount will be different depending on the product you are using for test. The value should be the product price + add-on price ($2). If your product is priced at $10 and the add-on is priced at $2. you should expect the value in the payment request to be $12._

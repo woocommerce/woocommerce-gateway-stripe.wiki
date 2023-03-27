@@ -128,7 +128,17 @@ Follow the steps for checkout with a normal card but using the following test ca
 
 ## Checkout with Payment Request
 
-> Payment Request without the live account can only be tested with Chrome browser and its **Payment Request Button** feature.
+This table will guide you on how to load payment request buttons for specific payment options such as Google Pay, Apple Pay, or Link.
+
+|Browser + Wallet|Payment Button|
+|:----|:----|
+|Safari + Apple Pay enabled|Apple Pay|
+|Chrome + Link authenticated|Link|
+|Chrome + Google Pay enabled and Link not authenticated|Google Pay|
+|Chrome on iOS 16 + Apple Pay and Google Pay enabled|Apple Pay|
+|Any browser + No active Apple Pay or Google Pay|Link|
+
+**Testing instructions:**
 
 1. Enable **Express checkouts** in the **WooCommerce > Settings > Payments > Stripe** page and save settings.
 

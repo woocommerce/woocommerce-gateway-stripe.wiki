@@ -24,41 +24,26 @@ _The amount will be different depending on the product you are using for test. T
 > **Note**
 > You must set the currency of your store to Indian Rupees (INR) before testing the changes in this PR.
 
-> **Note**
-> This PR relies on webhooks. You must configure your test site such that it can receive webhooks for these tests to work as intended.
-
 ### Test all critical flows
 
 > **Warning**
 > Please test these flows with your store currency set to INR and then go through the flows again with a different currency.
 
-Make sure all [critical flows](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows) work as intended with both the Classic and UPE checkouts. 
+Make sure all [critical flows](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows) work as intended with both the **Classic and UPE checkouts**. 
 
-_To enable UPE, on the merchant website go to `https://CHANGEURLHERE.jurassic.ninja/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`, click on `Advanced Settings` on the bottom of the page, Check the option `Enable the updated checkout experience` and save the settings._
+> To enable UPE, on the merchant website go to `https://CHANGEURLHERE.jurassic.ninja/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`, click on `Advanced Settings` on the bottom of the page, Check the option `Enable the updated checkout experience` and save the settings.
  
-Make sure to test both Shortcode and Block-based flows. It's essential that we check all Alternative Payment Methods, such as SEPA, as well.
-
 Try to go through the critical flows with a normal card, 3DS card, and the "success" test Indian regulatory card `4000003560000123`.
 
 ### Successful subscription purchase and renewal
 
 > **Warning**
-> The mandate is initially created in a `pending` state and cannot be used for a renewal payment until it's transitioned to an `active` state. This can take anywhere from 30-90 seconds. You can watch for the `mandate.updated` webhook that's sent once the mandate is transitioned to an `active` state.
->
-> Example timeline:
-> ```
-> 2023-03-15 01:49:58   --> payment_intent.created [evt_3MlnDlKFePZ3MR451OeVHcza]
-> ...
-> 2023-03-15 01:50:05   --> payment_intent.succeeded [evt_3MlnDlKFePZ3MR451V756bvq]
-> ...
-> 2023-03-15 01:51:09   --> mandate.updated [evt_1MlnEvKFePZ3MR45creZ0fyu]
-> ```
-
+> The mandate is initially created in a `pending` state and cannot be used for a renewal payment until it's transitioned to an `active` state. This can take anywhere from 30-90 seconds. 
 
 1. Buy a subscription with `4000003560000123`
 2. Wait until the `mandate.updated` webhook is delivered to ensure the mandate is in an `active` state.
-3. Go to **Tools** > **Scheduled Actions** > **Pending**
-4. Locate the renewal task for the subscription you just bought
+3. Go to **WooCommerce** > **Status** > **Scheduled Actions** > **Pending**
+4. Locate the renewal task (`woocommerce_scheduled_subscription_payment`) for the subscription you just bought (arguments column with the subscription_id of the subscription)
 5. Click **Run** to run the renewal payment
 6. Go to **WooCommerce** > **Orders**
 7. Open the new renewal order

@@ -32,7 +32,11 @@ _The amount will be different depending on the product you are using for test. T
 > **Warning**
 > Please test these flows with your store currency set to INR and then go through the flows again with a different currency.
 
-Make sure all [critical flows](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows) work as intended with both the Classic and UPE checkouts. Make sure to test both Shortcode and Block-based flows. It's essential that we check all Alternative Payment Methods, such as SEPA, as well.
+Make sure all [critical flows](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows) work as intended with both the Classic and UPE checkouts. 
+
+_To enable UPE, on the merchant website go to `https://CHANGEURLHERE.jurassic.ninja/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`, click on `Advanced Settings` on the bottom of the page, Check the option `Enable the updated checkout experience` and save the settings._
+ 
+Make sure to test both Shortcode and Block-based flows. It's essential that we check all Alternative Payment Methods, such as SEPA, as well.
 
 Try to go through the critical flows with a normal card, 3DS card, and the "success" test Indian regulatory card `4000003560000123`.
 

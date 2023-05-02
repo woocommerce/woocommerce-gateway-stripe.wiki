@@ -12,7 +12,7 @@
 <img width="507" alt="image" src="https://user-images.githubusercontent.com/13835680/235804410-60a866e3-345e-47ae-84de-33d3c2bedcab.png">
 
 3. Set the subscription status to **Active**.
-4. Add a customer to the order. It can be any customer account, e.g. the one you're already logged into.
+4. Add a customer to the subscription. It can be any customer account, e.g. the one you're already logged into.
 5. Save the subscription by clicking **Update**.
 
 <img width="900" alt="image" src="https://user-images.githubusercontent.com/13835680/235804759-7d635015-e334-42a7-aab8-0feb0181dc9f.png">

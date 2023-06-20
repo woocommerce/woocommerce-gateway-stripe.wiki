@@ -185,7 +185,7 @@ This table will guide you on how to load payment request buttons for specific pa
 5. Observe 'Payment method successfully added.' success message.
 6. Observe the payment method listed:
 
-![](https://cldup.com/SuZZsx2JMH.png)
+![](![SuZZsx2JMH.png](https://github.com/woocommerce/woocommerce-gateway-stripe/assets/235523/f4cdc494-a79c-4d70-a895-28c8c0cbb85f))
 
 ## Delete payment method
 
@@ -194,7 +194,7 @@ This table will guide you on how to load payment request buttons for specific pa
 3. Observe 'Payment method deleted.' success message.
 4. Observe the payment method is not listed anymore:
 
-![](https://cldup.com/1ZfoqvNcFF.png)
+![](![1ZfoqvNcFF.png](https://github.com/woocommerce/woocommerce-gateway-stripe/assets/235523/eff611dd-a268-4685-a60f-232b7073dc8e))
 
 # Merchant
 
@@ -291,7 +291,7 @@ This table will guide you on how to load payment request buttons for specific pa
 3. Navigate to 'My account -> My Subscription'.
 4. Ensure the new subscription is listed there:
 
-![](https://cldup.com/_iOarYXPcF.png).
+![](![_iOarYXPcF.png](https://github.com/woocommerce/woocommerce-gateway-stripe/assets/235523/b411d4f2-ba16-4836-b59f-83f40a7611b7)).
 
 5. Ensure 'Subscription' link and 'View' button are opening.
 
@@ -340,7 +340,7 @@ This table will guide you on how to load payment request buttons for specific pa
 
 1. Follow steps from 'Purchase subscription product'.
 2. As a Shopper, navigate to 'My account -> Subscriptions' and open the newly created subscription entry.
-3. Observe 3 buttons for 'Actions'. Click 'Change payment' button.
+3. Observe a 'Change payment' button for 'Actions'. Click the 'Change payment' button.
 4. In the second block, select 'Use a new payment method' option.
 5. Provide 4242424242424242 as the test card number, future expiration date, and a CVC code.
 6. Click 'Change payment method' button.
@@ -352,11 +352,12 @@ This table will guide you on how to load payment request buttons for specific pa
 1. Follow steps from 'Add new payment method'.
 2. Follow steps from 'Purchase subscription product'.
 3. As a Shopper, navigate to 'My account -> Subscriptions' and open the newly created subscription entry.
-4. In the very first block, observe 3 buttons. Click 'Change payment' button.
-5. In the second block, select the method created at the first step.
-6. Click 'Change payment method' button.
-7. Observe the 'Payment method updated.' success message.
-8. Ensure the 'Payment' line in the very first block is reflecting the card data you have provided.
+4. Observe a 'Change payment' button in 'Actions'.
+5. Click 'Change payment' button.
+6. In the second block, select the method created at the first step.
+7. Click 'Change payment method' button.
+8. Observe the 'Payment method updated.' success message.
+9. Ensure the 'Payment' line in the very first block is reflecting the card data you have provided.
 
 ## Set default payment method
 
@@ -398,7 +399,7 @@ After completing steps from 'Set default payment method' change payment method a
 4. As a Shopper add the subscription product to the cart and complete checkout.
 5. As a Shopper, navigate to 'My account -> Subscriptions' and open the newly created subscription entry.
 6. Ensure 'Payment' states 'Via Manual Renewal'.
-7. Observe 2 buttons for 'Actions'. Click 'Renew now' button.
+7. Observe a 'Renew now' button displayed for 'Actions'. Click the 'Renew now' button.
 8. Ensure you are landed to the checkout page and can complete the checkout.
 9. Navigate to 'My account -> Subscriptions -> View Subscription' and ensure the subscription is updated and a new order entry is attached under 'Related orders'.
 10. Note the 'Next payment date' should be up-to-date (i.e. two months ahead).

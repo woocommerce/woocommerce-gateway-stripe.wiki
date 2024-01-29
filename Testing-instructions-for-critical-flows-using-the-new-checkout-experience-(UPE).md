@@ -11,7 +11,7 @@ The new payment experience, also known as Universal Payment Element (UPE) provid
 1. Go to **WooCommerce > Settings > Payments**
 2. Note which Stripe payment gateways are enabled.
 3. Click **Manage** next to the main Stripe Gateway.
-4. Select the **Settings** tab, scroll down and open up the **Advanced settings**.
+4. Select the **Settings** tab, scroll down to **Advanced settings**.
 5. Enable the new checkout experience and save.
 <img width="700" alt="Enabling UPE" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/137d71c3-4081-4656-8fec-f9cc02b65c22">
 

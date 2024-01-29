@@ -13,7 +13,8 @@ The new payment experience, also known as Universal Payment Element (UPE) provid
 3. Click **Manage** next to the main Stripe Gateway.
 4. Select the **Settings** tab, scroll down and open up the **Advanced settings**.
 5. Enable the new checkout experience and save.
-<img width="700" alt="Enabling UPE" src="https://user-images.githubusercontent.com/10233985/146075052-5244e417-bfd7-4bc3-a622-911367685557.png">
+<img width="700" alt="Enabling UPE" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/137d71c3-4081-4656-8fec-f9cc02b65c22">
+
 
 6. After saving succeeds, select the **Payment Methods** tab.
 7. Check whether the enabled payments methods match the same Stripe payment gateways that were enabled before UPE got enabled – ignore Multibanco and Alipay, methods not supported by UPE.

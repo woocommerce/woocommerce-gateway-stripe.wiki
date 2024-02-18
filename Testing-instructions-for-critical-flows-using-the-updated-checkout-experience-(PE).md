@@ -28,18 +28,18 @@ The new checkout experience uses Stripe's Payment Element on the checkout page. 
 11. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was enabled. Ignore Multibanco and Alipay.
 
 
-## Test UPE element reasonably matches current theme
+## Test the checkout PE reasonably matches the current theme
 
-Install and activate several WordPress themes and check:
-* CSS rules are read from the theme and passed to the UPE iFrame on the checkout page.
-* The selected payment method in the UPE should have the same color as the place order button.
+Install and activate several WordPress themes and check for both the block and shortcode checkouts:
+* CSS rules are read from the theme and passed to the PE iFrame on the checkout page.
+* The selected payment method in the PE should have the same color as the place order button.
 * The text inputs in the UPE element should have the same background and border colors as the rest of the inputs on the page.
 
-## Critical flows with UPE
+## Critical flows for PE
 
-> **Note:** Ensure the **new checkout experience** (UPE) is enabled.
+> **Note:** Ensure the **updated checkout experience** (PE) is enabled.
 
-Please go through the critical flows below. Note this list is slightly different from the [critical flows](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience) page and there are more tests at the bottom.
+Please go through the critical flows below. Note this list is slightly different from the [critical flows](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience) page, and there are more tests at the bottom.
 
 ### Shopper
 
@@ -95,7 +95,7 @@ Please go through the critical flows below. Note this list is slightly different
 
 ### Alternative Payment Methods (APMs)
 
-> **Note:** Make sure to enable the payment methods below under the "New payment experience" setting.
+> **Note:** Make sure to enable the payment methods below under the "Payment methods tab**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods`.
 
 * [Checkout with iDEAL](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-ideal)
 * [Checkout with Sofort](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-sofort)
@@ -107,7 +107,7 @@ Please go through the critical flows below. Note this list is slightly different
 
 ## Test SEPA Subscriptions
 
-1. Ensure the **new checkout experience** (UPE) is enabled.
+1. Ensure the **updated checkout experience** (PE) is enabled.
 2. Ensure SEPA Direct Debit is enabled.
 3. Follow the instructions in [checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-sepa) to be able to listen to webhooks and accept SEPA orders.
 4. Repeat the [Shopper (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#shopper-subscriptions) tests with SEPA instead of card.

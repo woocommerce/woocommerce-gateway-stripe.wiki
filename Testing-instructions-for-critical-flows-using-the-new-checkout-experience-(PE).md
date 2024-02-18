@@ -1,29 +1,31 @@
-## How to test the new payment experience - Universal Payment Element (UPE)
+## How to test the new checkout experience - Payment Element (PE)
 
 ### Background
 
-The new payment experience, also known as Universal Payment Element (UPE) provides a new checkout experience, supporting multiple local payment methods in the same UI component. Please read "UPE element" as the new UI checkout component, and "UPE payment methods" as the payment methods supported under this new checkout component.
+The new checkout experience uses Stripe's Payment Element on the checkout page. This mode is abbreviated PE, previously known as Universal Payment Element or UPE. Please read "PE element" as this alternative flow and "PE payment methods" as the payment methods supported under this flow.
 
-<img width="310" alt="UPE checkout" src="https://user-images.githubusercontent.com/5509901/134406066-5914af22-b1e5-4024-822c-4ddfd83547f7.png">
-
-## Test activating UPE enables the correct payment methods.
-
-1. Go to **WooCommerce > Settings > Payments**
-2. Note which Stripe payment gateways are enabled.
-3. Click **Manage** next to the main Stripe Gateway.
-4. Select the **Settings** tab, scroll down to **Advanced settings**.
-5. Enable the new checkout experience and save.
-<img width="700" alt="Enabling UPE" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/137d71c3-4081-4656-8fec-f9cc02b65c22">
+| Block checkout | Shorcode checkout |
+|---|---|
+| <img width="310" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/86136ff7-f922-49d5-8175-5347755b8027"> | <img width="310" alt="PE shortcode checkout" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/756fdd9d-b844-4b49-8580-92294ff4135a"> |
 
 
-6. After saving succeeds, select the **Payment Methods** tab.
-7. Check whether the enabled payments methods match the same Stripe payment gateways that were enabled before UPE got enabled – ignore Multibanco and Alipay, methods not supported by UPE.
-8. Toggle a few payment methods and note which are enabled.
-9. Disable UPE (as the screenshot suggests or through the **Advanced settings**).
-<img width="700" alt="Disabling UPE" src="https://user-images.githubusercontent.com/10233985/144141820-6447d5f2-c0cc-4590-aa80-964fe20cb38e.png">
+## Test activating PE enables the correct payment methods.
 
+1. Disable the Updated Checkout Experience.
+    * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
+    * Uncheck the checkbox labeled "Enable the updated checkout experience" and save.
+    <img width="700" alt="Enabling PE" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/137d71c3-4081-4656-8fec-f9cc02b65c22">
+2. Go to **Stripe settings > Payment Methods tab** at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods`
+3. Note which payment method types are enabled.
+4. Enable the Updated Checkout Experience.
+    * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
+    * Check off the checkbox labeled "Enable the updated checkout experience" and save.
+6. Go to the **Payment Methods tab**.
+7. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was disabled. Ignore Multibanco and Alipay, as these methods aren't supported by PE.
+8. Toggle a few payment method types and note which ones were enabled.
+9. Disable the Updated Checkout Experience, as instructed in step #1.
 10. Click **Disable** in the modal that should show up.
-11. View which gateways are enabled on the main **WooCommerce > Settings > Payments** page. They should match what was enabled in the UPE settings.
+11. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was enabled. Ignore Multibanco and Alipay.
 
 
 ## Test UPE element reasonably matches current theme

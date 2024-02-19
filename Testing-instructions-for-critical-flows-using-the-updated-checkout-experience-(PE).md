@@ -1,40 +1,3 @@
-## How to test the new checkout experience - Payment Element (PE)
-
-### Background
-
-The new checkout experience uses Stripe's Payment Element on the checkout page. This mode is abbreviated PE, previously known as Universal Payment Element or UPE. Please read "PE element" as this alternative flow and "PE payment methods" as the payment methods supported under this flow.
-
-| Block checkout | Shorcode checkout |
-|---|---|
-| <img width="310" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/86136ff7-f922-49d5-8175-5347755b8027"> | <img width="310" alt="PE shortcode checkout" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/756fdd9d-b844-4b49-8580-92294ff4135a"> |
-
-
-## Test activating PE enables the correct payment methods.
-
-1. Disable the Updated Checkout Experience.
-    * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
-    * Uncheck the checkbox labeled "Enable the updated checkout experience" and save.
-    <img width="700" alt="Enabling PE" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/137d71c3-4081-4656-8fec-f9cc02b65c22">
-2. Go to **Stripe settings > Payment Methods tab** at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods`
-3. Note which payment method types are enabled.
-4. Enable the Updated Checkout Experience.
-    * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
-    * Check off the checkbox labeled "Enable the updated checkout experience" and save.
-6. Go to the **Payment Methods tab**.
-7. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was disabled. Ignore Multibanco and Alipay, as these methods aren't supported by PE.
-8. Toggle a few payment method types and note which ones were enabled.
-9. Disable the Updated Checkout Experience, as instructed in step #1.
-10. Click **Disable** in the modal that should show up.
-11. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was enabled. Ignore Multibanco and Alipay.
-
-
-## Test the checkout PE reasonably matches the current theme
-
-Install and activate several WordPress themes and check for both the block and shortcode checkouts:
-* CSS rules are read from the theme and passed to the PE iFrame on the checkout page.
-* The selected payment method in the PE should have the same color as the place order button.
-* The text inputs in the UPE element should have the same background and border colors as the rest of the inputs on the page.
-
 ## Critical flows for PE
 
 > **Note:** Ensure the **updated checkout experience** (PE) is enabled.
@@ -54,6 +17,8 @@ Please go through the critical flows below. Note this list is slightly different
 
 ### Merchant
 
+* [Payment method types consistency between the Classic and the Updated checkout experiences](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-updated-checkout-experience-(PE)#test-activating-pe-enables-the-correct-payment-methods)
+* [PE styling consistency with the current theme](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-updated-checkout-experience-(PE)#test-the-checkout-pe-reasonably-matches-the-current-theme)
 * [Manual capture](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#manual-capture) - Note: With manual capture enabled, "card" will be the only UPE method available regardless of what is chosen in the admin. While this is counter-intuitive and may seem like a bug, it is expected behavior _for now_.
 * [Full refund](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#full-refund)
 * [Partial refund](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#partial-refund)
@@ -105,6 +70,31 @@ Please go through the critical flows below. Note this list is slightly different
 * [Checkout with Przelewy24](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-przelewy24)
 * [Checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-sepa)
 
+## Test the checkout PE reasonably matches the current theme
+
+Install and activate several WordPress themes and check for both the block and shortcode checkouts:
+* CSS rules are read from the theme and passed to the PE iFrame on the checkout page.
+* The selected payment method in the PE should have the same color as the place order button.
+* The text inputs in the UPE element should have the same background and border colors as the rest of the inputs on the page.
+
+## Test activating PE enables the correct payment methods
+
+1. Disable the Updated Checkout Experience.
+    * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
+    * Uncheck the checkbox labeled "Enable the updated checkout experience" and save.
+    <img width="700" alt="Enabling PE" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/137d71c3-4081-4656-8fec-f9cc02b65c22">
+2. Go to **Stripe settings > Payment Methods tab** at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods`
+3. Note which payment method types are enabled.
+4. Enable the Updated Checkout Experience.
+    * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
+    * Check off the checkbox labeled "Enable the updated checkout experience" and save.
+6. Go to the **Payment Methods tab**.
+7. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was disabled. Ignore Multibanco and Alipay, as these methods aren't supported by PE.
+8. Toggle a few payment method types and note which ones were enabled.
+9. Disable the Updated Checkout Experience, as instructed in step #1.
+10. Click **Disable** in the modal that should show up.
+11. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was enabled. Ignore Multibanco and Alipay.
+
 ## Test SEPA Subscriptions
 
 1. Ensure the **updated checkout experience** (PE) is enabled.
@@ -119,7 +109,7 @@ Please go through the critical flows below. Note this list is slightly different
 2. Create a new order in WooCommerce Backend. Set status to pending payment and add a product to the order.
 3. Click **Customer payment page ‚Üí**
 4. Make payment with each UPE payment method.
-5. Order should transition to the processing status. 
+5. Order should transition to the processing status.
 
 ## Test UPE form validation for credit card and SEPA
 

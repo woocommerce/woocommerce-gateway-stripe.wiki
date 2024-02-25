@@ -761,7 +761,7 @@ Phone Number: 05416327741
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
 | Classic             | ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Updated (UPE)       | ✘                   | ✔                       |
 
 ## Checkout with Alipay
 

@@ -2,14 +2,14 @@
 
 **Test the flows under [Critical flows ‐ Instructions](/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions) having the Updated checkout experience enabled.**
 
-## Enable the **Updated checkout experience** (UPE)
+## Enable the **Updated checkout experience** (PE)
 
 1. Go to the **Stripe extension settings page > Settings tab**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`.
 2. Scroll down to "Advanced settings"
 3. Check the checkbox labeled "Enable the updated checkout experience" and save
 <img width="700" alt="Toggling UPE" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/137d71c3-4081-4656-8fec-f9cc02b65c22">
 
-# Specific tests for the Updated checkout experience (UPE)
+# Specific tests for the Updated checkout experience (PE)
 
 ## Test the checkout PE reasonably matches the current theme
 

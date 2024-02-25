@@ -1,3 +1,11 @@
+# ⚠️  Deprecated
+
+Superseded by [Critical flows --- Instructions](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions)
+
+
+
+---
+
 ## Reference
 
 ### Shopper
@@ -110,7 +118,7 @@ Follow the steps for checkout with normal card (above) but use one of the SCA ca
 
 ## Checkout failures (with various cards)
 
-> **Note:** The error messages shown in the Block-based and Shortcode-based checkout experiences are different. GlobalStep caught this issue during a testing cycle, and the bug was reported [woocommerce/woocommerce-gateway-stripe#1633](https://github.com/woocommerce/woocommerce-gateway-stripe/issues/1633). The following error messages may not be correct until that issue has been fixed.
+> **Note:** The error messages shown in the Block-based and Shortcode-based checkout experiences are different. GlobalStep caught this issue during a testing cycle, and the bug was reported https://github.com/woocommerce/woocommerce-gateway-stripe/issues/1633. The following error messages may not be correct until that issue has been fixed.
 >
 > Please continue to ensure that the card numbers listed here produce an error, even though the error message may not be correct.
 

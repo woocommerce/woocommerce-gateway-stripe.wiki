@@ -571,6 +571,8 @@ After completing steps from 'Set default payment method' change payment method a
 
 ## Checkout with Sofort
 
+⚠️ Sofort is deprecated and won't be displayed under the available payment methods. Skip this flow.
+
 > **Note:** [Webhooks must be set up](#webhooks-setup) for this flow.
 
 > **Note:** You'll need an address in Germany to pay via Sofort. You can use the following one or generate a fake address that will work [here](https://www.fakeaddressgenerator.com/World/Germany_address_generator).

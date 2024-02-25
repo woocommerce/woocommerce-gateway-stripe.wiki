@@ -1,16 +1,14 @@
-**DON'T USE - WORK IN PROGRESS**
-----
-
 # Table of Contents
 
 ### Setup
 
 * [Manual plugin installation and setup](#manual-plugin-installation-and-setup)
 * [Payment Request setup](#payment-request-setup)
+* [Webhooks setup](#webhooks-setup)
 
-TODOs:
-* Create checkout page with the Classic Checkout block.
-* Create a cart page with the Classic Cart block.
+<!-- TODOs:
+* Ensure you're viewing the "test" version of the Stripe dashboard
+* For subscriptions flows - Install WooCommerce subscriptions -->
 
 ### Shopper
 
@@ -24,11 +22,12 @@ TODOs:
 * [Add a new payment method](#add-a-new-payment-method)
 * [Delete a saved payment method](#delete-a-saved-payment-method)
 
+<!--
 TODOs:
 * Save a SCA card at checkout
 * Checkout with saved SCA card
 * Add a new SCA card
-* Payment Request on the checkout page
+* Payment Request on the checkout page -->
 
 ### Merchant
 
@@ -54,13 +53,6 @@ TODOs:
 * [Renew subscription automatically](#renew-subscription-automatically)
 * [Renew subscription manually](#renew-subscription-manually)
 
-### Blocks: Shopper
-
-* [Blocks: Checkout with Payment Request](#blocks-checkout-with-payment-request-button)
-* [Blocks: Purchase subscription product](#blocks-purchase-subscription-product)
-* [Blocks: Purchase free trial subscription](#blocks-purchase-free-trial-subscription)
-* [Blocks: Purchase multiple subscriptions](#blocks-purchase-multiple-subscriptions)
-
 ### Alternative Payment Methods (APMs)
 
 * [Checkout with iDEAL](#checkout-with-ideal)
@@ -69,7 +61,7 @@ TODOs:
 * [Checkout with EPS](#checkout-with-eps)
 * [Checkout with Bancontact](#checkout-with-bancontact)
 * [Checkout with Przelewy24](#checkout-with-przelewy24)
-* [Checkout with SEPA](#checkout-with-sepa)
+* [Checkout with SEPA (Direct debit payment)](#checkout-with-sepa-direct-debit-payment)
 * [Checkout with Multibanco](#checkout-with-multibanco)
 * [Checkout with Alipay](#checkout-with-alipay)
 * [Checkout with Boleto](#checkout-with-boleto)
@@ -83,12 +75,17 @@ TODOs:
 1. If you don't have one already, [create a Stripe account](https://dashboard.stripe.com/register). You don't have to enter details to verify the account because we only use test data for testing.
 1. Follow instructions in the docs (https://woocommerce.com/document/stripe/#section-1) to manually install and set up the Stripe Payment Gateway.
 1. Import test products to your store. [Instructions](https://woo.com/document/importing-woocommerce-sample-data/#section-2). [CSV with sample products to import](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/sample-data/sample_products.csv).
-1. Create a with the Classic Checkout block in it.
+1. Create a page with the Classic Checkout block on it.
     - Go to **Pages > Add New**.
     - Under the available blocks, select the "Classic Checkout" one.
     - Publish the page.
 
     <img width="600" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/5961f5b4-d7e4-4d4f-a38c-818893b60f1e">
+
+1. Create a page with the Classic cart block on it.
+    - Go to **Pages > Add New**.
+    - Under the available blocks, select the "Classic Cart" one.
+    - Publish the page.
 
 ## Payment Request setup
 
@@ -103,6 +100,10 @@ TODOs:
 
 > **Note:** Link is only available when the Updated Checkout Experience is enabled.
 
+## Webhooks setup
+
+Follow the instructions from the [official documentation](https://woo.com/document/stripe/setup-and-configuration/stripe-webhooks/) to set up webhooks.
+
 # Shopper
 
 ## Checkout with normal credit card
@@ -113,13 +114,12 @@ TODOs:
 1. Place the order.
 1. Confirm the order is submitted successfully.
 
-**Test this flow with**
-- Stripe's Classic Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
-- Stripe's Updated Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✔                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
 
 ## Save card at checkout
 
@@ -136,13 +136,12 @@ TODOs:
 1. Confirm the order is submitted successfully.
 1. Confirm the card was saved in the store. It must be listed under **My account > Payment methods**.
 
-**Test this flow with**
-- Stripe's Classic Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
-- Stripe's Updated Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✔                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with saved card
 
@@ -151,13 +150,13 @@ TODOs:
 1. Select the previously saved card from the list and place the order.
 1. Confirm the order is submitted successfully.
 
-**Test this flow with**
-- Stripe's Classic Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
-- Stripe's Updated Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✔                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout failures (with various cards)
 
@@ -173,13 +172,12 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 | 4000000000000119 | An error occurred while processing the card. | processing error   |
 | 4242424242424241 | The card number is invalid.                  | invalid number     |
 
-**Test this flow with**
-- Stripe's Classic Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
-- Stripe's Updated Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✔                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with SCA card
 
@@ -190,13 +188,12 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 1. Click on "Complete" to complete the authorization.
 1. Confirm the order is submitted successfully.
 
-**Test this flow with**
-- Stripe's Classic Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
-- Stripe's Updated Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✔                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout failure with SCA card
 
@@ -213,13 +210,12 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 1. On the 3D Secure verification dialog, click on "Complete".
 1. Confirm the order is submitted successfully.
 
-**Test this flow with**
-- Stripe's Classic Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
-- Stripe's Updated Checkout Experience
-    - Under the Block checkout
-    - Under the Classic checkout
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✔                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Payment Request
 
@@ -235,13 +231,17 @@ This table will guide you on how to load payment request buttons for specific pa
 
 > **Notes:** Payment Request buttons ( Apple Pay, Google Pay, Link ) will be disabled for subscriptions with free trial if the product isn't virtual or downloadable. This is a limitation of checkout flow and not an issue.
 
-
 ### Checkout from Product Page
 
 1. Go to product page and select product options (quantity and other params if required by product).
 2. Click Pay now button.
 3. Pick saved card from Chrome payment UI.
 4. Order should be completed successfully.
+
+| Stripe's experience | Single product page |
+|---------------------|---------------------|
+| Classic             | ✔                   |
+| Updated (UPE)       | ✔                   |
 
 ### Checkout from the Cart
 
@@ -250,6 +250,13 @@ This table will guide you on how to load payment request buttons for specific pa
 3. Click Pay now button.
 4. Pick saved card from Chrome payment UI.
 5. Order should be completed successfully.
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block cart | WC's shortcode cart |
+|---------------------|-----------------|---------------------|
+| Classic             | ✔               | ✔                   |
+| Updated (UPE)       | ✔               | ✔                   |
 
 ### Checkout with 3DS card
 
@@ -269,9 +276,12 @@ This table will guide you on how to load payment request buttons for specific pa
 1. Confirm the payment method you just added is listed under **My account > Payment methods**
     <img width="600" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/5e34667e-9885-4b6d-ab06-86ea8a67c7b3">
 
-**Test this flow with**
-- Stripe's Classic Checkout Experience
-- Stripe's Updated Checkout Experience
+**This flow applies to:**
+
+| Stripe's experience | Payment methods page |
+|---------------------|----------------------|
+| Classic             | ✔                    |
+| Updated (UPE)       | ✔                    |
 
 ## Delete a saved payment method
 
@@ -282,36 +292,41 @@ This table will guide you on how to load payment request buttons for specific pa
 1. Confirm the payment method is not listed anymore.
     <img width="600" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/452abf38-fecf-4bdd-9d56-2d28728a7382">
 
-**Test this flow with**
-- Stripe's Classic Checkout Experience
-- Stripe's Updated Checkout Experience
+**This flow applies to:**
+
+| Stripe's experience | Payment methods page |
+|---------------------|----------------------|
+| Classic             | ✔                    |
+| Updated (UPE)       | ✔                    |
 
 # Merchant
 
 ## Manual capture
 
-> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for the manual capture to work correctly.
+> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow.
 
-1. Using a Merchant account, enable **capture later** in the **WooCommerce > Settings > Payments > Stripe** page and save settings.
+1. As a Merchant, go to **WooCommerce > Settings > Payments > Stripe > Settings tab > Payments & transactions**.
+1. Check off the checkbox for **Issue an authorization on checkout, and capture later** to enable capture later.
 
 <img width="650" alt="image" src="https://user-images.githubusercontent.com/10233985/143888924-84dbae24-82ea-481f-b54d-7def0b78f1d6.png">
 
-2. Follow normal card checkout flow as a Shopper to make a purchase. Take a note of the order number created.
-3. Using Merchant account go to the **WooCommerce > Orders** page and open the order created above. The order should have the status `On Hold`.
-4. Go to your [Stripe's account dashboard](https://dashboard.stripe.com)
-5. Make sure **Viewing test data** is enabled and navigate to the **Payments** page.
+1. Save the settings.
+1. Follow normal card checkout flow as a Shopper to make a purchase. Take a note of the order number created.
+1. Using Merchant account go to the **WooCommerce > Orders** page and open the order created above. The order should have the status `On Hold`.
+1. Go to your [Stripe's account dashboard](https://dashboard.stripe.com)
+1. Make sure **Viewing test data** is enabled and navigate to the **Payments** page.
 
 <img width="266" alt="image" src="https://user-images.githubusercontent.com/13835680/125149041-0a22ed00-e126-11eb-840d-1a859f1adb0a.png">
 
-6. Locate the payment for the order you just made
+16. Locate the payment for the order you just made.
 
 <img width="1352" alt="image" src="https://user-images.githubusercontent.com/13835680/125149120-96351480-e126-11eb-9e5c-d2c5fd48f59e.png">
 
-7. Open the order details, click the **Capture** button, and capture the full amount.
+1. Open the order details, click the **Capture** button, and capture the full amount.
 
 <img width="1363" alt="image" src="https://user-images.githubusercontent.com/13835680/125149173-f330ca80-e126-11eb-9127-e8b193ebe585.png">
 
-8. Go back to the order detail screens in your WooCommerce store and observe that the payment should now be captured (the order notes will say **Stripe charge complete (Charge ID: ch_abc...)**), and the order status should be set to **Processing**.
+18. Go back to the order detail screens in your WooCommerce store and observe that the payment should now be captured (the order notes will say **Stripe charge complete (Charge ID: ch_abc...)**), and the order status should be set to **Processing**.
 
 
 ## Full refund
@@ -385,6 +400,13 @@ This table will guide you on how to load payment request buttons for specific pa
 
 5. Ensure 'Subscription' link and 'View' button are opening.
 
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✔                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
 ## Purchase free trial subscription
 
 1. As a Merchant create a subscription product (see [official documentation](https://woocommerce.com/document/subscriptions/) for more details).
@@ -397,6 +419,13 @@ This table will guide you on how to load payment request buttons for specific pa
 
 > **Note:** "Payment Request" option ( Apple Pay, Google Pay, etc. ) will be disabled for subscriptions with free trial if the product isn't virtual or downloadable. This is a limitation of checkout flow and not an issue.
 
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✔                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
 ## Purchase multiple subscriptions (same schedule)
 
 1. As a Merchant create 2 subscription products (see [official documentation](https://woocommerce.com/document/subscriptions/) for more details).
@@ -406,6 +435,13 @@ This table will guide you on how to load payment request buttons for specific pa
 5. Ensure the listing contains only one new entry, click the 'View' button on the right side of the entry.
 6. Ensure 'Subscription totals' section lists the subscription products with the correct price.
 
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✔                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
 ## Purchase multiple subscriptions (differing schedules)
 
 1. As a Merchant create 2 subscription products (see [official documentation](https://woocommerce.com/document/subscriptions/) for more details).
@@ -414,6 +450,13 @@ This table will guide you on how to load payment request buttons for specific pa
 4. Navigate to 'My account -> Subscriptions'.
 5. Ensure the listing contains two new entries, click the 'View' button on the right side of each entry.
 6. Ensure 'Subscription totals' section lists the subscription product with the correct price.
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✔                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
 
 ## Renew subscription
 
@@ -425,6 +468,13 @@ This table will guide you on how to load payment request buttons for specific pa
 5. You expected to land on the checkout page.
 6. Ensure the 'Complete checkout to renew now.' success message is shown up.
 7. Complete the checkout and ensure the 'Related orders' section in the subscription has a new entry.
+
+**This flow applies to:**
+
+| Stripe's experience | Subscription renewal |
+|---------------------|----------------------|
+| Classic             | ✔                    |
+| Updated (UPE)       | ✔                    |
 
 ## Change payment method to new card
 
@@ -494,67 +544,49 @@ After completing steps from 'Set default payment method' change payment method a
 9. Navigate to 'My account -> Subscriptions -> View Subscription' and ensure the subscription is updated and a new order entry is attached under 'Related orders'.
 10. Note the 'Next payment date' should be up-to-date (i.e. two months ahead).
 
-# Blocks: Shopper
-
-## Blocks: Checkout with Payment Request button
-
-1. Set-up Payment Request [as described above](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#user-content-checkout-with-payment-request).
-2. Add several products to cart and go the page with Cart block.
-3. Adjust cart settings if needed.
-4. Click Pay now button.
-5. Pick saved card from Chrome payment UI.
-6. Order should be completed successfully.
-
-## Blocks: Purchase subscription product
-
-> **Note:** The WooCommerce Subscriptions plugin did not support the Block-based checkout until v3.1.0, so you need to have WooCommerce Subscriptions v3.1.0 or newer installed on your store.
-
-Repeat the instructions in [Purchase subscription product](#purchase-subscription-product) but on a cart page using the **Cart** block and a Checkout page using the **Checkout** block.
-
-## Blocks: Purchase free trial subscription
-
-> **Note:** The WooCommerce Subscriptions plugin did not support the Block-based checkout until v3.1.0, so you need to have WooCommerce Subscriptions v3.1.0 or newer installed on your store.
-
-Repeat the instructions in [Purchase free trial subscription](#purchase-free-trial-subscription) but on a cart page using the **Cart** block and a Checkout page using the **Checkout** block.
-
-## Blocks: Purchase multiple subscriptions
-
-> **Note:** The WooCommerce Subscriptions plugin did not support the Block-based checkout until v3.1.0, so you need to have WooCommerce Subscriptions v3.1.0 or newer installed on your store.
-
-Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-subscriptions) but on a cart page using the **Cart** block and a Checkout page using the **Checkout** block.
-
 # Alternative Payment Methods (APMs)
 
 ## Checkout with iDEAL
 
-> **Note:** iDEAL is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
-
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.
 3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe iDeal – iDeal**.
+4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > iDEAL**.
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Add a product to the cart and proceed to checkout.
-8. Select **iDeal** and click **Place order**.
+8. Select **iDEAL** and click **Place order**.
 9. You'll be brought to Stripe's **iDEAL test payment page**. Click **Authorize test payment** to continue.
 10. You'll be brought to the store's **Order received** page. Note the **Order number**.
 11. Go to **WooCommerce > Orders**.
 12. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
 ## Checkout with Sofort
 
-> **Note:** Sofort is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow.
 
-> **Note:** You'll need an address in Germany to pay via Sofort. You can generate a fake address that will work [here](https://www.fakeaddressgenerator.com/World/Germany_address_generator).
+> **Note:** You'll need an address in Germany to pay via Sofort. You can use the following one or generate a fake address that will work [here](https://www.fakeaddressgenerator.com/World/Germany_address_generator).
 
-> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for Sofort payments to work correctly.
+```
+Street: Leipziger Strasse 36
+City: Osnabrück
+State: Niedersachsen
+Zip Code: 49074
+Phone Number: 05416327741
+```
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.
 3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe SOFORT – SOFORT**.
+4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Sofort**.
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Add a product to the cart and proceed to checkout.
@@ -572,16 +604,19 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 16. Find the order you just created (see order number from step 11) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
+**This flow applies to:**
 
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with giropay
-
-> **Note:** giropay is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.
 3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe Giropay – Giropay**.
+4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Giropay**.
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Add a product to the cart and proceed to checkout.
@@ -592,14 +627,19 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 12. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
-## Checkout with EPS
+**This flow applies to:**
 
-> **Note:** EPS is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
+## Checkout with EPS
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.
 3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe EPS – EPS**.
+4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > EPS**.
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Add a product to the cart and proceed to checkout.
@@ -610,14 +650,19 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 12. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
-## Checkout with Bancontact
+**This flow applies to:**
 
-> **Note:** Bancontact is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
+## Checkout with Bancontact
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.
 3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe Bancontact – Bancontact**.
+4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Bancontact**.
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Add a product to the cart and proceed to checkout.
@@ -628,14 +673,19 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 12. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
-## Checkout with Przelewy24
+**This flow applies to:**
 
-> **Note:** Przelewy24 is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
+## Checkout with Przelewy24
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.
 3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe P24 – Przelewy24 (P24)**.
+4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Przelewy24**.
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Add a product to the cart and proceed to checkout.
@@ -646,16 +696,21 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 12. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
-## Checkout with SEPA
+**This flow applies to:**
 
-> **Note:** SEPA payments are not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
 
-> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for SEPA payments to work correctly.
+## Checkout with SEPA (Direct debit payment)
+
+> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow.
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.
 3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe SEPA Direct Debit – SEPA Direct Debit**.
+4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Direct debit payment**.
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Add a product to the cart and proceed to checkout.
@@ -669,16 +724,21 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 15. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
 ## Checkout with Multibanco
 
-> **Note:** Multibanco payments are not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
-
-> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for Multibanco payments to work correctly.
+> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow.
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Euro (€)** in the **Currency** drop-down.
 3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe Multibanco – Multibanco**.
+4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Multibanco**.
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Add a product to the cart and proceed to checkout.
@@ -694,11 +754,16 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
     2. "Order status changed from On hold to Processing."
     3. "Stripe charge complete (Charge ID: py_xxx)"
 
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
 ## Checkout with Alipay
 
-> **Note:** Alipay is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
-
-1. Go to **WooCommerce > Settings > Payments > Stripe Alipay – Alipay**.
+1. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Alipay**.
 2. Toggle the **Enable/Disable** checkbox to on.
 3. Click **Save changes**.
 4. Add a product to the cart and proceed to checkout.
@@ -709,18 +774,23 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 9. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
 ## Checkout with Boleto
 
-> **Note:** Boleto is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow.
 
 > **Note:** You'll need to set Brazil as your country in the [Stripe account](https://dashboard.stripe.com/settings/account). If it's not possible you'll need to create a new account and set Brazil and use the account for this test.
-
-> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for Boleto payments to work correctly.
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Brazilian real (R$)** in the **Currency** drop-down.
 3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe Boleto – Boleto**.
+4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Boleto**.
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Add a product to the cart (> R$5.00) and proceed to checkout.
@@ -735,18 +805,23 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 16. Find the order you just created (see order number from step 11) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
 
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
 ## Checkout with OXXO
 
-> **Note:** OXXO is not supported with WooCommerce Blocks. You must use a checkout page with the `[woocommerce_checkout]` shortcode.
+> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow.
 
 > **Note:** You'll need to set Mexico as your country in the [Stripe account](https://dashboard.stripe.com/settings/account). If it's not possible you'll need to create a new account and set Mexico and use the account for this test.
-
-> **Note:** It's important that [webhooks are set up correctly](https://woocommerce.com/document/stripe/#webhooks) for OXXO payments to work correctly.
 
 1. Go to **WooCommerce > Settings > General**.
 2. Select **Mexican peso ($)** in the **Currency** drop-down.
 3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe OXXO – OXXO**.
+4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > OXXO**.
 5. Toggle the **Enable/Disable** checkbox to on.
 6. Click **Save changes**.
 7. Add a product to the cart (> $10.00) and proceed to checkout.
@@ -760,3 +835,10 @@ Repeat the instructions in [Purchase multiple subscriptions](#purchase-multiple-
 15. Reload the WooCommerce > Orders page.
 16. Find the order you just created (see order number from step 11) and make sure the status is set to **Processing**.
     * **Note:** If the product you purchased is digital the order should be set to **Completed**.
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Classic             | ✘                   | ✔                       |
+| Updated (UPE)       | ✔                   | ✔                       |

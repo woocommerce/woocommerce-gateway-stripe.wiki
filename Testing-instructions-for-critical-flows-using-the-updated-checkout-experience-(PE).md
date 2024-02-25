@@ -1,6 +1,6 @@
 # Shared tests
 
-**Test the flows under [Critical flows ‐ Instructions](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions) having the Updated checkout experience enabled.**
+**Test the flows under [Critical flows ‐ Instructions](/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions) having the Updated checkout experience enabled.**
 
 ## Enable the **Updated checkout experience** (UPE)
 
@@ -40,9 +40,9 @@ Install and activate several WordPress themes and check for both the block and s
 
 1. Ensure the **updated checkout experience** (PE) is enabled.
 2. Ensure SEPA Direct Debit is enabled.
-3. Follow the instructions in [checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#checkout-with-sepa) to be able to listen to webhooks and accept SEPA orders.
-4. Repeat the [Shopper (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#shopper-subscriptions) tests with SEPA instead of card.
-5. Repeat the [Merchant (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-classic-checkout-experience#shopper-subscriptions) tests with SEPA instead of card.
+3. Follow the instructions in [checkout with SEPA](/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-‐-Instructions#checkout-with-sepa-direct-debit-payment) to be able to listen to webhooks and accept SEPA orders.
+4. Repeat the [Shopper (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-‐-Instructions#shopper-subscriptions-1) tests with SEPA instead of card.
+5. Repeat the [Merchant (subscriptions)](/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-‐-Instructions#shopper-subscriptions-1) tests with SEPA instead of card.
 
 ## Test paying for an existing order on the order page.
 

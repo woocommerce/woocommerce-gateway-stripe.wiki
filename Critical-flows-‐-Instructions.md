@@ -39,7 +39,7 @@ TODOs:
 ### Shopper (subscriptions)
 
 * [Purchase subscription product](#purchase-subscription-product)
-* [Purchaser free trial subscription](#purchase-free-trial-subscription)
+* [Purchase free trial subscription](#purchase-free-trial-subscription)
 * [Purchase multiple subscriptions (same schedule)](#purchase-multiple-subscriptions-same-schedule)
 * [Purchase multiple subscriptions (differing schedules)](#purchase-multiple-subscriptions-differing-schedules)
 * [Renew subscription](#renew-subscription)

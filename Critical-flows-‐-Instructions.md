@@ -72,8 +72,21 @@ TODOs:
 ## Manual plugin installation and setup
 
 1. Create a new site, install WooCommerce, and finish the setup wizard using United States address as a store address without selecting Stripe on **Business Details** step.
-1. If you don't have one already, [create a Stripe account](https://dashboard.stripe.com/register). You don't have to enter details to verify the account because we only use test data for testing.
-1. Follow instructions in the docs (https://woocommerce.com/document/stripe/#section-1) to manually install and set up the Stripe Payment Gateway.
+1. If you don't have one already, [create a Stripe account](https://woo.com/document/stripe/setup-and-configuration/connecting-to-stripe/#create-account). You don't have to enter details to verify the account because we only use test data for testing.
+1. Follow the instructions in the docs [Connecting to a Stripe account](https://woo.com/document/stripe/setup-and-configuration/connecting-to-stripe/) to manually install and set up the Stripe Payment Gateway.
+    > **Note:** Since 8.0.0, you have to use the "Create or connect an account" button, and this will take you through the live flow. There's a the GH issue #2936 to update this. In the meantime, follow these steps:
+    - Click on the "Create or connect an account" button.
+    - Select or create an account.
+    - On the left sidebar, click "Return to WooCommerce Inc."
+    <img width="300" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/25b10afe-c04b-4371-a328-fb832e5c21a0">
+
+    - Enable **Test mode** and save
+    <img width="500" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/8c5c2f38-4ee2-4db2-8f9d-c1b89f9a59a1">
+
+    - Go to **Edit account keys > Test** and manually enter the test keys from your account
+    <img width="500" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/a8a23775-6f80-41f9-869c-87b7d87eb5aa">
+
+
 1. Import test products to your store. [Instructions](https://woo.com/document/importing-woocommerce-sample-data/#section-2). [CSV with sample products to import](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/sample-data/sample_products.csv).
 1. Create a page with the Classic Checkout block on it.
     - Go to **Pages > Add New**.

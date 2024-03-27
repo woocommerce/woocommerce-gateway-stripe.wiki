@@ -4,8 +4,7 @@ We have identified what we consider to be our most critical user flows within th
 
 These flows will continually evolve as the plugin evolves with flows updated, added or re-prioritized.
 
-- General instructions for testing critical flows can be found [here](/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions). These cover both the Classic (Non-UPE) and the Updated (UPE) Stripe's checkout experiences.
-- Instructions specific for the Updated checkout experience (UPE) can be found [here](/woocommerce/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows-using-the-updated-checkout-experience-(PE)).
+Instructions for testing critical flows can be found [here](/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions). These cover the Updated (UPE) and Legacy (Non-UPE) Stripe's checkout experiences.
 
 
 | User type | Area            | Flow Name                                            | Link to instructions | [E2E](https://github.com/woocommerce/woocommerce-gateway-stripe/tree/develop/tests/e2e) |

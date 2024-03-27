@@ -118,7 +118,7 @@ TODOs:
 
 Follow the instructions from the [official documentation](https://woo.com/document/stripe/setup-and-configuration/stripe-webhooks/) to set up webhooks.
 
-## Enabling the Legacy checkout experience
+## Enable the Legacy checkout experience
 
 Since 8.1.0, the Updated checkout experience (UPE) is enabled by default on new installs. 
 

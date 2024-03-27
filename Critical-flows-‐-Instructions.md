@@ -21,6 +21,7 @@
 * [Checkout with Payment Request](#checkout-with-payment-request)
 * [Add a new payment method](#add-a-new-payment-method)
 * [Delete a saved payment method](#delete-a-saved-payment-method)
+* [Checkout via the Pay for Order page](#checkout-via-the-pay-for-order-page)
 
 <!--
 TODOs:
@@ -330,6 +331,26 @@ This table will guide you on how to load payment request buttons for specific pa
 | Legacy              | ✔                    |
 | Updated (UPE)       | ✔                    |
 
+## Checkout via the Pay for Order page
+
+Repeat this flow using the following payment methods to check out:
+- Debit/credit card
+- [SEPA](#checkout-with-sepa-direct-debit-payment)
+
+1. As a merchant, go to the create a new order page at `siteurl/wp-admin/admin.php?page=wc-orders&action=new`
+1. Set the order status to `Pending payment` and add a product to the order.
+1. On the sidebar at the right, click on "Create".
+1. On the edit order page, click on "Customer payment page →".
+1. Place the order.
+1. Confirm that the order status gets updated to "Processing".
+
+**This flow applies to:**
+
+| Stripe's experience | Pay for Order page   |
+|---------------------|----------------------|
+| Legacy              | ✘                    |
+| Updated (UPE)       | ✔                    |
+
 # Merchant
 
 ## Manual capture
@@ -547,7 +568,7 @@ After completing steps from 'Set default payment method' change payment method a
 
 1. Follow the instructions in [checkout with SEPA](#checkout-with-sepa-direct-debit-payment) to be able to listen to webhooks and accept SEPA orders.
 4. Repeat the [Shopper (subscriptions)](#shopper-subscriptions-1) tests with SEPA instead of card.
-5. Repeat the [Merchant (subscriptions)](#shopper-subscriptions-1) tests with SEPA instead of card.
+5. Repeat the [Merchant (subscriptions)](#merchant-subscriptions-1) tests with SEPA instead of card.
 
 **This flow applies to:**
 

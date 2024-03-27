@@ -56,6 +56,12 @@ TODOs:
 
 ### Alternative Payment Methods (APMs)
 
+> ⚠️ New Stripe accounts can't use APMs with the Legacy experience.
+>
+> To test APMs with the Legacy experience, use a Stripe account that processed a payment with the Legacy experience before March 1st, 2024.
+>
+> Otherwise, the payment will fail with a "The Sources API has been deprecated, and we are no longer allowing new integrations" error message.
+
 * [Checkout with iDEAL](#checkout-with-ideal)
 * [Checkout with Sofort](#checkout-with-sofort)
 * [Checkout with giropay](#checkout-with-giropay)
@@ -143,7 +149,7 @@ To test the scenarios for the flows below using the Legacy checkout experience, 
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Save card at checkout
@@ -571,6 +577,12 @@ After completing steps from 'Set default payment method' change payment method a
 
 # Alternative Payment Methods (APMs)
 
+> ⚠️ New Stripe accounts can't use APMs with the Legacy experience.
+>
+> To test APMs with the Legacy experience, use a Stripe account that processed a payment with the Legacy experience before March 1st, 2024.
+>
+> Otherwise, the payment will fail with a "The Sources API has been deprecated, and we are no longer allowing new integrations" error message.
+
 ## Checkout with iDEAL
 
 1. Go to **WooCommerce > Settings > General**.
@@ -591,7 +603,7 @@ After completing steps from 'Set default payment method' change payment method a
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Sofort
@@ -635,7 +647,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with giropay
@@ -658,7 +670,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with EPS
@@ -681,7 +693,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Bancontact
@@ -704,7 +716,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Przelewy24
@@ -727,7 +739,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with SEPA (Direct debit payment)
@@ -755,7 +767,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1)| ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Multibanco
@@ -785,7 +797,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✘                   | ✔                       |
 
 ## Checkout with Alipay
@@ -805,7 +817,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Boleto
@@ -836,7 +848,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with OXXO
@@ -867,5 +879,5 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✔                       |
+| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |

@@ -2,38 +2,7 @@
 
 **Test the flows under [Critical flows ‐ Instructions](/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions) having the Updated checkout experience enabled.**
 
-## Enable the **Updated checkout experience** or (UPE)
-
-**Since 8.1.0, the Updated checkout experience is enabled by default on new installs.**
-
-You can refer to [this page](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#enable-the-legacy-checkout-experience) to learn how to toggle the Legacy checkout experience.
-
 # Specific tests for the Updated checkout experience (UPE)
-
-## Test the checkout UPE reasonably matches the current theme
-
-Install and activate several WordPress themes and check for both the block and shortcode checkouts:
-* CSS rules are read from the theme and passed to the PE iFrame on the checkout page.
-* The selected payment method in the PE should have the same color as the place order button.
-* The text inputs in the UPE element should have the same background and border colors as the rest of the inputs on the page.
-
-## Test activating PE enables the correct payment methods
-
-1. Disable the Updated Checkout Experience.
-    * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
-    * Check off the checkbox labeled "Enable the legacy checkout experience" and save.
-    <img width="700" alt="Enabling Legacy" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/7eb8633c-efb8-4808-85eb-f7c5e737a528">
-2. Go to **Stripe settings > Payment Methods tab** at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods`
-3. Note which payment method types are enabled.
-4. Enable the Updated Checkout Experience.
-    * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
-    * Uncheck the checkbox labeled "Enable the legacy checkout experience" and save.
-6. Go to the **Payment Methods tab**.
-7. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was disabled. Ignore Multibanco and Alipay, as these methods aren't supported by UPE.
-8. Toggle a few payment method types and note which ones were enabled.
-9. Disable the Updated Checkout Experience, as instructed in step #1.
-10. Click **Disable** in the modal that should show up.
-11. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was enabled. Ignore Multibanco and Alipay.
 
 ## Test SEPA Subscriptions
 

@@ -8,7 +8,6 @@
 * [Enable the Legacy checkout experience](#enable-the-legacy-checkout-experience)
 
 <!-- TODOs:
-* Ensure you're viewing the "test" version of the Stripe dashboard
 * For subscriptions flows - Install WooCommerce subscriptions -->
 
 ### Shopper
@@ -48,6 +47,7 @@ TODOs:
 * [Change payment method to saved card](#change-payment-method-to-saved-card)
 * [Set default payment method](#set-default-payment-method)
 * [Change default payment method](#change-default-payment-method)
+* [Purchase subscriptions using SEPA](#purchase-subscriptions-using-sepa)
 
 ### Merchant (subscriptions)
 
@@ -542,6 +542,19 @@ Follow steps from 'Change payment method to saved card', except:
 After completing steps from 'Set default payment method' change payment method again:
 1. Make sure to mark 'Update the payment method used for all of my current subscriptions (optional)' checkbox when changing the payment method.
 2. Ensure both subscription entries are using the new payment method.
+
+## Purchase subscriptions using SEPA
+
+1. Follow the instructions in [checkout with SEPA](#checkout-with-sepa-direct-debit-payment) to be able to listen to webhooks and accept SEPA orders.
+4. Repeat the [Shopper (subscriptions)](#shopper-subscriptions-1) tests with SEPA instead of card.
+5. Repeat the [Merchant (subscriptions)](#shopper-subscriptions-1) tests with SEPA instead of card.
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Legacy              | ✘                   | ✘                       |
+| Updated (UPE)       | ✔                   | ✔                       |
 
 # Merchant (subscriptions)
 

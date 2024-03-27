@@ -5,7 +5,7 @@
 * [Manual plugin installation and setup](#manual-plugin-installation-and-setup)
 * [Payment Request setup](#payment-request-setup)
 * [Webhooks setup](#webhooks-setup)
-* [Enable the Legacy checkout experience](
+* [Enable the Legacy checkout experience](#enable-the-legacy-checkout-experience)
 
 <!-- TODOs:
 * Ensure you're viewing the "test" version of the Stripe dashboard

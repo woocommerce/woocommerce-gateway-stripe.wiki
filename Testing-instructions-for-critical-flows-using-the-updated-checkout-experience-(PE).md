@@ -6,15 +6,11 @@
 
 **Since 8.1.0, the Updated checkout experience is enabled by default on new installs.**
 
-1. Go to the **Stripe extension settings page > Settings tab**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`.
-2. Scroll down to "Advanced settings"
-3. Uncheck the checkbox labeled "Enable the legacy checkout experience" and save
-<img width="700" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/7eb8633c-efb8-4808-85eb-f7c5e737a528">
+You can refer to [this page](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#enable-the-legacy-checkout-experience) to learn how to toggle the Legacy checkout experience.
 
+# Specific tests for the Updated checkout experience (UPE)
 
-# Specific tests for the Updated checkout experience (PE)
-
-## Test the checkout PE reasonably matches the current theme
+## Test the checkout UPE reasonably matches the current theme
 
 Install and activate several WordPress themes and check for both the block and shortcode checkouts:
 * CSS rules are read from the theme and passed to the PE iFrame on the checkout page.
@@ -33,7 +29,7 @@ Install and activate several WordPress themes and check for both the block and s
     * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
     * Uncheck the checkbox labeled "Enable the legacy checkout experience" and save.
 6. Go to the **Payment Methods tab**.
-7. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was disabled. Ignore Multibanco and Alipay, as these methods aren't supported by PE.
+7. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was disabled. Ignore Multibanco and Alipay, as these methods aren't supported by UPE.
 8. Toggle a few payment method types and note which ones were enabled.
 9. Disable the Updated Checkout Experience, as instructed in step #1.
 10. Click **Disable** in the modal that should show up.

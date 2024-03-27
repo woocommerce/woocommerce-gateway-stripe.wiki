@@ -5,6 +5,7 @@
 * [Manual plugin installation and setup](#manual-plugin-installation-and-setup)
 * [Payment Request setup](#payment-request-setup)
 * [Webhooks setup](#webhooks-setup)
+* [Enable the Legacy checkout experience](
 
 <!-- TODOs:
 * Ensure you're viewing the "test" version of the Stripe dashboard
@@ -116,6 +117,17 @@ TODOs:
 ## Webhooks setup
 
 Follow the instructions from the [official documentation](https://woo.com/document/stripe/setup-and-configuration/stripe-webhooks/) to set up webhooks.
+
+## Enabling the Legacy checkout experience
+
+Since 8.1.0, the Updated checkout experience (UPE) is enabled by default on new installs. 
+
+To test the scenarios for the flows below using the Legacy checkout experience, you'll need to enable it.
+
+1. Go to the **Stripe extension settings page > Settings tab**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`.
+2. Scroll down to "Advanced settings"
+3. Check off the checkbox labeled "Enable the legacy checkout experience" and save
+<img width="700" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/7eb8633c-efb8-4808-85eb-f7c5e737a528">
 
 # Shopper
 

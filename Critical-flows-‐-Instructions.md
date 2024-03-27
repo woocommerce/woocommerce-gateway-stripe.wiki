@@ -22,6 +22,8 @@
 * [Add a new payment method](#add-a-new-payment-method)
 * [Delete a saved payment method](#delete-a-saved-payment-method)
 * [Checkout via the Pay for Order page](#checkout-via-the-pay-for-order-page)
+* [Cards - Checkout form validation](#cards-checkout-form-validation)
+* [Cards - Add Payment Method form validation](#cards-add-payment-method-form-validation)
 
 <!--
 TODOs:
@@ -70,6 +72,8 @@ TODOs:
 * [Checkout with Bancontact](#checkout-with-bancontact)
 * [Checkout with Przelewy24](#checkout-with-przelewy24)
 * [Checkout with SEPA (Direct debit payment)](#checkout-with-sepa-direct-debit-payment)
+* [SEPA - Checkout form validation](#sepa-checkout-form-validation)
+* [SEPA - Add Payment Method form validation](#sepa-add-payment-method-form-validation)
 * [Checkout with Multibanco](#checkout-with-multibanco)
 * [Checkout with Alipay](#checkout-with-alipay)
 * [Checkout with Boleto](#checkout-with-boleto)
@@ -350,6 +354,35 @@ Repeat this flow using the following payment methods to check out:
 |---------------------|----------------------|
 | Legacy              | ✘                    |
 | Updated (UPE)       | ✔                    |
+
+## Cards - Checkout form validation
+
+1. Add a product to the cart and proceed to checkout.
+1. Confirm that an error message is displayed and no console errors are shown when clicking on the "Place order" button for the following scenarios:
+    - Don't add any payment information.
+    - Enter a full CC number (e.g. 4242 4242 4242 4242), but don't enter any expiration or CVV number.
+    - Enter a partial CC number
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Legacy              | ✘                   | ✘                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
+
+## Cards - Add Payment Method form validation
+
+1. Log in as a shopper.
+1. Go to the My Account > Payment Methods page > Add Payment Method button.
+1. Select Cards as the payment method to be added.
+1. Confirm that an error message is displayed and no console errors are shown when clicking on the "Add payment method" button for the following scenarios:
+    - Don't add any payment information.
+    - Enter a full CC number (e.g. 4242 4242 4242 4242), but don't enter any expiration or CVV number.
+    - Enter a partial CC number
+
+| Stripe's experience | Add Payment Method page |
+|---------------------|-------------------------|
+| Legacy              | ✘                       |
+| Updated (UPE)       | ✔                       |
 
 # Merchant
 
@@ -803,6 +836,35 @@ Phone Number: 05416327741
 |---------------------|---------------------|-------------------------|
 | Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1)| ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
+
+
+## SEPA - Checkout form validation
+
+1. Add a product to the cart and proceed to checkout.
+1. Select SEPA as the payment method to be used.
+1. Confirm that an error message is displayed and no console errors are shown when clicking on the "Place order" button for the following scenarios:
+    - Don't enter any payment information.
+    - Add a partial IBAN number.
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Legacy              | ✘                   | ✘                       |
+| Updated (UPE)       | ✔                   | ✔                       |
+
+
+## SEPA - Add Payment Method form validation
+
+1. Log in as a shopper.
+1. Go to the My Account > Payment Methods page > Add Payment Method button.
+1. Select SEPA as the payment method to be added.
+1. Confirm that an error message is displayed and no console errors are shown when clicking on the "Add payment method" button for the following scenarios:
+    - Don't enter any payment information.
+    - Add a partial IBAN number.
+
+| Stripe's experience | Add Payment Method page |
+|---------------------|-------------------------|
+| Legacy              | ✘                       |
+| Updated (UPE)       | ✔                       |
 
 ## Checkout with Multibanco
 

@@ -149,7 +149,7 @@ To test the scenarios for the flows below using the Legacy checkout experience, 
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Save card at checkout

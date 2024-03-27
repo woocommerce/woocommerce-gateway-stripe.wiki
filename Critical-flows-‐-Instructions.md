@@ -131,7 +131,7 @@ Follow the instructions from the [official documentation](https://woo.com/docume
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Save card at checkout
@@ -153,7 +153,7 @@ Follow the instructions from the [official documentation](https://woo.com/docume
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with saved card
@@ -168,7 +168,7 @@ Follow the instructions from the [official documentation](https://woo.com/docume
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout failures (with various cards)
@@ -189,7 +189,7 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with SCA card
@@ -205,7 +205,7 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout failure with SCA card
@@ -227,7 +227,7 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Payment Request
@@ -253,7 +253,7 @@ This table will guide you on how to load payment request buttons for specific pa
 
 | Stripe's experience | Single product page |
 |---------------------|---------------------|
-| Classic             | ✔                   |
+| Legacy              | ✔                   |
 | Updated (UPE)       | ✔                   |
 
 ### Checkout from the Cart
@@ -268,12 +268,12 @@ This table will guide you on how to load payment request buttons for specific pa
 
 | Stripe's experience | WC's block cart | WC's shortcode cart |
 |---------------------|-----------------|---------------------|
-| Classic             | ✔               | ✔                   |
+| Legacy              | ✔               | ✔                   |
 | Updated (UPE)       | ✔               | ✔                   |
 
 ### Checkout with 3DS card
 
-1. Set-up Payment Request as described above.
+1. Set up Payment Request as described above.
 2. Add a 3DS test card like 4000002500003155 to [Chrome Payment settings](chrome://settings/payments). Any cardholder name, valid expiration date and any CVV will work.
 3. Try to pay with that card using the Payment Request button.
 4. Order should be completed successfully.
@@ -293,7 +293,7 @@ This table will guide you on how to load payment request buttons for specific pa
 
 | Stripe's experience | Payment methods page |
 |---------------------|----------------------|
-| Classic             | ✔                    |
+| Legacy              | ✔                    |
 | Updated (UPE)       | ✔                    |
 
 ## Delete a saved payment method
@@ -309,7 +309,7 @@ This table will guide you on how to load payment request buttons for specific pa
 
 | Stripe's experience | Payment methods page |
 |---------------------|----------------------|
-| Classic             | ✔                    |
+| Legacy              | ✔                    |
 | Updated (UPE)       | ✔                    |
 
 # Merchant
@@ -417,7 +417,7 @@ This table will guide you on how to load payment request buttons for specific pa
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Purchase free trial subscription
@@ -436,7 +436,7 @@ This table will guide you on how to load payment request buttons for specific pa
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Purchase multiple subscriptions (same schedule)
@@ -452,7 +452,7 @@ This table will guide you on how to load payment request buttons for specific pa
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Purchase multiple subscriptions (differing schedules)
@@ -468,7 +468,7 @@ This table will guide you on how to load payment request buttons for specific pa
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✔                   | ✔                       |
+| Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Renew subscription
@@ -486,7 +486,7 @@ This table will guide you on how to load payment request buttons for specific pa
 
 | Stripe's experience | Subscription renewal |
 |---------------------|----------------------|
-| Classic             | ✔                    |
+| Legacy              | ✔                    |
 | Updated (UPE)       | ✔                    |
 
 ## Change payment method to new card
@@ -579,7 +579,7 @@ After completing steps from 'Set default payment method' change payment method a
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Sofort
@@ -623,7 +623,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with giropay
@@ -646,7 +646,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with EPS
@@ -669,7 +669,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Bancontact
@@ -692,7 +692,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Przelewy24
@@ -715,7 +715,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with SEPA (Direct debit payment)
@@ -743,7 +743,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Multibanco
@@ -773,7 +773,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✘                   | ✔                       |
 
 ## Checkout with Alipay
@@ -793,7 +793,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with Boleto
@@ -824,7 +824,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
 ## Checkout with OXXO
@@ -855,5 +855,5 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Classic             | ✘                   | ✔                       |
+| Legacy              | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |

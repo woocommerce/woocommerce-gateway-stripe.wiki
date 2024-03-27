@@ -2,12 +2,15 @@
 
 **Test the flows under [Critical flows ‐ Instructions](/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions) having the Updated checkout experience enabled.**
 
-## Enable the **Updated checkout experience** (PE)
+## Enable the **Updated checkout experience** or (UPE)
+
+**Since 8.1.0, the Updated checkout experience is enabled by default on new installs.**
 
 1. Go to the **Stripe extension settings page > Settings tab**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`.
 2. Scroll down to "Advanced settings"
-3. Check the checkbox labeled "Enable the updated checkout experience" and save
-<img width="700" alt="Toggling UPE" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/137d71c3-4081-4656-8fec-f9cc02b65c22">
+3. Uncheck the checkbox labeled "Enable the legacy checkout experience" and save
+<img width="700" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/7eb8633c-efb8-4808-85eb-f7c5e737a528">
+
 
 # Specific tests for the Updated checkout experience (PE)
 
@@ -22,13 +25,13 @@ Install and activate several WordPress themes and check for both the block and s
 
 1. Disable the Updated Checkout Experience.
     * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
-    * Uncheck the checkbox labeled "Enable the updated checkout experience" and save.
-    <img width="700" alt="Enabling PE" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/137d71c3-4081-4656-8fec-f9cc02b65c22">
+    * Check off the checkbox labeled "Enable the legacy checkout experience" and save.
+    <img width="700" alt="Enabling Legacy" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/7eb8633c-efb8-4808-85eb-f7c5e737a528">
 2. Go to **Stripe settings > Payment Methods tab** at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods`
 3. Note which payment method types are enabled.
 4. Enable the Updated Checkout Experience.
     * Go to **Stripe settings > Settings tab > Advanced settings**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`
-    * Check off the checkbox labeled "Enable the updated checkout experience" and save.
+    * Uncheck the checkbox labeled "Enable the legacy checkout experience" and save.
 6. Go to the **Payment Methods tab**.
 7. Confirm that the enabled payment method types match those that were enabled when the Updated Checkout experience was disabled. Ignore Multibanco and Alipay, as these methods aren't supported by PE.
 8. Toggle a few payment method types and note which ones were enabled.

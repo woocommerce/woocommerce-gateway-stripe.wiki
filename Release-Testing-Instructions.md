@@ -22,3 +22,4 @@
 * [v7.5.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Release-testing-instructions-for-the-WooCommerce-Stripe-payment-gateway-7.5.0)
 * [v8.0.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v8.0.0-%E2%80%90-Release-testing-instructions)
 * [v8.1.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v8.1.0-%E2%80%90-Release-testing-instructions)
+* [v8.2.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v8.2.0-%E2%80%90-Release-testing-instructions)

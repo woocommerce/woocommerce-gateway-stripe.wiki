@@ -417,44 +417,36 @@ Repeat this flow using the following payment methods to check out:
 ## Full refund
 
 1. Go to the order page for an order purchased with the Stripe Payment Gateway. You might need to create one using steps from the [normal card checkout flow](https://github.com/Automattic/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-normal-credit-card).
-2. Click the `Refund` button to activate the refund UI.
-3. Update `Qty` and `Refund amount` fields to make sure all products and fees are refunded.
-4. Click the `Refund via Stripe` button to issue refund.
-5. After page reload check order status (`Refunded`) and notes in the right sidebar. Successful refund notes should be added.
-6. Go to your [Stripe's account dashboard](https://dashboard.stripe.com).
-7. Make sure **Viewing test data** is enabled and navigate to the **Payments** page.
-
-<img width="266" alt="image" src="https://user-images.githubusercontent.com/13835680/125149041-0a22ed00-e126-11eb-840d-1a859f1adb0a.png">
-
-8. Locate the payment for the order you just made.
+1. Click the `Refund` button to activate the refund UI.
+1. Update `Qty` and `Refund amount` fields to make sure all products and fees are refunded.
+1. Click the `Refund via Stripe` button to issue refund.
+1. After page reload check order status (`Refunded`) and notes in the right sidebar. Successful refund notes should be added.
+1. Go to your [Stripe's account dashboard](https://dashboard.stripe.com).
+1. Locate the payment for the order you just made.
 
 <img width="1352" alt="image" src="https://user-images.githubusercontent.com/13835680/125149120-96351480-e126-11eb-9e5c-d2c5fd48f59e.png">
 
-9. Check transaction summary, timeline, and payment details. It should reflect status `Refunded` and refunded amounts.
+1. Check transaction summary, timeline, and payment details. It should reflect status `Refunded` and refunded amounts.
 
 <img width="489" alt="image" src="https://user-images.githubusercontent.com/13835680/125149474-c1206800-e128-11eb-9e0c-50ade98f6989.png">
 
 ## Partial refund
 
 1. Go to the order page for an order purchased with the Stripe Payment Gateway. You might need to create one using steps from the [normal card checkout flow](https://github.com/Automattic/woocommerce-gateway-stripe/wiki/Testing-instructions-for-critical-flows#checkout-with-normal-credit-card).
-2. Click `Refund` button to activate refund UI.
-3. Update `Qty` and `Refund amount` fields to make sure only part (not all) products and fees are refunded.
-4. Click `Refund via Stripe` button to issue refund.
-5. After page reload check order status (`Processing`) and notes in the right sidebar. Successful refund notes should be added.
-6. Go to your [Stripe's account dashboard](https://dashboard.stripe.com).
-7. Make sure **Viewing test data** is enabled and navigate to the **Payments** page.
-
-<img width="266" alt="image" src="https://user-images.githubusercontent.com/13835680/125149041-0a22ed00-e126-11eb-840d-1a859f1adb0a.png">
-
-8. Locate the payment for the order you just made.
+1. Click `Refund` button to activate refund UI.
+1. Update `Qty` and `Refund amount` fields to make sure only part (not all) products and fees are refunded.
+1. Click `Refund via Stripe` button to issue refund.
+1. After page reload check order status (`Processing`) and notes in the right sidebar. Successful refund notes should be added.
+1. Go to your [Stripe's account dashboard](https://dashboard.stripe.com).
+1. Locate the payment for the order you just made.
 
 <img width="1352" alt="image" src="https://user-images.githubusercontent.com/13835680/125149120-96351480-e126-11eb-9e5c-d2c5fd48f59e.png">
 
-9. Check transaction summary, timeline, and payment details. It should reflect status `Partial refund` and refunded amounts.
+1. Check transaction summary, timeline, and payment details. It should reflect status `Partial refund` and refunded amounts.
 
 <img width="489" alt="image" src="https://user-images.githubusercontent.com/13835680/125149540-1eb4b480-e129-11eb-8370-cda33519174b.png">
 
-10. Repeat steps 2-9. Make sure following partial refunds work well and reflected in your [Stripe's account dashboard](https://dashboard.stripe.com).
+1. Repeat steps 2-9. Make sure following partial refunds work well and reflected in your [Stripe's account dashboard](https://dashboard.stripe.com).
 
 ## Refund failure
 

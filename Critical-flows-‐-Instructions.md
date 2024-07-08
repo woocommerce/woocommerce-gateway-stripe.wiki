@@ -127,7 +127,7 @@ TODOs:
 
 ## Webhooks setup
 
-Follow the instructions from the [official documentation](https://woo.com/document/stripe/setup-and-configuration/stripe-webhooks/) to set up webhooks.
+In version 8.5.0 of the Stripe extension Webhooks are now automatically configured by clicking the **Configure webhook** button on the API keys modal. See the updated guide [here](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Resources-for-testing-the-WooCommerce-Stripe-Payment-Gateway#finding-your-webhook-secret) on how to set up webhooks. 
 
 ## Enable the Legacy checkout experience
 

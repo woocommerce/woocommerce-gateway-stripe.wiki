@@ -12,6 +12,14 @@ All of the test flows should be executed while the WooCommerce Stripe Payment Ga
 
 Please follow the instructions in our [official documentation](https://docs.woocommerce.com/document/stripe/#webhooks).
 
+In versions of the Stripe extension **8.5.0** or greater, copying and pasting the webhook secret is no longer necessary. Use the configure webhook button to automatically configure webhooks. 
+
+<p align="center">
+<img width="550" alt="346453169-1321e6db-4bf0-45d1-abd1-440b8217b8af" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/8490476/d082f63f-2c4c-4e1f-b6c4-0e79a0270585">
+<br>
+<sup>Enter the Publishable and Secret key, click <strong>Configure webhooks</strong>, then <strong>Save test keys</strong>.</sup>
+</p>
+
 ## Plugin setup
 
 You must enable Test Mode and set your API keys and webhook secret in the plugin settings. You'll find the plugin settings in **WooCommerce > Settings > Payments > Stripe — Credit Card (Stripe)**.

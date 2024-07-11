@@ -26,3 +26,4 @@
 * [v8.3.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v8.3.0-%E2%80%90-Release-testing-instructions)
 * [v8.4.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v8.4.0-%E2%80%90-Release-testing-instructions)
 * [v8.5.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v8.5.0-%E2%80%90-Release-testing-instructions)
+* [v8.6.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v8.6.0-%E2%80%90-Release-testing-instructions)

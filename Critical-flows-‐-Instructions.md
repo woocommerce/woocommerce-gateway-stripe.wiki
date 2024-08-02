@@ -86,17 +86,24 @@ TODOs:
 1. Create a new site, install WooCommerce, and finish the setup wizard using United States address as a store address without selecting Stripe on **Business Details** step.
 1. If you don't have one already, [create a Stripe account](https://woo.com/document/stripe/setup-and-configuration/connecting-to-stripe/#create-account). You don't have to enter details to verify the account because we only use test data for testing.
 1. Follow the instructions in the docs [Connecting to a Stripe account](https://woo.com/document/stripe/setup-and-configuration/connecting-to-stripe/) to manually install and set up the Stripe Payment Gateway.
-    > **Note:** Since 8.0.0, you have to use the "Create or connect an account" button, and this will take you through the live flow. There's a the GH issue #2936 to update this. In the meantime, follow these steps:
-    - Click on the "Create or connect an account" button.
-    - Select or create an account.
-    - On the left sidebar, click "Return to WooCommerce Inc."
-    <img width="300" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/25b10afe-c04b-4371-a328-fb832e5c21a0">
+    - Click on the **Create or connect a test account** button.
 
-    - Enable **Test mode** and save
-    <img width="500" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/8c5c2f38-4ee2-4db2-8f9d-c1b89f9a59a1">
+<p align="center">
+<img width="500" alt="Screenshot 2024-08-02 at 5 40 38 PM" src="https://github.com/user-attachments/assets/40095495-eb44-4487-bb71-ea39854a86bf">
+</p>
 
-    - Go to **Edit account keys > Test** and manually enter the test keys from your account
-    <img width="500" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/a8a23775-6f80-41f9-869c-87b7d87eb5aa">
+* Select or create an account.
+* On the left sidebar, click "Return to WooCommerce Inc."
+<p align="center">
+<img width="300" alt="Screenshot 2024-08-02 at 5 43 14 PM" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/25b10afe-c04b-4371-a328-fb832e5c21a0">
+</p>
+
+* Once you're back on the site, click the **Configure connection** button.
+* On the **Test** tab, confirm your account is connected. 
+
+<p align="center">
+<img width="500" alt="Screenshot 2024-08-02 at 5 43 14 PM" src="https://github.com/user-attachments/assets/84ae6145-f387-45d4-a9fb-2f5fb4ada2b9">
+</p>
 
 
 1. Import test products to your store. [Instructions](https://woo.com/document/importing-woocommerce-sample-data/#section-2). [CSV with sample products to import](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/sample-data/sample_products.csv).

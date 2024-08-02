@@ -134,7 +134,18 @@ TODOs:
 
 ## Webhooks setup
 
-In version 8.5.0 of the Stripe extension Webhooks are now automatically configured by clicking the **Configure webhook** button on the API keys modal. See the updated guide [here](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Resources-for-testing-the-WooCommerce-Stripe-Payment-Gateway#finding-your-webhook-secret) on how to set up webhooks. 
+In version 8.6.0 Webhooks are now automatically configured when you onboarded. If you need to reconfigure your webhooks you can follow this guide.
+
+1. Go to **WooCommerce → Settings → Payments → Stripe**
+2. Go to the settings tab.
+3. Click the **Configure connection** button.
+4. Click the **Reconfigure webhooks** button to automatically set up your webhooks.
+
+| <img width="1080" alt="Screenshot 2024-08-02 at 5 54 18 PM" src="https://github.com/user-attachments/assets/b012e200-0372-4370-93d3-51110286b905"> | <img width="627" alt="Screenshot 2024-08-02 at 5 54 36 PM" src="https://github.com/user-attachments/assets/534aa94b-b7d4-4114-8b1d-9ab17f89b012"> |
+|--------|--------|
+
+
+
 
 ## Enable the Legacy checkout experience
 

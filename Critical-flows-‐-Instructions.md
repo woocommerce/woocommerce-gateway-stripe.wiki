@@ -67,7 +67,7 @@ TODOs:
 
 * [Checkout with iDEAL](#checkout-with-ideal)
 * [Checkout with Sofort](#checkout-with-sofort)
-* [Checkout with giropay](#checkout-with-giropay)
+* [~Checkout with giropay~](#checkout-with-giropay)
 * [Checkout with EPS](#checkout-with-eps)
 * [Checkout with Bancontact](#checkout-with-bancontact)
 * [Checkout with Przelewy24](#checkout-with-przelewy24)

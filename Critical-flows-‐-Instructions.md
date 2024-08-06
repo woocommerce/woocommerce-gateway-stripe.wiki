@@ -727,28 +727,9 @@ Phone Number: 05416327741
 | Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
-## Checkout with giropay
+## ~Checkout with giropay~
 
-1. Go to **WooCommerce > Settings > General**.
-2. Select **Euro (€)** in the **Currency** drop-down.
-3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Giropay**.
-5. Toggle the **Enable/Disable** checkbox to on.
-6. Click **Save changes**.
-7. Add a product to the cart and proceed to checkout.
-8. Select **Giropay** and click **Place order**.
-9. You'll be brought to Stripe's **giropay test payment page**. Click **Authorize test payment** to continue.
-10. You'll be brought to the store's **Order received** page. Note the **Order number**.
-11. Go to **WooCommerce > Orders**.
-12. Find the order you just created (see order number from step 10) and make sure the status is set to **Processing**.
-    * **Note:** If the product you purchased is digital the order should be set to **Completed**.
-
-**This flow applies to:**
-
-| Stripe's experience | WC's block checkout | WC's shortcode checkout |
-|---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+> Giropay was removed from the Stripe extension on [8.5.0](https://github.com/woocommerce/woocommerce-gateway-stripe/releases/tag/8.5.0#:~:text=Tweak%20%2D-,Remove%20Giropay,-from%20the%20list). Giropay was [deprecated by Stripe](https://docs.stripe.com/payments/giropay) on June 30, 2024
 
 ## Checkout with EPS
 

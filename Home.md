@@ -9,3 +9,4 @@ Welcome to the woocommerce-gateway-stripe wiki!
 2. Helpful information
     - [Resource for testing the WooCommerce Stripe Payment Gateway](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Resources-for-testing-the-WooCommerce-Stripe-Payment-Gateway) &mdash; Helpful tips for testing, such as plugins, addresses, finding API keys, etc.
     - [Enabling High Performance Order Storage (HPOS)](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Enabling-High-Performance-Order-Storage-(HPOS)) &mdash; Instructions on how to enable HPOS with the Stripe plugin.
+    - [Action and filter hooks](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Action-and-Filter-Hooks) — A list of commonly used actions and filters for modifying Stripe plugin behavior. 

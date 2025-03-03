@@ -491,7 +491,7 @@ Repeat this flow using the following payment methods to check out:
 3. Navigate to 'My account -> My Subscription'.
 4. Ensure the new subscription is listed there:
 
-![](![_iOarYXPcF.png](https://github.com/woocommerce/woocommerce-gateway-stripe/assets/235523/b411d4f2-ba16-4836-b59f-83f40a7611b7)).
+![](https://github.com/woocommerce/woocommerce-gateway-stripe/assets/235523/b411d4f2-ba16-4836-b59f-83f40a7611b7)
 
 5. Ensure 'Subscription' link and 'View' button are opening.
 

@@ -282,7 +282,7 @@ This table will guide you on how to load payment request buttons for specific pa
 |Google Pay| Chrome | Currently logged in with Google Pay account|
 
 
-**New checkout (UPE)**
+**Update/New checkout (UPE)**
 |Payment Button| Browser | Other requirements |
 |:----|:----|:----|
 |Apple Pay| Safari | Apple Wallet is set up on device|

@@ -275,13 +275,20 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 
 This table will guide you on how to load payment request buttons for specific payment options such as Google Pay, Apple Pay, or Link.
 
-|Browser + Wallet|Payment Button|
-|:----|:----|
-|Safari + Apple Pay enabled|Apple Pay|
-|Chrome + Link authenticated|Link|
-|Chrome + Google Pay enabled and Link not authenticated|Google Pay|
-|Chrome on iOS 16 + Apple Pay and Google Pay enabled|Apple Pay|
-|Any browser + No active Apple Pay or Google Pay|Link|
+**Legacy checkout**
+|Payment Button| Browser | Other requirements |
+|:----|:----|:----|
+|Apple Pay| Safari | Apple Wallet is set up on device|
+|Google Pay| Chrome | Currently logged in with Google Pay account|
+
+
+**New checkout (UPE)**
+|Payment Button| Browser | Other requirements |
+|:----|:----|:----|
+|Apple Pay| Safari | Apple Wallet is set up on device|
+|Google Pay| any modern browser | - |
+|Link| any modern browser | - |
+
 
 > **Notes:** Payment Request buttons ( Apple Pay, Google Pay, Link ) will be disabled for subscriptions with free trial if the product isn't virtual or downloadable. This is a limitation of checkout flow and not an issue.
 

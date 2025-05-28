@@ -989,3 +989,9 @@ Phone Number: 05416327741
 2. Enter your name, billing/shipping details, and test credit card info.
 3. As you type the test credit card info, a box asking you to register with Stripe Link should appear.
 4. Enter any phone number, e.g. `(800) 555-0175`.
+5. Complete the purchase.
+6. You'll be brought to the store's **Order received** page. Note the **Order number**.
+7. Go to **WooCommerce > Orders**.
+8. Find the order you just created (see order number from step 6) and make sure the status is set to **Processing**.
+    * **Note:** If the product you purchased is digital the order should be set to **Completed**.
+

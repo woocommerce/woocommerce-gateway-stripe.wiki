@@ -46,5 +46,6 @@ Instructions for testing critical flows can be found [here](/woocommerce/woocomm
 | Shopper   | APMs            | Checkout with Alipay                                 | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#checkout-with-alipay) |
 | Shopper   | APMs            | Checkout with Boleto                                 | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#checkout-with-boleto) |
 | Shopper   | APMs            | Checkout with OXXO                                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#checkout-with-oxxo) |
+| Shopper   | APMs            | Checkout with Link                                   | [doc](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#checkout-with-link) |
 
 

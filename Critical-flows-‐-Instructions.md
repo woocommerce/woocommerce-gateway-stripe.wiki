@@ -982,3 +982,10 @@ Phone Number: 05416327741
 2. Toggle the **Enable/Disable** checkbox to on.
 3. Click **Save changes**.
 4. Add a product to the cart and proceed to checkout.
+
+### Using a new email address
+
+1. Get a test email from https://10minutemail.com/ or a similar service. This can be skipped if you're fairly certain that your test email has not been registered with Stripe Link yet.
+2. Enter your name, billing/shipping details, and test credit card info.
+3. As you type the test credit card info, a box asking you to register with Stripe Link should appear.
+4. Enter any phone number, e.g. `(800) 555-0175`.

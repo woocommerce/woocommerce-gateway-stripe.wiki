@@ -975,3 +975,10 @@ Phone Number: 05416327741
 |---------------------|---------------------|-------------------------|
 | Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
+
+## Checkout with Link
+
+1. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Express checkouts > Link**.
+2. Toggle the **Enable/Disable** checkbox to on.
+3. Click **Save changes**.
+4. Add a product to the cart and proceed to checkout.

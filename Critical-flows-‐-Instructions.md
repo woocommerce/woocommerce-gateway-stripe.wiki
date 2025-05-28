@@ -998,7 +998,12 @@ Phone Number: 05416327741
 ### Using an existing email address
 
 1. Depending on whether the email address field is blank or not when you load the shortcode checkout page, do the following: 
-1.1. Email address field is not blank: you should see the Stripe Link logo beside the email address field. Clicking the logo should launch the autofill modal. (See Screenshots 2 and 3.)
-1.2. Email address field is blank: type in the same email you used in the "new email" scenario. The Stripe Link autofill modal should appear, asking you for the one-time code. Note: you can force this path by testing on an incognito browser. (See Screenshot 3.)
+    * Email address field is not blank: you should see the Stripe Link logo beside the email address field. Clicking the logo should launch the autofill modal. (See Screenshots 2 and 3.)
+    * Email address field is blank: type in the same email you used in the "new email" scenario. The Stripe Link autofill modal should appear, asking you for the one-time code. Note: you can force this path by testing on an incognito browser. (See Screenshot 3.)
 2. Enter "000000" as the one-time code. It should bring up the customer information attached to this email address, the same one you entered in the "new email" scenario.
 3. Click "Autofill checkout" and verify that the name, billing and shipping address fields, and credit card information have been autofilled correctly.
+4. Complete the purchase.
+5. You'll be brought to the store's **Order received** page. Note the **Order number**.
+6. Go to **WooCommerce > Orders**.
+7. Find the order you just created (see order number from step 6) and make sure the status is set to **Processing**.
+    * **Note:** If the product you purchased is digital the order should be set to **Completed**.

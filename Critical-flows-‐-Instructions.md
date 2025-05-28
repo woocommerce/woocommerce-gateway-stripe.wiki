@@ -78,6 +78,7 @@ TODOs:
 * [Checkout with Alipay](#checkout-with-alipay)
 * [Checkout with Boleto](#checkout-with-boleto)
 * [Checkout with OXXO](#checkout-with-oxxo)
+* [Checkout with Link](#checkout-with-link)
 
 # Setup
 

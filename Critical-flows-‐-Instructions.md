@@ -94,11 +94,7 @@ TODOs:
 </p>
 
 * Select or create an account.
-* On the left sidebar, click "Return to WooCommerce Inc."
-<p align="center">
-<img width="300" alt="Screenshot 2024-08-02 at 5 43 14 PM" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/25b10afe-c04b-4371-a328-fb832e5c21a0">
-</p>
-
+* Go through the Stripe onboarding steps. At the end, you should be automatically redirected back to the store.
 * Once you're back on the site, click the **Configure connection** button.
 * On the **Test** tab, confirm your account is connected. 
 

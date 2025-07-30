@@ -162,10 +162,9 @@ The Optimized Checkout Suite feature has been available since version 9.8.0. It 
 
 To test scenarios for flows using the Optimized Checkout Suite, you will need to enable it:
 
-1. Make sure the Legacy Checkout Experience is disabled. This feature is not compatible with it.
-2. Go to the Stripe extension settings page > Settings tab, at siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings.
-3. Scroll down to "Advanced settings".
-4. Check off the checkbox labeled "Enable the legacy checkout experience" and save
+1. Go to the Stripe extension settings page > Settings tab, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`.
+2. Scroll down to "Advanced settings".
+3. Check the checkbox labeled "Automatically display the most relevant payment methods" and save
 
 
 # Shopper

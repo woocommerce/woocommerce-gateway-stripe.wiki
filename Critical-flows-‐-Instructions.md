@@ -195,6 +195,7 @@ When the Optimized Checkout is enabled, all payment methods are displayed inside
 |---------------------|---------------------|-------------------------|
 | Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
+| Optimized Checkout  | ✔                   | ✔                       |
 
 ## Save card at checkout
 

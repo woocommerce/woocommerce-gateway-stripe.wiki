@@ -166,6 +166,8 @@ To test scenarios for flows using the Optimized Checkout Suite, you will need to
 2. Scroll down to "Advanced settings".
 3. Check the checkbox labeled "Automatically display the most relevant payment methods" and save
 
+<img width="771" height="110" alt="Screenshot 2025-07-30 at 17 38 25" src="https://github.com/user-attachments/assets/e22451bd-3bbf-4d6d-ad8e-90e8cd8c17fe" />
+
 
 # Shopper
 

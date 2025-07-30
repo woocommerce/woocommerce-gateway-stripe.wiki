@@ -6,6 +6,7 @@
 * [Payment Request setup](#payment-request-setup)
 * [Webhooks setup](#webhooks-setup)
 * [Enable the Legacy checkout experience](#enable-the-legacy-checkout-experience)
+* [Enable the Optimized Checkout Suite](#enable-the-optimized-checkout-suite)
 
 <!-- TODOs:
 * For subscriptions flows - Install WooCommerce subscriptions -->
@@ -154,6 +155,18 @@ To test the scenarios for the flows below using the Legacy checkout experience, 
 2. Scroll down to "Advanced settings"
 3. Check off the checkbox labeled "Enable the legacy checkout experience" and save
 <img width="700" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/7eb8633c-efb8-4808-85eb-f7c5e737a528">
+
+## Enable the Optimized Checkout Suite
+
+The Optimized Checkout Suite feature has been available since version 9.8.0. It automatically displays the most relevant payment methods using Stripe's AI-driven Dynamic Payment Methods.
+
+To test scenarios for flows using the Optimized Checkout Suite, you will need to enable it:
+
+1. Make sure the Legacy Checkout Experience is disabled. This feature is not compatible with it.
+2. Go to the Stripe extension settings page > Settings tab, at siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings.
+3. Scroll down to "Advanced settings".
+4. Check off the checkbox labeled "Enable the legacy checkout experience" and save
+
 
 # Shopper
 

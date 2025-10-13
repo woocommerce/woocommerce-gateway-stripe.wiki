@@ -3,9 +3,8 @@
 ### Setup
 
 * [Manual plugin installation and setup](#manual-plugin-installation-and-setup)
-* [Payment Request setup](#payment-request-setup)
+* [Express Checkout setup](#express-checkout-setup)
 * [Webhooks setup](#webhooks-setup)
-* [Enable the Legacy checkout experience](#enable-the-legacy-checkout-experience)
 * [Enable the Optimized Checkout Suite](#enable-the-optimized-checkout-suite)
 * [Change the Optimized Checkout element title](#change-the-optimized-checkout-element-title)
 
@@ -118,13 +117,15 @@ TODOs:
     - Under the available blocks, select the "Classic Cart" one.
     - Publish the page.
 
-## Payment Request setup
+## Express Checkout setup
+
+<a id="payment-request-setup />
 
 1. As a merchant, go to **Stripe settings > Payment Methods tab > Express checkouts**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods`.
      <img width="600" alt="Express checkouts settings" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/ec5f2b7e-1d17-421a-b742-f9bd176d6115">
 1. Enable Apple Pay / Google Pay.
 1. If the Updated Checkout Experience is enabled, enable Link too.
-1. Go to the Payment Request's customization options, under **Express checkouts > Apple Pay / Google Pay > Customize** at `siteurl/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods&area=payment_requests`.
+1. Go to the Express Checkout customization options, under **Express checkouts > Apple Pay / Google Pay > Customize** at `siteurl/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods&area=payment_requests`.
 1. Under **Show express checkouts on**, enable all options: Checkout, Product page, and Cart.
 1. Ensure that the store is accessible via public HTTPS URL (e.g. with Jurassic Ninja).
 1. Add a credit card to [Chrome Payment settings](chrome://settings/payments). It can be a Stripe test card: 4242 4242 4242 4242, any cardholder name, valid expiration date and any CVV will work.
@@ -148,14 +149,8 @@ In version 8.6.0 Webhooks are now automatically configured when you onboarded. I
 
 ## Enable the Legacy checkout experience
 
-Since 8.1.0, the Updated checkout experience (UPE) is enabled by default on new installs. 
+Legacy checkout was deprecated in 9.6.0, and is being fully removed in 10.0.
 
-To test the scenarios for the flows below using the Legacy checkout experience, you'll need to enable it.
-
-1. Go to the **Stripe extension settings page > Settings tab**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`.
-2. Scroll down to "Advanced settings"
-3. Check off the checkbox labeled "Enable the legacy checkout experience" and save
-<img width="700" alt="image" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/7eb8633c-efb8-4808-85eb-f7c5e737a528">
 
 ## Enable the Optimized Checkout Suite
 
@@ -171,13 +166,7 @@ To test scenarios for flows using the Optimized Checkout Suite, you will need to
 
 ## Change the Optimized Checkout element title
 
-When the Optimized Checkout is enabled, all payment methods are displayed inside the same container on the checkout pages. The title of this container can be customized:
-1. Make sure the Optimized Checkout is enabled
-2. Go to the Stripe extension settings page > Settings tab, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`.
-3. Scroll down to "Advanced settings".
-4. Below the “Automatically display the most relevant payment methods” setting, you will see a field to change the title.
-
-<img width="771" height="223" alt="Screenshot 2025-07-30 at 19 51 39" src="https://github.com/user-attachments/assets/7f502952-62d6-4c14-af49-2feeffea283e" />
+We removed this feature.
 
 # Shopper
 

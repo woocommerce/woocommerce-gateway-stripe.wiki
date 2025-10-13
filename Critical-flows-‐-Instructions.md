@@ -119,7 +119,7 @@ TODOs:
 
 ## Express Checkout setup
 
-<a id="payment-request-setup />
+<a id="payment-request-setup" />
 
 1. As a merchant, go to **Stripe settings > Payment Methods tab > Express checkouts**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods`.
      <img width="600" alt="Express checkouts settings" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/ec5f2b7e-1d17-421a-b742-f9bd176d6115">

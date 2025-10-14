@@ -19,7 +19,7 @@
 * [Checkout failures (with various cards)](#checkout-failures-with-various-cards)
 * [Checkout with SCA card](#checkout-with-sca-card)
 * [Checkout failure with SCA card](#checkout-failure-with-sca-card)
-* [Checkout with Payment Request](#checkout-with-payment-request)
+* [Checkout with Express Checkout](#checkout-with-express-checkout)
 * [Add a new payment method](#add-a-new-payment-method)
 * [Delete a saved payment method](#delete-a-saved-payment-method)
 * [Checkout via the Pay for Order page](#checkout-via-the-pay-for-order-page)
@@ -282,26 +282,22 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 | Legacy              | ✔                   | ✔                       |
 | Updated (UPE)       | ✔                   | ✔                       |
 
-## Checkout with Payment Request
+## Checkout with Express Checkout
 
-This table will guide you on how to load payment request buttons for specific payment options such as Google Pay, Apple Pay, or Link.
+<p id="checkout-with-payment-request"><em>Prior to 10.0, Payment Request buttons were also supported.</em></p>
 
-**Legacy checkout**
-|Payment Button| Browser | Other requirements |
-|:----|:----|:----|
-|Apple Pay| Safari | Apple Wallet is set up on device|
-|Google Pay| Chrome | Currently logged in with Google Pay account|
+This table will guide you on how to load Express Checkout buttons for specific payment options such as Google Pay, Apple Pay, or Link.
 
 
 **Update/New checkout (UPE)**
-|Payment Button| Browser | Other requirements |
+|Provider| Browser | Other requirements |
 |:----|:----|:----|
 |Apple Pay| Safari | Apple Wallet is set up on device|
 |Google Pay| any modern browser | - |
 |Link| any modern browser | - |
 
 
-> **Notes:** Payment Request buttons ( Apple Pay, Google Pay, Link ) will be disabled for subscriptions with free trial if the product isn't virtual or downloadable. This is a limitation of checkout flow and not an issue.
+> **Notes:** Express Checkout buttons ( Apple Pay, Google Pay, Link ) will be disabled for subscriptions with free trial if the product isn't virtual or downloadable. This is a limitation of checkout flow and not an issue.
 
 ### Checkout from Product Page
 
@@ -332,9 +328,9 @@ This table will guide you on how to load payment request buttons for specific pa
 
 ### Checkout with 3DS card
 
-1. Set up Payment Request as described above.
+1. Set up Payment Express Checkout as described above.
 2. Add a 3DS test card like 4000002500003155 to [Chrome Payment settings](chrome://settings/payments). Any cardholder name, valid expiration date and any CVV will work.
-3. Try to pay with that card using the Payment Request button.
+3. Try to pay with that card using the Express Checkout button.
 4. Order should be completed successfully.
 
 ## Add a new payment method

@@ -45,3 +45,4 @@
 * [v10.3.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v10.3.0-%E2%80%90-Release-testing-instructions)
 * [v10.4.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v10.4.0-%E2%80%90-Release-testing-instructions)
 * [v10.5.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v10.5.0-%E2%80%90-Release-testing-instructions)
+* [v10.6.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v10.5.0-%E2%80%90-Release-testing-instructions)

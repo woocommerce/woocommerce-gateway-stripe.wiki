@@ -125,7 +125,7 @@ Hooks are listed alphabetically within each section. Each entry links to a GitHu
 
 **`wc_stripe_paid_order_cancellation_prevented`**
 
-- Parameters: $order (WC_Order)
+- Parameters: `$order` (WC_Order)
 - Description: Fired when an already-paid Stripe order stuck at the "Pending payment" status is prevented from being auto-cancelled by WooCommerce's unpaid-order cleanup. 
 - [See in code](https://github.com/search?q=repo%3Awoocommerce%2Fwoocommerce-gateway-stripe+wc_stripe_paid_order_cancellation_prevented&type=code)
 

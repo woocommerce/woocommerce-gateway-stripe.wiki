@@ -1,6 +1,6 @@
 # WooCommerce Stripe Gateway Hooks
 
-This page documents the actions and filters available in the WooCommerce Stripe Gateway plugin as of version 10.7.0, released on 2026-05-14. 
+This page documents the actions and filters available in the WooCommerce Stripe Gateway plugin as of version 10.8.0, released on 2026-06-09. 
 
 Hooks are listed alphabetically within each section. Each entry links to a GitHub code search showing where the hook fires. Parameter types are shown where the plugin itself documents them in code or where the type is unambiguous.
 
@@ -122,6 +122,12 @@ Hooks are listed alphabetically within each section. Each entry links to a GitHu
 - Parameters: `$gateway` (WC_Stripe_UPE_Payment_Gateway)
 - Description: Fired when rendering the gateway settings screen wrapper.
 - [See in code](https://github.com/search?q=repo%3Awoocommerce%2Fwoocommerce-gateway-stripe+wc_stripe_gateway_admin_options_wrapper&type=code)
+
+**`wc_stripe_paid_order_cancellation_prevented`**
+
+- Parameters: $order (WC_Order)
+- Description: Fired when an already-paid Stripe order stuck at the "Pending payment" status is prevented from being auto-cancelled by WooCommerce's unpaid-order cleanup. 
+- [See in code](https://github.com/search?q=repo%3Awoocommerce%2Fwoocommerce-gateway-stripe+wc_stripe_paid_order_cancellation_prevented&type=code)
 
 **`wc_stripe_payment_fields_{$payment_method_id}`** (dynamic)
 
@@ -694,6 +700,12 @@ Hooks are listed alphabetically within each section. Each entry links to a GitHu
 - Parameters: `$bool` (bool)
 - Description: Whether to show the Stripe developer widget in the admin.
 - [See in code](https://github.com/search?q=repo%3Awoocommerce%2Fwoocommerce-gateway-stripe+wc_stripe_show_stripe_developer_widget&type=code)
+
+**`wc_stripe_unexpected_charge_detected`**
+
+- Parameters: `$order` (WC_Order), `$charge` (object), `$webhook_type` (string)
+- Description: Fired when an asynchronously-confirmed Stripe charge is detected on an order whose recorded payment method is not a Stripe gateway (i.e. the shopper settled that order via a different gateway before Stripe finished capturing). 
+- [See in code](https://github.com/search?q=repo%3Awoocommerce%2Fwoocommerce-gateway-stripe+wc_stripe_unexpected_charge_detected&type=code)
 
 **`wc_stripe_update_customer_args`**
 

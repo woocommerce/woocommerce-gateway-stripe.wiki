@@ -1,5 +1,10 @@
 _Draft documentation generated for release 10.9.0 (Commit: f9c6b5731f6677b3f0bb6c61265fa64f889b59af)_
 
+This page documents the actions and filters available in the WooCommerce Stripe Gateway plugin that we expect will be included in 10.9.0, which is due for release in early August 2026. 
+
+> [!NOTE]
+> We are unable to provide support for custom code under [our Support Policy](https://woocommerce.com/support-policy/#customization). If you need assistance with custom code, we highly recommend [Codeable](https://www.codeable.io/partners/woocommerce/?ref=OaWImk) or a [Certified WooExpert](https://partners.woocommerce.com/English/marketplace/).
+
 ## Contents
 
  * [Actions](#actions)

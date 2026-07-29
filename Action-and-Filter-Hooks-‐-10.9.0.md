@@ -1,5 +1,3 @@
-# WooCommerce Stripe Gateway Hook Reference - 10.9.0 _[DRAFT]_
-
 _Draft documentation generated for release 10.9.0 (Commit: f9c6b5731f6677b3f0bb6c61265fa64f889b59af)_
 
 ## Contents

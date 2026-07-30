@@ -7,7 +7,9 @@ This page documents the actions and filters available in the WooCommerce Stripe 
 
 ## Contents
 
- * [Actions](#actions)
+<details>
+<summary><strong>Actions <a href="#actions">#</a></strong></summary>
+
    - [wc_gateway_stripe_process_payment_authentication_required](#wc_gateway_stripe_process_payment_authentication_required)
    - [wc_gateway_stripe_process_payment_charge](#wc_gateway_stripe_process_payment_charge)
    - [wc_gateway_stripe_process_payment_error](#wc_gateway_stripe_process_payment_error)
@@ -42,7 +44,12 @@ This page documents the actions and filters available in the WooCommerce Stripe 
    - [woocommerce_stripe_process_manual_capture](#woocommerce_stripe_process_manual_capture)
    - [woocommerce_stripe_updated](#woocommerce_stripe_updated)
    - [woocommerce_stripe_update_customer](#woocommerce_stripe_update_customer)
- * [Filters](#filters)
+
+</details>
+
+<details>
+<summary><strong>Filters <a href="#filters">#</a></strong></summary>
+
    - [wc_stripe_abilities_enabled](#wc_stripe_abilities_enabled)
    - [wc_stripe_adaptive_pricing_email_notice_styles](#wc_stripe_adaptive_pricing_email_notice_styles)
    - [wc_stripe_add_payment_method_on_error_rate_limit_delay](#wc_stripe_add_payment_method_on_error_rate_limit_delay)
@@ -145,6 +152,8 @@ This page documents the actions and filters available in the WooCommerce Stripe 
    - [wc_stripe_{$payment_method_id}_upe_supported_currencies](#wc_stripe_payment_method_id_upe_supported_currencies)
    - [woocommerce_agentic_commerce_should_sync_product](#woocommerce_agentic_commerce_should_sync_product)
    - [woocommerce_product_feed_args](#woocommerce_product_feed_args)
+
+</details>
 
 ## Actions
 

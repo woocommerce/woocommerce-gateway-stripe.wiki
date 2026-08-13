@@ -1,6 +1,6 @@
-_Draft documentation generated for release 10.9.0 (Commit: f9c6b5731f6677b3f0bb6c61265fa64f889b59af)_
+_Draft documentation generated for release 10.9.0 (Commit: 3ae8d9edf40fc5d22a3818f94e894d9aead66685)_
 
-This page documents the actions and filters available in the WooCommerce Stripe Gateway plugin that we expect will be included in 10.9.0, which is due for release in early August 2026. 
+This page documents the actions and filters available in the WooCommerce Stripe Gateway plugin that we expect will be included in 10.9.0, which is due for release in August 2026. 
 
 > [!NOTE]
 > We are unable to provide support for custom code under [our Support Policy](https://woocommerce.com/support-policy/#customization). If you need assistance with custom code, we highly recommend [Codeable](https://www.codeable.io/partners/woocommerce/?ref=OaWImk) or a [Certified WooExpert](https://partners.woocommerce.com/English/marketplace/).
@@ -91,7 +91,6 @@ This page documents the actions and filters available in the WooCommerce Stripe 
    - [wc_stripe_express_checkout_normalize_address](#wc_stripe_express_checkout_normalize_address)
    - [wc_stripe_express_checkout_params](#wc_stripe_express_checkout_params)
    - [wc_stripe_force_save_payment_method](#wc_stripe_force_save_payment_method)
-   - [wc_stripe_force_save_source](#wc_stripe_force_save_source)
    - [wc_stripe_generate_create_intent_request](#wc_stripe_generate_create_intent_request)
    - [wc_stripe_generate_payment_request](#wc_stripe_generate_payment_request)
    - [wc_stripe_hide_display_order_fee](#wc_stripe_hide_display_order_fee)
@@ -152,6 +151,33 @@ This page documents the actions and filters available in the WooCommerce Stripe 
    - [wc_stripe_{$payment_method_id}_upe_supported_currencies](#wc_stripe_payment_method_id_upe_supported_currencies)
    - [woocommerce_agentic_commerce_should_sync_product](#woocommerce_agentic_commerce_should_sync_product)
    - [woocommerce_product_feed_args](#woocommerce_product_feed_args)
+
+</details>
+
+<details>
+<summary><strong>Deprecated Actions <a href="#deprecated-actions">#</a></strong></summary>
+
+   - [wc_gateway_stripe_process_payment](#wc_gateway_stripe_process_payment)
+   - [wc_gateway_stripe_process_redirect_payment](#wc_gateway_stripe_process_redirect_payment)
+   - [wc_gateway_stripe_process_webhook_payment](#wc_gateway_stripe_process_webhook_payment)
+
+</details>
+
+<details>
+<summary><strong>Deprecated Filters <a href="#deprecated-filters">#</a></strong></summary>
+
+   - [wc_connect_api_client_body](#wc_connect_api_client_body)
+   - [wc_connect_request_args](#wc_connect_request_args)
+   - [wc_connect_server_url](#wc_connect_server_url)
+   - [wc_gateway_stripe_allowed_payment_processing_statuses](#wc_gateway_stripe_allowed_payment_processing_statuses)
+   - [wc_stripe_agentic_commerce_disable_checkout](#wc_stripe_agentic_commerce_disable_checkout)
+   - [wc_stripe_agentic_commerce_should_sync_product](#wc_stripe_agentic_commerce_should_sync_product)
+   - [wc_stripe_force_save_source](#wc_stripe_force_save_source)
+   - [wc_stripe_payment_request_add_to_cart_sold_individually_quantity](#wc_stripe_payment_request_add_to_cart_sold_individually_quantity)
+   - [wc_stripe_payment_request_hide_itemization](#wc_stripe_payment_request_hide_itemization)
+   - [woocommerce_stripe_calculated_total](#woocommerce_stripe_calculated_total)
+   - [woocommerce_stripe_request_body](#woocommerce_stripe_request_body)
+   - [woocommerce_stripe_request_headers](#woocommerce_stripe_request_headers)
 
 </details>
 
@@ -1089,13 +1115,8 @@ Filters the valid order statuses for payment processing.
 
 | File | Arguments |
 | --- | --- |
-| [includes/class-wc-stripe-intent-controller.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-intent-controller.php) | 2 |
-| [includes/abstracts/abstract-wc-stripe-payment-gateway-voucher.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway-voucher.php) | 2 |
 | [includes/class-wc-stripe-webhook-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-webhook-handler.php) | 2 |
 | [includes/class-wc-stripe-webhook-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-webhook-handler.php) | 2 |
-| [includes/class-wc-stripe-webhook-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-webhook-handler.php) | 2 |
-| [includes/class-wc-stripe-webhook-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-webhook-handler.php) | 2 |
-| [includes/payment-methods/class-wc-stripe-upe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-upe-payment-gateway.php) | 2 |
 
 ### `wc_stripe_allow_prepaid_card`
 
@@ -1112,8 +1133,6 @@ Filters whether prepaid cards are accepted.
 | File | Arguments |
 | --- | --- |
 | [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 1 |
-| [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 1 |
-| [includes/payment-methods/class-wc-stripe-express-checkout-element.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-express-checkout-element.php) | 1 |
 
 ### `wc_stripe_auto_refund_cancelled_order`
 
@@ -1336,9 +1355,6 @@ Filters whether the save payment method checkbox should be displayed.
 | File | Arguments |
 | --- | --- |
 | [includes/class-wc-stripe-blocks-support.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-blocks-support.php) | 1 |
-| [includes/payment-methods/class-wc-stripe-upe-payment-method-acss.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-upe-payment-method-acss.php) | 1 |
-| [includes/payment-methods/class-wc-stripe-upe-payment-method.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-upe-payment-method.php) | 1 |
-| [includes/payment-methods/class-wc-stripe-upe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-upe-payment-gateway.php) | 1 |
 
 ### `wc_stripe_display_update_subs_payment_method_card_checkbox`
 
@@ -1486,7 +1502,6 @@ Filters whether Express Checkout itemization should be hidden.
 | File | Arguments |
 | --- | --- |
 | [includes/payment-methods/class-wc-stripe-express-checkout-helper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-express-checkout-helper.php) | 1 |
-| [includes/payment-methods/class-wc-stripe-express-checkout-element.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-express-checkout-element.php) | 1 |
 
 ### `wc_stripe_express_checkout_normalize_address`
 
@@ -1524,7 +1539,6 @@ Filters the Express Checkout JavaScript parameters.
 | File | Arguments |
 | --- | --- |
 | [includes/class-wc-stripe-blocks-support.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-blocks-support.php) | 1 |
-| [includes/payment-methods/class-wc-stripe-express-checkout-element.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-express-checkout-element.php) | 1 |
 
 ### `wc_stripe_force_save_payment_method`
 
@@ -1545,25 +1559,6 @@ Filters the flag that decides if the payment method must be saved in all possibl
 | --- | --- |
 | [includes/class-wc-stripe-helper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-helper.php) | 2 |
 
-### `wc_stripe_force_save_source`
-
-Filters whether a payment source should be saved.
-
-**Parameters**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `force_save_source` | `bool` | Whether to force saving the source. |
-| `customer` | `WC_Stripe_Customer` | Stripe customer object. |
-
-**Source locations**
-
-| File | Arguments |
-| --- | --- |
-| [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 2 |
-| [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 2 |
-| [includes/payment-methods/class-wc-stripe-upe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-upe-payment-gateway.php) | 1 |
-
 ### `wc_stripe_generate_create_intent_request`
 
 Filter the return value of the WC_Payment_Gateway_CC::generate_create_intent_request.
@@ -1582,12 +1577,8 @@ Filter the return value of the WC_Payment_Gateway_CC::generate_create_intent_req
 
 | File | Arguments |
 | --- | --- |
-| [includes/class-wc-stripe-intent-controller.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-intent-controller.php) | 3 |
-| [includes/class-wc-stripe-intent-controller.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-intent-controller.php) | 4 |
-| [includes/class-wc-stripe-intent-controller.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-intent-controller.php) | 3 |
 | [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 3 |
 | [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 3 |
-| [includes/payment-methods/class-wc-stripe-upe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-upe-payment-gateway.php) | 3 |
 
 ### `wc_stripe_generate_payment_request`
 
@@ -1659,7 +1650,6 @@ Filters whether payment request buttons should be hidden on product pages.
 | File | Arguments |
 | --- | --- |
 | [includes/class-wc-stripe.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe.php) | 2 |
-| [includes/payment-methods/class-wc-stripe-express-checkout-helper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-express-checkout-helper.php) | 2 |
 
 ### `wc_stripe_idempotency_key`
 
@@ -1916,7 +1906,6 @@ Filters owner details sent to Stripe.
 | File | Arguments |
 | --- | --- |
 | [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 2 |
-| [includes/class-wc-stripe-order-helper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-order-helper.php) | 2 |
 
 ### `wc_stripe_params`
 
@@ -1933,7 +1922,6 @@ Filters the classic checkout JavaScript parameters for Stripe.
 | File | Arguments |
 | --- | --- |
 | [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 1 |
-| [includes/class-wc-stripe-blocks-support.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-blocks-support.php) | 1 |
 
 ### `wc_stripe_payment_icons`
 
@@ -1970,6 +1958,7 @@ Filter the metadata sent with the Stripe Checkout Session payment intent.
 | File | Arguments |
 | --- | --- |
 | [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 3 |
+| [includes/class-wc-stripe-checkout-session-manager.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-checkout-session-manager.php) | 3 |
 | [includes/ajax-handlers/class-wc-stripe-checkout-sessions-ajax-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/ajax-handlers/class-wc-stripe-checkout-sessions-ajax-handler.php) | 3 |
 
 ### `wc_stripe_payment_request_button_locale`
@@ -2228,7 +2217,6 @@ Filters the checkout text for saving payment information to the customer's accou
 | File | Arguments |
 | --- | --- |
 | [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 1 |
-| [includes/payment-methods/class-wc-stripe-upe-payment-method.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-upe-payment-method.php) | 1 |
 
 ### `wc_stripe_save_to_subs_checked`
 
@@ -2375,7 +2363,6 @@ Filters whether payment request buttons should be shown on the cart page.
 | File | Arguments |
 | --- | --- |
 | [includes/class-wc-stripe.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe.php) | 1 |
-| [includes/payment-methods/class-wc-stripe-express-checkout-helper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-express-checkout-helper.php) | 1 |
 
 ### `wc_stripe_show_payment_request_on_checkout`
 
@@ -2393,7 +2380,6 @@ Filters whether payment request buttons should be shown on the checkout page.
 | File | Arguments |
 | --- | --- |
 | [includes/class-wc-stripe.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe.php) | 2 |
-| [includes/payment-methods/class-wc-stripe-express-checkout-helper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-express-checkout-helper.php) | 2 |
 
 ### `wc_stripe_show_stripe_developer_widget`
 
@@ -2469,7 +2455,6 @@ Filters the subscription statuses eligible for payment method updates from check
 | File | Arguments |
 | --- | --- |
 | [includes/compat/trait-wc-stripe-subscriptions.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/compat/trait-wc-stripe-subscriptions.php) | 1 |
-| [includes/compat/trait-wc-stripe-subscriptions.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/compat/trait-wc-stripe-subscriptions.php) | 1 |
 
 ### `wc_stripe_upe_params`
 
@@ -2522,7 +2507,6 @@ Filters whether retrying a renewal should fall back to the customer's default so
 | File | Arguments |
 | --- | --- |
 | [includes/compat/trait-wc-stripe-subscriptions.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/compat/trait-wc-stripe-subscriptions.php) | 1 |
-| [includes/abstracts/abstract-wc-stripe-payment-gateway.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/abstracts/abstract-wc-stripe-payment-gateway.php) | 1 |
 
 ### `wc_stripe_webhook_dispute_change_order_status`
 
@@ -2558,7 +2542,6 @@ Filters whether a review webhook should change the order status.
 
 | File | Arguments |
 | --- | --- |
-| [includes/class-wc-stripe-webhook-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-webhook-handler.php) | 3 |
 | [includes/class-wc-stripe-webhook-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-webhook-handler.php) | 3 |
 
 ### `wc_stripe_{$payment_method_id}_supported_currencies`
@@ -2639,3 +2622,336 @@ Mirror the walker's filter so the preview selects the exact same set of products
 | File | Arguments |
 | --- | --- |
 | [includes/agentic-commerce/class-wc-stripe-agentic-commerce-feed-preview.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/agentic-commerce/class-wc-stripe-agentic-commerce-feed-preview.php) | 2 |
+
+
+## Deprecated Actions
+
+### `wc_gateway_stripe_process_payment`
+
+**Deprecated:** Since 9.7.0
+
+**Replacement:** wc_gateway_stripe_process_payment_charge - [documentation](#wc_gateway_stripe_process_payment_charge)
+
+_The wc_gateway_stripe_process_payment action is deprecated. Use wc_gateway_stripe_process_payment_charge instead._
+
+Fires after a webhook charge is processed.
+
+Deprecated in favor of wc_gateway_stripe_process_payment_charge.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `charge` | `object` | The charge object. |
+| `order` | `WC_Order` | The order object. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/class-wc-stripe-webhook-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-webhook-handler.php) | 2 |
+
+### `wc_gateway_stripe_process_redirect_payment`
+
+**Deprecated:** Since 9.7.0
+
+**Replacement:** wc_gateway_stripe_process_payment_charge - [documentation](#wc_gateway_stripe_process_payment_charge)
+
+_The wc_gateway_stripe_process_redirect_payment action is deprecated. Use wc_gateway_stripe_process_payment_charge instead._
+
+Fires after a redirect payment is processed.
+
+Deprecated in favor of wc_gateway_stripe_process_payment_charge.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `response` | `object` | The response object. |
+| `order` | `WC_Order` | The order object. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/class-wc-stripe-order-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-order-handler.php) | 2 |
+
+### `wc_gateway_stripe_process_webhook_payment`
+
+**Deprecated:** Since 9.7.0
+
+**Replacement:** wc_gateway_stripe_process_payment_charge - [documentation](#wc_gateway_stripe_process_payment_charge)
+
+_The wc_gateway_stripe_process_webhook_payment action is deprecated. Use wc_gateway_stripe_process_payment_charge instead._
+
+Fires after a webhook payment is processed.
+
+Deprecated in favor of wc_gateway_stripe_process_payment_charge.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `response` | `object` | The response object. |
+| `order` | `WC_Order` | The order object. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/class-wc-stripe-webhook-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-webhook-handler.php) | 2 |
+
+
+## Deprecated Filters
+
+### `wc_connect_api_client_body`
+
+**Deprecated:** Since 9.6.0
+
+_The wc_connect_api_client_body filter is deprecated since WooCommerce Stripe Gateway 9.6.0, and will be removed in a future version._
+
+Filters the body that will be sent to the WooCommerce Connect server.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `body` | `array` | The body that will be sent to the WooCommerce Connect server. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/connect/class-wc-stripe-connect-api.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/connect/class-wc-stripe-connect-api.php) | 1 |
+
+### `wc_connect_request_args`
+
+**Deprecated:** Since 9.6.0
+
+_The wc_connect_request_args filter is deprecated since WooCommerce Stripe Gateway 9.6.0, and will be removed in a future version._
+
+Filters the arguments for the WooCommerce Connect server request.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `args` | `array` | The arguments for the WooCommerce Connect server request. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/connect/class-wc-stripe-connect-api.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/connect/class-wc-stripe-connect-api.php) | 1 |
+
+### `wc_connect_server_url`
+
+**Deprecated:** Since 9.6.0
+
+_The wc_connect_server_url filter is deprecated since WooCommerce Stripe Gateway 9.6.0, and will be removed in a future version._
+
+Filters the URL for the WooCommerce Connect server.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `url` | `string` | The URL for the WooCommerce Connect server. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/connect/class-wc-stripe-connect-api.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/connect/class-wc-stripe-connect-api.php) | 1 |
+
+### `wc_gateway_stripe_allowed_payment_processing_statuses`
+
+**Deprecated:** Since 9.7.0
+
+**Replacement:** wc_stripe_allowed_payment_processing_statuses - [documentation](#wc_stripe_allowed_payment_processing_statuses)
+
+_The wc_gateway_stripe_allowed_payment_processing_statuses filter is deprecated since WooCommerce Stripe Gateway 9.7.0, and will be removed in a future version._
+
+Filters the valid order statuses for payment processing.
+
+Deprecated in favor of wc_stripe_allowed_payment_processing_statuses, which also includes the order object.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `allowed_payment_processing_statuses` | `array` | The allowed payment processing statuses. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/class-wc-stripe-webhook-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-webhook-handler.php) | 1 |
+
+### `wc_stripe_agentic_commerce_disable_checkout`
+
+**Deprecated:** Since 10.9.0
+
+**Replacement:** woocommerce_agentic_commerce_disable_checkout - [documentation](#woocommerce_agentic_commerce_disable_checkout)
+
+_The wc_stripe_agentic_commerce_disable_checkout filter is deprecated since WooCommerce Stripe Gateway 10.9.0. Use woocommerce_agentic_commerce_disable_checkout instead._
+
+This hook is deprecated.
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/agentic-commerce/class-wc-stripe-agentic-commerce-product-mapper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/agentic-commerce/class-wc-stripe-agentic-commerce-product-mapper.php) | 3 |
+
+### `wc_stripe_agentic_commerce_should_sync_product`
+
+**Deprecated:** Since 10.9.0
+
+**Replacement:** woocommerce_agentic_commerce_should_sync_product - [documentation](#woocommerce_agentic_commerce_should_sync_product)
+
+_The wc_stripe_agentic_commerce_should_sync_product filter is deprecated since WooCommerce Stripe Gateway 10.9.0. Use woocommerce_agentic_commerce_should_sync_product instead._
+
+This hook is deprecated.
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/agentic-commerce/class-wc-stripe-agentic-commerce-product-mapper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/agentic-commerce/class-wc-stripe-agentic-commerce-product-mapper.php) | 2 |
+
+### `wc_stripe_force_save_source`
+
+**Deprecated:** Since 9.6.0
+
+**Replacement:** wc_stripe_force_save_payment_method - [documentation](#wc_stripe_force_save_payment_method)
+
+_The wc_stripe_force_save_source filter is deprecated since WooCommerce Stripe Gateway 9.6.0. Use wc_stripe_force_save_payment_method instead._
+
+This hook is deprecated.
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/class-wc-stripe-helper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-helper.php) | 2 |
+
+### `wc_stripe_payment_request_add_to_cart_sold_individually_quantity`
+
+**Deprecated:** Since 10.6.0
+
+**Replacement:** wc_stripe_express_checkout_add_to_cart_sold_individually_quantity - [documentation](#wc_stripe_express_checkout_add_to_cart_sold_individually_quantity)
+
+
+Filters the quantity for sold-individually products in Payment Request add-to-cart previews.
+
+Deprecated in favor of wc_stripe_express_checkout_add_to_cart_sold_individually_quantity.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `quantity` | `int\|float` | Quantity to add. Defaults to 1, not the requested quantity. |
+| `requested` | `int\|float` | Requested quantity. |
+| `product_id` | `int` | Product ID. |
+| `variation_id` | `int\|null` | Variation ID, if any. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/payment-methods/class-wc-stripe-express-checkout-ajax-handler.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-express-checkout-ajax-handler.php) | 4 |
+
+### `wc_stripe_payment_request_hide_itemization`
+
+**Deprecated:** Since 10.6.0
+
+**Replacement:** wc_stripe_express_checkout_hide_itemization - [documentation](#wc_stripe_express_checkout_hide_itemization)
+
+
+Filters whether Express Checkout itemization should be hidden.
+
+Deprecated in favor of wc_stripe_express_checkout_hide_itemization.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `hide_itemization` | `bool` | Whether itemization should be hidden. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/payment-methods/class-wc-stripe-express-checkout-helper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-express-checkout-helper.php) | 1 |
+
+### `woocommerce_stripe_calculated_total`
+
+**Deprecated:** Since 9.6.0
+
+**Replacement:** wc_stripe_calculated_total - [documentation](#wc_stripe_calculated_total)
+
+_The woocommerce_stripe_calculated_total filter is deprecated since WooCommerce Stripe Gateway 9.6.0, and will be removed in a future version. Use wc_stripe_calculated_total instead._
+
+Filters the calculated total for the order.
+
+Deprecated in favor of wc_stripe_calculated_total.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `calculated_total` | `float` | The calculated total. |
+| `order_total` | `float` | The order total. |
+| `cart` | `WC_Cart` | The cart object. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/payment-methods/class-wc-stripe-express-checkout-helper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/payment-methods/class-wc-stripe-express-checkout-helper.php) | 3 |
+
+### `woocommerce_stripe_request_body`
+
+**Deprecated:** Since 9.7.0
+
+**Replacement:** wc_stripe_request_body - [documentation](#wc_stripe_request_body)
+
+_The woocommerce_stripe_request_body filter is deprecated since WooCommerce Stripe Gateway 9.7.0, and will be removed in a future version. Use wc_stripe_request_body instead._
+
+Filters the request body sent to the Stripe API. Deprecated in favor of wc_stripe_request_body.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `request` | `array` | The request body to send to the Stripe API. |
+| `api` | `string` | The Stripe API endpoint. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/class-wc-stripe-api.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-api.php) | 2 |
+
+### `woocommerce_stripe_request_headers`
+
+**Deprecated:** Since 9.7.0
+
+**Replacement:** wc_stripe_request_headers - [documentation](#wc_stripe_request_headers)
+
+_The woocommerce_stripe_request_headers filter is deprecated since WooCommerce Stripe Gateway 9.7.0, and will be removed in a future version. Use wc_stripe_request_headers instead._
+
+Filters the request headers sent to the Stripe API. Deprecated in favor of wc_stripe_request_headers.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `headers` | `array` | The headers to send to the Stripe API. |
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/class-wc-stripe-api.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/10.9.0/includes/class-wc-stripe-api.php) | 1 |

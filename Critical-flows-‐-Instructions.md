@@ -6,7 +6,8 @@
 * [Express Checkout setup](#express-checkout-setup)
 * [Webhooks setup](#webhooks-setup)
 * [Enable the Optimized Checkout Suite](#enable-the-optimized-checkout-suite)
-* [Change the Optimized Checkout element title](#change-the-optimized-checkout-element-title)
+* [Enable Adaptive Pricing](#enable-adaptive-pricing)
+* [Create the Cart and Checkout block pages](#create-the-cart-and-checkout-block-pages)
 
 <!-- TODOs:
 * For subscriptions flows - Install WooCommerce subscriptions -->
@@ -20,6 +21,9 @@
 * [Checkout with SCA card](#checkout-with-sca-card)
 * [Checkout failure with SCA card](#checkout-failure-with-sca-card)
 * [Checkout with Express Checkout](#checkout-with-express-checkout)
+* [Checkout with Optimized Checkout](#checkout-with-optimized-checkout)
+* [Save and reuse a payment method with Optimized Checkout](#save-and-reuse-a-payment-method-with-optimized-checkout)
+* [Checkout with Adaptive Pricing](#checkout-with-adaptive-pricing)
 * [Add a new payment method](#add-a-new-payment-method)
 * [Delete a saved payment method](#delete-a-saved-payment-method)
 * [Checkout via the Pay for Order page](#checkout-via-the-pay-for-order-page)
@@ -60,14 +64,8 @@ TODOs:
 
 ### Alternative Payment Methods (APMs)
 
-> ⚠️ New Stripe accounts can't use APMs with the Legacy experience.
->
-> To test APMs with the Legacy experience, use a Stripe account that processed a payment with the Legacy experience before March 1st, 2024.
->
-> Otherwise, the payment will fail with a "The Sources API has been deprecated, and we are no longer allowing new integrations" error message.
-
 * [Checkout with iDEAL](#checkout-with-ideal)
-* [Checkout with Sofort](#checkout-with-sofort)
+* [~Checkout with Sofort~](#checkout-with-sofort)
 * [~Checkout with giropay~](#checkout-with-giropay)
 * [Checkout with EPS](#checkout-with-eps)
 * [Checkout with Bancontact](#checkout-with-bancontact)
@@ -79,6 +77,13 @@ TODOs:
 * [Checkout with Alipay](#checkout-with-alipay)
 * [Checkout with Boleto](#checkout-with-boleto)
 * [Checkout with OXXO](#checkout-with-oxxo)
+* [Checkout with Klarna](#checkout-with-klarna)
+* [Checkout with Affirm](#checkout-with-affirm)
+* [Checkout with ACH Direct Debit](#checkout-with-ach-direct-debit)
+* [Checkout with Pre-Authorized Debit (ACSS)](#checkout-with-pre-authorized-debit-acss)
+* [Checkout with BECS Direct Debit](#checkout-with-becs-direct-debit)
+* [Checkout with BLIK](#checkout-with-blik)
+* [Other payment methods](#other-payment-methods)
 * [Checkout with Link](#checkout-with-link)
 
 # Setup
@@ -117,6 +122,14 @@ TODOs:
     - Under the available blocks, select the "Classic Cart" one.
     - Publish the page.
 
+## Create the Cart and Checkout block pages
+
+The shortcode pages above cover the classic flows. Most flows also have a Blocks column, so create the block versions too:
+
+1. Go to **Pages > Add New**, insert the **Cart** block, and publish the page.
+2. Go to **Pages > Add New**, insert the **Checkout** block, and publish the page.
+3. Under **WooCommerce > Settings > Advanced > Page setup**, switch the Cart and Checkout pages between the shortcode and block versions depending on the column you are testing.
+
 ## Express Checkout setup
 
 <a id="payment-request-setup" />
@@ -124,13 +137,11 @@ TODOs:
 1. As a merchant, go to **Stripe settings > Payment Methods tab > Express checkouts**, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods`.
      <img width="600" alt="Express checkouts settings" src="https://github.com/woocommerce/woocommerce-gateway-stripe/assets/41606954/ec5f2b7e-1d17-421a-b742-f9bd176d6115">
 1. Enable Apple Pay / Google Pay.
-1. If the Updated Checkout Experience is enabled, enable Link too.
+1. Enable Link too.
 1. Go to the Express Checkout customization options, under **Express checkouts > Apple Pay / Google Pay > Customize** at `siteurl/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=methods&area=payment_requests`.
 1. Under **Show express checkouts on**, enable all options: Checkout, Product page, and Cart.
 1. Ensure that the store is accessible via public HTTPS URL (e.g. with Jurassic Ninja).
 1. Add a credit card to [Chrome Payment settings](chrome://settings/payments). It can be a Stripe test card: 4242 4242 4242 4242, any cardholder name, valid expiration date and any CVV will work.
-
-> **Note:** Link is only available when the Updated Checkout Experience is enabled.
 
 ## Webhooks setup
 
@@ -147,26 +158,25 @@ In version 8.6.0 Webhooks are now automatically configured when you onboarded. I
 
 
 
-## Enable the Legacy checkout experience
-
-Legacy checkout was deprecated in 9.6.0, and is being fully removed in 10.0.
-
-
 ## Enable the Optimized Checkout Suite
 
-The Optimized Checkout Suite feature has been available since version 9.8.0. It automatically displays the most relevant payment methods using Stripe's AI-driven Dynamic Payment Methods.
-
-To test scenarios for flows using the Optimized Checkout Suite, you will need to enable it:
+The Optimized Checkout Suite (OC) renders every Stripe payment method inside one Stripe Payment Element and, since 11.0.0, follows your Stripe Payment Method Configuration through Dynamic Payment Methods. It is **on by default** for new installs (since 10.7.0) and for eligible existing stores (since 10.8.0), so check its state before testing either mode:
 
 1. Go to the Stripe extension settings page > Settings tab, at `siteurl/wp-admin/admin.php?page=wc-settings&tab=checkout&section=stripe&panel=settings`.
-2. Scroll down to "Advanced settings".
-3. Check the checkbox labeled "Automatically display the most relevant payment methods" and save
+2. Scroll down to **Advanced settings**.
+3. Check or uncheck **Enable Optimized Checkout Suite (recommended)** and save.
 
-<img width="771" height="110" alt="Screenshot 2025-07-30 at 17 38 25" src="https://github.com/user-attachments/assets/e22451bd-3bbf-4d6d-ad8e-90e8cd8c17fe" />
+Payment method rows on the Payment Methods tab still control what is offered when OC is disabled. When OC is enabled, the methods come from the Payment Method Configuration in your Stripe Dashboard.
 
-## Change the Optimized Checkout element title
+## Enable Adaptive Pricing
 
-We removed this feature.
+Adaptive Pricing lets shoppers pay in their local currency through a Stripe Checkout Session. It requires the Optimized Checkout Suite, automatic capture (manual capture must be off), working webhooks, and a Stripe account based in a supported country. It is on by default for eligible stores since 10.8.0.
+
+1. Enable the Optimized Checkout Suite as above.
+2. In the same **Advanced settings** area, enable **Adaptive Pricing** and save. If the toggle is disabled, the message next to it names the blocking requirement.
+3. Test mode skips Stripe's eligibility checks, so a test-mode store can be used. To see a converted currency, shop from a VPN location with a different currency, or use the simulated-shopper approach in `tests/e2e/tests/checkout/adaptive-pricing.spec.js`.
+
+See the [v10.6.0 release testing instructions](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v10.6.0-%E2%80%90-Release-testing-instructions) for the full Adaptive Pricing walkthrough.
 
 # Shopper
 
@@ -182,8 +192,7 @@ We removed this feature.
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 | Optimized Checkout  | ✔                   | ✔                       |
 
 ## Save card at checkout
@@ -205,8 +214,7 @@ We removed this feature.
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Checkout with saved card
 
@@ -220,8 +228,7 @@ We removed this feature.
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Checkout failures (with various cards)
 
@@ -241,8 +248,7 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Checkout with SCA card
 
@@ -257,8 +263,7 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Checkout failure with SCA card
 
@@ -279,8 +284,7 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Checkout with Express Checkout
 
@@ -289,7 +293,6 @@ Follow the steps from [Checkout with normal credit card](#checkout-with-normal-c
 This table will guide you on how to load Express Checkout buttons for specific payment options such as Google Pay, Apple Pay, or Link.
 
 
-**Update/New checkout (UPE)**
 |Provider| Browser | Other requirements |
 |:----|:----|:----|
 |Apple Pay| Safari | Apple Wallet is set up on device|
@@ -308,8 +311,7 @@ This table will guide you on how to load Express Checkout buttons for specific p
 
 | Stripe's experience | Single product page |
 |---------------------|---------------------|
-| Legacy              | ✔                   |
-| Updated (UPE)       | ✔                   |
+| Current             | ✔                   |
 
 ### Checkout from the Cart
 
@@ -323,8 +325,7 @@ This table will guide you on how to load Express Checkout buttons for specific p
 
 | Stripe's experience | WC's block cart | WC's shortcode cart |
 |---------------------|-----------------|---------------------|
-| Legacy              | ✔               | ✔                   |
-| Updated (UPE)       | ✔               | ✔                   |
+| Current             | ✔               | ✔                   |
 
 ### Checkout with 3DS card
 
@@ -332,6 +333,53 @@ This table will guide you on how to load Express Checkout buttons for specific p
 2. Add a 3DS test card like 4000002500003155 to [Chrome Payment settings](chrome://settings/payments). Any cardholder name, valid expiration date and any CVV will work.
 3. Try to pay with that card using the Express Checkout button.
 4. Order should be completed successfully.
+
+## Checkout with Optimized Checkout
+
+> **Note:** [Optimized Checkout must be enabled](#enable-the-optimized-checkout-suite) for this flow. Optimized Checkout shows the title **Payment Options** on the classic checkout and **Payment Methods** on the Blocks checkout.
+
+1. Add a product to the cart and proceed to checkout.
+2. The Stripe box should be a single Payment Element listing the methods from your Stripe Payment Method Configuration.
+3. Select **Card**, enter `4242 4242 4242 4242`, any future expiry date, and any CVC, then click **Place order**.
+4. You'll be brought to the store's **Order received** page. Note the **Order number**.
+5. Go to **WooCommerce > Orders** and make sure the order status is **Processing** (or **Completed** for digital products).
+6. Repeat with a 3DS card (`4000 0027 6000 3184`). The authentication modal should open on the page and the order should complete after you approve it.
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Current             | ✔                   | ✔                       |
+
+## Save and reuse a payment method with Optimized Checkout
+
+1. Log in as a customer and check out with Optimized Checkout as above, ticking the **Save payment information** checkbox before placing the order. When Link handles save consent, the checkbox is replaced by Link's own prompt inside the element.
+2. Go to **My Account > Payment methods** and confirm the card is listed.
+3. Start a new checkout. The saved card should be offered above the Payment Element; select it and place the order.
+4. Go to **WooCommerce > Orders** and make sure the order status is **Processing** (or **Completed** for digital products).
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Current             | ✔                   | ✔                       |
+
+## Checkout with Adaptive Pricing
+
+> **Note:** [Adaptive Pricing must be enabled](#enable-adaptive-pricing) for this flow.
+
+1. As a shopper whose currency differs from the store currency, add a product to the cart and proceed to checkout.
+2. A currency selector should appear in the payment box, showing the converted amount in the shopper's currency.
+3. Enter a test card and click **Place order**.
+4. The **Order received** page and the order confirmation email should show the converted amount and, for EEA shoppers, the ECB rate notice.
+5. Go to **WooCommerce > Orders**, open the order, and confirm the **Paid by customer** row shows the converted amount and currency.
+6. Repeat as a shopper in the store's own currency. The checkout should still go through the Checkout Session path and complete without a currency selector.
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Current             | ✔                   | ✔                       |
 
 ## Add a new payment method
 
@@ -348,8 +396,7 @@ This table will guide you on how to load Express Checkout buttons for specific p
 
 | Stripe's experience | Payment methods page |
 |---------------------|----------------------|
-| Legacy              | ✔                    |
-| Updated (UPE)       | ✔                    |
+| Current             | ✔                    |
 
 ## Delete a saved payment method
 
@@ -364,8 +411,7 @@ This table will guide you on how to load Express Checkout buttons for specific p
 
 | Stripe's experience | Payment methods page |
 |---------------------|----------------------|
-| Legacy              | ✔                    |
-| Updated (UPE)       | ✔                    |
+| Current             | ✔                    |
 
 ## Checkout via the Pay for Order page
 
@@ -384,8 +430,7 @@ Repeat this flow using the following payment methods to check out:
 
 | Stripe's experience | Pay for Order page   |
 |---------------------|----------------------|
-| Legacy              | ✘                    |
-| Updated (UPE)       | ✔                    |
+| Current             | ✔                    |
 
 ## Cards - Checkout form validation
 
@@ -397,8 +442,7 @@ Repeat this flow using the following payment methods to check out:
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✘                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 
 ## Cards - Add Payment Method form validation
@@ -413,8 +457,7 @@ Repeat this flow using the following payment methods to check out:
 
 | Stripe's experience | Add Payment Method page |
 |---------------------|-------------------------|
-| Legacy              | ✘                       |
-| Updated (UPE)       | ✔                       |
+| Current             | ✔                       |
 
 # Merchant
 
@@ -513,8 +556,7 @@ Repeat this flow using the following payment methods to check out:
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Purchase free trial subscription
 
@@ -532,8 +574,7 @@ Repeat this flow using the following payment methods to check out:
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Purchase multiple subscriptions (same schedule)
 
@@ -548,8 +589,7 @@ Repeat this flow using the following payment methods to check out:
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Purchase multiple subscriptions (differing schedules)
 
@@ -564,8 +604,7 @@ Repeat this flow using the following payment methods to check out:
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✔                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Renew subscription
 
@@ -582,8 +621,7 @@ Repeat this flow using the following payment methods to check out:
 
 | Stripe's experience | Subscription renewal |
 |---------------------|----------------------|
-| Legacy              | ✔                    |
-| Updated (UPE)       | ✔                    |
+| Current             | ✔                    |
 
 ## Change payment method to new card
 
@@ -631,8 +669,7 @@ After completing steps from 'Set default payment method' change payment method a
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✘                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 # Merchant (subscriptions)
 
@@ -668,12 +705,6 @@ After completing steps from 'Set default payment method' change payment method a
 
 # Alternative Payment Methods (APMs)
 
-> ⚠️ New Stripe accounts can't use APMs with the Legacy experience.
->
-> To test APMs with the Legacy experience, use a Stripe account that processed a payment with the Legacy experience before March 1st, 2024.
->
-> Otherwise, the payment will fail with a "The Sources API has been deprecated, and we are no longer allowing new integrations" error message.
-
 ## Checkout with iDEAL
 
 1. Go to **WooCommerce > Settings > General**.
@@ -694,52 +725,11 @@ After completing steps from 'Set default payment method' change payment method a
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
-## Checkout with Sofort
+## ~Checkout with Sofort~
 
-⚠️ Sofort is deprecated and won't be displayed under the available payment methods. Skip this flow.
-
-> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow.
-
-> **Note:** You'll need an address in Germany to pay via Sofort. You can use the following one or generate a fake address that will work [here](https://www.fakeaddressgenerator.com/World/Germany_address_generator).
-
-```
-Street: Leipziger Strasse 36
-City: Osnabrück
-State: Niedersachsen
-Zip Code: 49074
-Phone Number: 05416327741
-```
-
-1. Go to **WooCommerce > Settings > General**.
-2. Select **Euro (€)** in the **Currency** drop-down.
-3. Click **Save changes**.
-4. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Sofort**.
-5. Toggle the **Enable/Disable** checkbox to on.
-6. Click **Save changes**.
-7. Add a product to the cart and proceed to checkout.
-8. Enter the address you generated [here](https://www.fakeaddressgenerator.com/World/Germany_address_generator) as the billing details.
-9. Select **SOFORT** and click **Place order**.
-
-<img width="500" alt="image" src="https://user-images.githubusercontent.com/13835680/128439940-1ee95600-9ca6-4883-8a76-a949df1d5bea.png">
-
-10. You'll be brought to Stripe's **Sofort test payment page**. Click **Authorize test payment** to continue.
-11. You'll be brought to the store's **Order received** page. Note the **Order number**.
-12. Go to **WooCommerce > Orders**.
-13. Find the order you just created (see order number from step 11) and make sure the status is set to **On Hold**.
-14. Wait 3 minutes.
-15. Reload the WooCommerce > Orders page.
-16. Find the order you just created (see order number from step 11) and make sure the status is set to **Processing**.
-    * **Note:** If the product you purchased is digital the order should be set to **Completed**.
-
-**This flow applies to:**
-
-| Stripe's experience | WC's block checkout | WC's shortcode checkout |
-|---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+> Sofort was [deprecated by Stripe](https://docs.stripe.com/payments/sofort) and is no longer displayed under the available payment methods. Refunds and subscription renewals for existing Sofort orders keep working. Skip this flow.
 
 ## ~Checkout with giropay~
 
@@ -765,8 +755,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Checkout with Bancontact
 
@@ -788,8 +777,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Checkout with Przelewy24
 
@@ -811,8 +799,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Checkout with SEPA (Direct debit payment)
 
@@ -839,8 +826,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1)| ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 
 ## SEPA - Checkout form validation
@@ -853,8 +839,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy              | ✘                   | ✘                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 
 ## SEPA - Add Payment Method form validation
@@ -868,8 +853,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | Add Payment Method page |
 |---------------------|-------------------------|
-| Legacy              | ✘                       |
-| Updated (UPE)       | ✔                       |
+| Current             | ✔                       |
 
 ## Checkout with Multibanco
 
@@ -898,8 +882,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
-| Updated (UPE)       | ✘                   | ✔                       |
+| Current             | ✘                   | ✔                       |
 
 ## Checkout with Alipay
 
@@ -918,8 +901,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Checkout with Boleto
 
@@ -949,8 +931,7 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
 
 ## Checkout with OXXO
 
@@ -980,8 +961,124 @@ Phone Number: 05416327741
 
 | Stripe's experience | WC's block checkout | WC's shortcode checkout |
 |---------------------|---------------------|-------------------------|
-| Legacy [*](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Critical-flows-%E2%80%90-Instructions#alternative-payment-methods-apms-1) | ✘                   | ✔                       |
-| Updated (UPE)       | ✔                   | ✔                       |
+| Current             | ✔                   | ✔                       |
+
+## Checkout with Klarna
+
+> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow. Klarna is available for USD stores with a US billing address, among other currency and country pairs.
+
+1. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Klarna**, enable it, and save.
+2. Add a product to the cart and proceed to checkout with a US billing address.
+3. Select **Klarna** and click **Place order**.
+4. You'll be redirected to Klarna's test flow. Approve the test payment using the credentials from [Stripe's Klarna testing docs](https://docs.stripe.com/payments/klarna/accept-a-payment#test-integration).
+5. You'll be brought back to the store's **Order received** page. Note the **Order number**.
+6. Go to **WooCommerce > Orders** and make sure the order status is **Processing** (or **Completed** for digital products). The admin New Order and customer Processing emails should be sent once the webhook confirms the payment.
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Current             | ✔                   | ✔                       |
+
+## Checkout with Affirm
+
+> **Note:** Affirm is available for USD stores with a US billing address, and only for totals above $50.
+
+1. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Affirm**, enable it, and save.
+2. Add products totalling more than $50 to the cart and proceed to checkout with a US billing address.
+3. Select **Affirm** and click **Place order**.
+4. You'll be redirected (or a popup opens) to Affirm's test flow. Approve the test payment using [Stripe's Affirm testing docs](https://docs.stripe.com/payments/affirm/accept-a-payment#test-integration).
+5. You'll be brought back to the store's **Order received** page. Note the **Order number**.
+6. Go to **WooCommerce > Orders** and make sure the order status is **Processing** (or **Completed** for digital products).
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Current             | ✔                   | ✔                       |
+
+## Checkout with ACH Direct Debit
+
+> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow. ACH is available for USD stores with a US billing address. The payment is asynchronous: the order stays **On hold** until Stripe confirms it.
+
+1. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > ACH Direct Debit**, enable it, and save.
+2. Add a product to the cart and proceed to checkout with a US billing address.
+3. Select **ACH Direct Debit**. Stripe's Financial Connections modal opens inside the payment box.
+4. Click **Agree and continue**, dismiss the Link prompt with **Not now** if it appears, choose the **Success** test account, click the connect button, then **Done**.
+5. Click **Place order**.
+6. You'll be brought to the store's **Order received** page. Note the **Order number**.
+7. Go to **WooCommerce > Orders**. The order should be **On hold**, then move to **Processing** (or **Completed** for digital products) once the `payment_intent.succeeded` webhook arrives. In test mode this takes a few minutes.
+8. Repeat while logged in with **Save payment information** ticked, then check out again choosing the saved bank account.
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Current             | ✔                   | ✔                       |
+
+## Checkout with Pre-Authorized Debit (ACSS)
+
+> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow. ACSS requires a CAD store currency and a Canadian billing address. The payment is asynchronous.
+
+1. Go to **WooCommerce > Settings > General** and select **Canadian dollar (CAD)** as the currency.
+2. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > Pre-Authorized Debit**, enable it, and save.
+3. Add a product to the cart and proceed to checkout with a Canadian billing address.
+4. Select **Pre-Authorized Debit**. A bank authorization notice is shown under the method.
+5. Click **Place order**. In the **Link an ACSS Debit account** modal click **Agree**, choose **Simulate successful**, then **Agree** again.
+6. You'll be brought to the store's **Order received** page. Note the **Order number**.
+7. Go to **WooCommerce > Orders**. The order should be **On hold**, then move to **Processing** (or **Completed** for digital products) once the webhook confirms the payment.
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Current             | ✔                   | ✔                       |
+
+## Checkout with BECS Direct Debit
+
+> **Note:** [Webhooks must be set up](#webhooks-setup) for this flow. BECS requires an AUD store currency and an Australian billing address. The payment is asynchronous.
+
+1. Go to **WooCommerce > Settings > General** and select **Australian dollar (AUD)** as the currency.
+2. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > BECS Direct Debit**, enable it, and save.
+3. Add a product to the cart and proceed to checkout with an Australian billing address. BECS should not be offered for a non-Australian address.
+4. Select **BECS Direct Debit**, enter BSB `000000` and account number `000123456`, and click **Place order**.
+5. You'll be brought to the store's **Order received** page. Note the **Order number**.
+6. Go to **WooCommerce > Orders**. The order should be **On hold**, then move to **Processing** (or **Completed** for digital products) once the webhook confirms the payment.
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Current             | ✔                   | ✔                       |
+
+## Checkout with BLIK
+
+> **Note:** BLIK requires a PLN store currency and a Polish billing address.
+
+1. Go to **WooCommerce > Settings > General** and select **Polish złoty (PLN)** as the currency.
+2. Go to **WooCommerce > Settings > Payments > Stripe > Payment Methods tab > BLIK**, enable it, and save.
+3. Add a product to the cart and proceed to checkout with a Polish billing address.
+4. Select **BLIK**, enter the 6-digit test code `123456`, and click **Place order**.
+5. You'll be brought to the store's **Order received** page. Note the **Order number**.
+6. Go to **WooCommerce > Orders** and make sure the order status is **Processing** (or **Completed** for digital products).
+
+**This flow applies to:**
+
+| Stripe's experience | WC's block checkout | WC's shortcode checkout |
+|---------------------|---------------------|-------------------------|
+| Current             | ✔                   | ✔                       |
+
+## Other payment methods
+
+These methods are supported but don't have a dedicated flow yet. Enable each on the **Payment Methods** tab, set the store currency it requires, and follow Stripe's testing docs for the test-mode approval step:
+
+| Method | Currency / country | Stripe testing docs |
+|--------|--------------------|---------------------|
+| Afterpay / Clearpay | USD, AUD, CAD, GBP, NZD with a matching billing country | [docs](https://docs.stripe.com/payments/afterpay-clearpay/accept-a-payment#test-integration) |
+| Cash App Pay | USD, US billing address | [docs](https://docs.stripe.com/payments/cash-app-pay/accept-a-payment#test-integration) |
+| WeChat Pay | Several currencies; shows a QR code at checkout | [docs](https://docs.stripe.com/payments/wechat-pay/accept-a-payment#test-integration) |
+| BACS Direct Debit | GBP, UK billing address; asynchronous | [docs](https://docs.stripe.com/payments/bacs-debit/accept-a-payment#test-integration) |
+| Amazon Pay | Express checkout button on product, cart, and checkout; needs an Amazon sandbox buyer account | [docs](https://docs.stripe.com/payments/amazon-pay/accept-a-payment#test-integration) |
 
 ## Checkout with Link
 

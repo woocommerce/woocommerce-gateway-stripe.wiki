@@ -1,4 +1,4 @@
-* [v11.0.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v11.0.0-%E2%80%90-Release-testing-instructions)
+* [v11.0.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v11.0.0-%E2%80%90-Release-testing-instructions) (includes 11.0.1)
 * [v10.9.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v10.9.0-%E2%80%90-Release-testing-instructions) (includes 10.9.1)
 * [v10.8.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v10.8.0-%E2%80%90-Release-testing-instructions)
 * [v10.7.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/v10.7.0-%E2%80%90-Release-testing-instructions)

@@ -174,6 +174,7 @@ _Generated for release 11.0.0 (Commit: 75304d8d69031870a8e6b539be7ea2acda242c66)
    - [wc_gateway_stripe_allowed_payment_processing_statuses](#wc_gateway_stripe_allowed_payment_processing_statuses)
    - [wc_stripe_agentic_commerce_disable_checkout](#wc_stripe_agentic_commerce_disable_checkout)
    - [wc_stripe_agentic_commerce_should_sync_product](#wc_stripe_agentic_commerce_should_sync_product)
+   - [wc_stripe_force_save_source](#wc_stripe_force_save_source)
    - [wc_stripe_payment_request_add_to_cart_sold_individually_quantity](#wc_stripe_payment_request_add_to_cart_sold_individually_quantity)
    - [wc_stripe_payment_request_hide_itemization](#wc_stripe_payment_request_hide_itemization)
    - [woocommerce_stripe_calculated_total](#woocommerce_stripe_calculated_total)
@@ -3144,6 +3145,24 @@ This hook is deprecated.
 | File | Arguments |
 | --- | --- |
 | [includes/agentic-commerce/class-wc-stripe-agentic-commerce-product-mapper.php - 1095](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/11.0.0/includes/agentic-commerce/class-wc-stripe-agentic-commerce-product-mapper.php#L1095) | 2 |
+
+---
+
+### `wc_stripe_force_save_source`
+
+**Deprecated:** Since 9.6.0
+
+**Replacement:** wc_stripe_force_save_payment_method - [documentation](#wc_stripe_force_save_payment_method)
+
+_The wc_stripe_force_save_source filter is deprecated since WooCommerce Stripe Gateway 9.6.0. Use wc_stripe_force_save_payment_method instead._
+
+This hook is deprecated.
+
+**Source locations**
+
+| File | Arguments |
+| --- | --- |
+| [includes/class-wc-stripe-helper.php](https://github.com/woocommerce/woocommerce-gateway-stripe/blob/release/11.0.0/includes/class-wc-stripe-helper.php) | 2 |
 
 ---
 

@@ -4,6 +4,7 @@ This page lists the action and filter documentation available for the WooCommerc
 
 ## Available Versions
 
+- [11.2.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Action-and-Filter-Hooks-%E2%80%90-11.2.0)
 - [11.1.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Action-and-Filter-Hooks-%E2%80%90-11.1.0)
 - [11.0.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Action-and-Filter-Hooks-%E2%80%90-11.0.0)
 - [10.9.0](https://github.com/woocommerce/woocommerce-gateway-stripe/wiki/Action-and-Filter-Hooks-%E2%80%90-10.9.0)
